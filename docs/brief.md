@@ -8,7 +8,7 @@ Project brief. Researched 17 December 2026. History, what is already known, the 
 > - We can already pronounce most Linear A text roughly, because about two thirds of its syllable signs are shared with Linear B. The unsolved part is the language itself: what the words mean and what, if anything, the language is related to.
 > - The whole corpus is tiny: about 1,500 inscriptions and about 7,400 signs, mostly lists of names, goods and numbers. That, not a lack of computing power, is why it is unsolved.
 > - The recent Cambridge study is almost certainly Brent Davis, *The Undeciphered Aegean Scripts* (Cambridge University Press, March 2026). It is the best current baseline and gives 50 explicit hypotheses to build on and test.
-> - 2026 already saw two public LLM-assisted attempts: one claims a Semitic decipherment (unverified, under review), the other concludes "not yet". Both are open enough to learn from, and one is fully open source.
+> - 2026 already saw two public LLM-assisted attempts: one claims a Semitic decipherment (unverified, not peer reviewed), the other concludes "not yet". Both are open enough to learn from, and one is fully open source.
 > - My estimate: a full, accepted decipherment from this project is under 1 percent. A real, checkable contribution (cleaner data, tested structure, a replication or refutation of a public claim) is quite achievable, and that is what the plan below aims at.
 
 ## 1. A correction first: Linear A is not Greek
@@ -170,7 +170,7 @@ Nearly every language of the ancient Mediterranean has been proposed. All share 
 | Hurrian | van Soesbergen, Monti | Some affix patterns resemble Hurrian chains | Rests on few forms |
 | Tyrrhenian (Etruscan, Lemnian) | Facchetti | A non-Indo-European Aegean family did exist: Lemnian is attested on Lemnos | Etruscan itself is poorly understood, so matches are hard to test |
 | Indo-Iranian, Hattic, others | Individual scholars | Isolated resemblances | No following in the field |
-| An isolate, or a family that left no other trace | The cautious mainstream; Davis reportedly argues against both Indo-European and Afroasiatic | Fits the DNA picture and the failure of every comparison | If true, the language can never be identified by comparison at all |
+| An isolate, or a family that left no other trace | The cautious mainstream; Davis argues that the typological evidence tends to exclude both Indo-European and Afroasiatic (2026, pp. 89 to 91) | Fits the DNA picture and the failure of every comparison | If true, the language can never be identified by comparison at all |
 
 > **Why the last row matters most for this project.** If Minoan has no known relatives, the best possible outcome is the Etruscan situation: every text can be read aloud, and meaning is recovered slowly from context. Etruscan has about 13,000 inscriptions and some bilingual help, and is still only partly understood. Linear A has about a tenth of that and no bilingual.
 
@@ -199,13 +199,13 @@ It is not a decipherment and does not claim to be. It is a statistical descripti
 3. **As a filter.** Any candidate language or reading must be compatible with the phonology, the affixes and the verb-initial order, or explain why not.
 4. **As a source of open questions.** Each hypothesis that Davis marks as tentative is a ready-made research task.
 
-The full text is paywalled (about 145 euros) and I have read only the publisher summaries. Buying the book, or reading it through a library, is the first purchase the project needs.
+The full text is paywalled (about 145 euros). The project now has a copy for private study; it is not in this repository. The structured version of the 50 hypotheses is in [priors/davis-2026.yaml](../priors/davis-2026.yaml) and the replication targets are in [davis-replication.md](davis-replication.md).
 
 ### Other Cambridge connections worth knowing
 
 - **Ester Salgarella**, formerly at St John's College, Cambridge: *Aegean Linear Script(s)* (Cambridge University Press, 2020) argues that Linear A and Linear B are two phases of one script tradition, not two scripts. She also co-created SigLA, the open sign database (see section 12).
 - **Pippa Steele** and the Cambridge CREWS project worked on how these scripts relate. Steele and Meissner (2017) is the key paper defending the use of Linear B values for Linear A.
-- **The Di Mino claim** (next section) is reported to be under review by linguists at Rutgers and Cambridge. No reviewer is named and I found no verdict.
+- **The Di Mino claim** (next section) was said in press coverage to be under review by linguists at Rutgers and Cambridge. The author's own page and repository say nothing of such a review, and no reviewer or verdict is named anywhere I could find. Treat it as unconfirmed.
 
 ## 7. New data, 2024 to 2026
 
@@ -235,17 +235,18 @@ The full text is paywalled (about 145 euros) and I have read only the publisher 
 > - Current claims: 42 sign values, a lexicon of 736 entries with 530 proposed translations, and translations of the sanctuary prayers. Earlier press reports gave smaller figures (37 to 40 signs, 383 to 408 words), so the numbers have been moving.
 > - Validation offered: ten "kernel" tests comparing Linear A against rival languages. By the author's own account, two of the structural tests rank Semitic first but do not survive a permutation test. A "semantic anchors" test gives p = 0.0001 over 10,000 permutations, and the same procedure on Linear B recovers Greek.
 > - Everything is open: code, data and the Claude Code skills are on GitHub (plasma-ai/kaphtor), and the author invites challenges.
-> - Status: not peer reviewed, not replicated, said to be under review at Rutgers and Cambridge. It revives Cyrus Gordon's 1957 Semitic theory, which also looked consistent from the inside and did not survive scrutiny. It directly contradicts Davis.
+> - Status: not peer reviewed and not replicated. A review at Rutgers and Cambridge appears only in press coverage, not in the author's own material. It revives Cyrus Gordon's 1957 Semitic theory, which also looked consistent from the inside and did not survive scrutiny. It directly contradicts Davis.
 >
 > **Woods and Jemelka (LevelHeads Labs): "Not yet" [Careful]**
 >
 > - Used Claude Code, ChatGPT and Codex as research assistants, under strict rules: write down what would count as failure before each test, check readings against photographs and printed editions, and report negative results in full.
 > - What survived: the accounting words (total, grand total), a detector for name-like entries that recovered 10 of 17 known names, and five Linear A name candidates that resemble names on Knossos Linear B rosters.
 > - What failed, and they say so: 0 of 28 proposed name links to Cyprus held up, and a broad theory of the accounts was rejected.
-> - A data-quality finding: a widely used digital transcription differs from an independent expert record in a material number of readings. Errors in shared datasets propagate into every study that uses them.
+> - A data-quality finding: a widely used digital transcription differs from an independent expert sign record in "a material number" of word-level readings. The page gives no count and names neither the transcription nor the expert record. The point stands that errors in shared datasets propagate into every study that uses them, but the size of the problem is not measured there.
+> - What is public: a results page only. No data, code or test files are released, so none of the numbers above can be rerun. The method is the model to copy; the results cannot be checked.
 > - Conclusion: no new sound values, no language family, no translations. AI helped with the work, not with the insight.
 
-Commentary on both from a computational linguist (Jane Adkins, The Conversation, July 2026) makes the central point: AI is a real accelerant, but "statistical pattern matching can't manufacture meaning out of nothing", and with a corpus this small, "almost any hypothesis can find scattered matches to support it".
+Commentary from a computational linguist (Jane Adkins, The Conversation, 2026) discusses only the Di Mino claim, not the LevelHeads work, but makes the central point for both: AI is a real accelerant, but "statistical pattern matching can't manufacture meaning out of nothing", and with a corpus this small, "almost any hypothesis can find scattered matches to support it".
 
 ## 9. What are the chances with LLMs?
 
@@ -388,9 +389,9 @@ The field distinguishes the **combinatorial** method (work out meaning from cont
 
 - Brent Davis, *The Undeciphered Aegean Scripts*, Cambridge University Press, 2026. [doi.org/10.1017/9781009562331](https://doi.org/10.1017/9781009562331)
 - Braovic, Krstinic, Stula and Ivanda, "A Systematic Review of Computational Approaches to Deciphering Bronze Age Aegean and Cypriot Scripts", *Computational Linguistics* 50(2), 2024. [aclanthology.org/2024.cl-2.7](https://aclanthology.org/2024.cl-2.7)
-- Woods and Jemelka, ["Can AI Decipher Linear A? Evidence and Limits"](https://levelheads.net/labs/linear-a/), 2026. The model for how to work.
+- Woods and Jemelka, ["Can AI Decipher Linear A? Evidence and Limits"](https://levelheads.net/labs/linear-a/), 2026. The model for how to work. Results page only; no data or code released.
 - Tom Di Mino, ["Opening Linear A"](https://www.plasma.ai/research/linear-a), 2026. The claim to test.
-- Jane Adkins, ["Cracking the code: can AI help us decipher ancient languages?"](https://theconversation.com/cracking-the-code-can-ai-help-us-decipher-ancient-languages-288238), The Conversation, 2026.
+- Jane Adkins, ["Cracking the code: can AI help us decipher ancient languages?"](https://theconversation.com/cracking-the-code-can-ai-help-us-decipher-ancient-languages-288238), The Conversation, 2026. On the Di Mino claim only.
 
 ### Background
 
@@ -406,8 +407,9 @@ The field distinguishes the **combinatorial** method (work out meaning from cont
 
 ## 13. Caveats on this doc
 
-- I read the publisher summaries of the Davis book, not the full text, which is paywalled. The statement that he excludes Indo-European and Afroasiatic comes from secondary reports.
+- This brief was first written from the publisher summaries of the Davis book. It was corrected on 18 December 2026 after the full text was read; section 6 may still understate details the summaries left out.
 - "The Cambridge study" is my best identification. If you meant a different one, tell me which and I will rework section 6.
 - Figures for the Di Mino claim differ between sources and over time. I used the author's own page for the current numbers. Two Greek Reporter articles on it could not be opened.
+- Corrections of 18 December 2026, checked against the live pages: the Rutgers and Cambridge review is unconfirmed, the LevelHeads data-quality finding has no count and no released data, and the Adkins article covers only the Di Mino claim.
 - Dates and counts in the history sections are approximate, as they are in the scholarship. Corpus totals differ by edition and by what counts as an inscription.
 - The odds in section 9 are my judgement, offered to set expectations, not a calculation.
