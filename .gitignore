@@ -1,0 +1,7 @@
+sources/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+/locked/texts/
+/data/corpus/

@@ -1,0 +1,561 @@
+# The 50 hypotheses of Brent Davis, The Undeciphered Aegean Scripts (CUP 2026), Appendix A.
+# Restated in our own words as the starting prior of the project. Page = printed page where
+# the hypothesis is stated in its chapter. Nothing here has been tested by us yet.
+#
+# Abbreviations: LA Linear A, LB Linear B, CS Cypriot Syllabary, CH Cretan Hieroglyphic,
+# PD Phaistos Disc, CM Cypro-Minoan (CM1, CM2, CM3 subcorpora), ETC Eteocypriot (the book's EC).
+# <x> is a spelling (a sign series), /x/ a phoneme, [x] a sound as pronounced.
+#
+# kind:     minoan    a claim about the Minoan language
+#           spelling  a claim about how a script spells
+#           greek     a claim about Mycenaean Greek or about how LB adapted LA
+#           control   outcome of a control run of syllabotactic analysis
+#           result    outcome of a main run of syllabotactic analysis
+# status:   active, or superseded (the book itself replaces it by a later version)
+# testable: corpus   we can test it from sign sequences in the corpora we hold
+#           names    needs paired spellings: Minoan names and loans in LB and later Greek
+#           partial  only a necessary consequence can be checked
+# tier:     1 replicate first, 2 later, 3 out of reach or out of scope for now
+
+source:
+  author: Brent Davis
+  title: "The Undeciphered Aegean Scripts: Linguistic Investigations into the Languages They Encode"
+  publisher: Cambridge University Press
+  year: 2026
+  doi: 10.1017/9781009562331
+
+method_notes:
+  syllabotactic: >
+    Chapters 6 to 11. Take signs that look alike in two scripts (homomorphs; 50 for LA and LB).
+    List the unique word-internal sign pairs of a target text. Score = how many of those pairs
+    are also attested in a benchmark text. Chance baseline: relabel the signs of the target
+    pairs by a random permutation and rescore, 1,000,000 times. A score 2 or more standard
+    deviations above the permutation mean is called significant and read as "same language".
+    LB is treated as undeciphered throughout. Stated sources: Younger's transcriptions for LA,
+    DAMOS for LB.
+  quick_targets: >
+    Chapter 6 gives corpus-wide counts we can try to reproduce before anything else: of 2,500
+    possible pairs of the 50 shared signs, 1,527 are attested word-internally in LB and 841 in
+    LA; 607 in both; 234 of the LA pairs are absent from LB (printed pp. 229 to 230).
+
+hypotheses:
+  # Chapter 3: phonology
+  - id: D01
+    page: 97
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: Minoan did not distinguish voiced or aspirated stops from plain ones as separate phonemes.
+    testable: names
+    test: LB spellings of the same Minoan name should waver between voiced, plain and aspirated series more than Greek names do.
+    kill: Minoan names in LB keep a stable d/t or equivalent contrast at the rate Greek words do.
+    tier: 2
+  - id: D02
+    page: 100
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: Minoan stops could be pronounced aspirated or not, by context or freely, without changing the word.
+    testable: names
+    test: Same paired-spelling data as D01, looking at plain against aspirated renderings in later Greek.
+    kill: Greek renderings of Minoan words show consistent aspiration per word.
+    tier: 3
+  - id: D03
+    page: 103
+    chapter: 3
+    kind: greek
+    status: active
+    claim: LA <t> stood for /t/ with several pronunciations; Mycenaeans heard them as t, th or d and wrote LB <t> or <d> accordingly.
+    testable: names
+    test: Count LA <t> words whose LB counterparts show <t> and <d> variants.
+    kill: LB counterparts of LA <t> never use <d>.
+    tier: 2
+  - id: D04
+    page: 105
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: Minoan stops could also be pronounced voiced or voiceless without changing the word.
+    testable: names
+    test: As D01.
+    kill: As D01.
+    tier: 2
+  - id: D05
+    page: 112
+    chapter: 3
+    kind: greek
+    status: superseded
+    superseded_by: D06
+    claim: First version. LA <d> was a voiced dental fricative, which Mycenaeans rendered as d or l, written LB <d> or <r>.
+    testable: names
+    test: See D06.
+    kill: See D06.
+    tier: 3
+  - id: D06
+    page: 117
+    chapter: 3
+    kind: greek
+    status: active
+    claim: Final version. LA <d> had a voiced and a voiceless fricative pronunciation; the voiced one comes out in LB as <d> or <r>, the voiceless one as <t> or <s>.
+    testable: names
+    test: LA words with <d> that recur in LB should show d/r and t/s alternations beyond the rate of unrelated sign swaps.
+    kill: The alternation rate for <d> is no higher than for a matched control series.
+    tier: 2
+  - id: D07
+    page: 123
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: The LA d-series wrote a dental fricative phoneme (like English th), voiced or voiceless by context.
+    testable: partial
+    test: Follows from D06 holding; also check that <d> and <t> behave as distinct series in LA distribution.
+    kill: D06 fails, or <d> and <t> are interchangeable inside LA itself.
+    tier: 2
+  - id: D08
+    page: 130
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: The LA sign series transliterated p2 wrote a bilabial fricative (a blown f or v), sometimes nasalised after m.
+    testable: names
+    test: Later Greek and LB renderings of words with this series should waver among p, ph, b and m.
+    kill: Renderings are consistently one stop.
+    tier: 3
+  - id: D09
+    page: 131
+    chapter: 3
+    kind: greek
+    status: superseded
+    superseded_by: D11
+    claim: The older Ventris and Chadwick account of why LB wavers between <z> and <k>. LA <z> was a palatal stop, borrowed for Greek ky and gy and later extended.
+    testable: names
+    test: Not tested separately; the book sets it out to argue against it.
+    kill: Not applicable.
+    tier: 3
+  - id: D10
+    page: 134
+    chapter: 3
+    kind: greek
+    status: superseded
+    superseded_by: D11
+    claim: First version of Davis's own account. LA <z> was a sound near ts and equally near k, so Mycenaeans used either <z> or <k> for it.
+    testable: names
+    test: See D11.
+    kill: See D11.
+    tier: 3
+  - id: D11
+    page: 144
+    chapter: 3
+    kind: greek
+    status: active
+    claim: Final version. LA <z> was mainly a ch sound. It is one feature away from Greek ts and from a fronted k before front vowels, which is why LB shows z/k wavering in Minoan words before front vowels.
+    testable: names
+    test: z/k alternations in Minoan words in LB should cluster before e and i.
+    kill: z/k alternations are spread evenly over all vowels.
+    tier: 2
+  - id: D12
+    page: 144
+    chapter: 3
+    kind: greek
+    status: active
+    claim: In Mycenaean Greek, k before e was pronounced fronted, close to a ch sound.
+    testable: names
+    test: A claim about Greek; supported or not by the Greek evidence the book cites. Out of scope for our corpora.
+    kill: Not ours to test.
+    tier: 3
+  - id: D13
+    page: 146
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: The LA z-series wrote a post-alveolar affricate phoneme (ch, perhaps also j).
+    testable: partial
+    test: Follows from D11.
+    kill: D11 fails.
+    tier: 3
+  - id: D14
+    page: 150
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: Minoan had both l and r as phonemes, and the single LA r-series wrote both.
+    testable: names
+    test: Later Greek forms of Minoan names written with LA <r> should show both lambda and rho.
+    kill: Greek forms use only one of the two.
+    tier: 2
+  - id: D15
+    page: 151
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: LA <j> and <w> wrote the glides y and w.
+    testable: corpus
+    test: j-series and w-series signs should favour positions after i and u vowels respectively, as glides do in LB.
+    kill: No such positional preference beyond a shuffled baseline.
+    tier: 2
+  - id: D16
+    page: 151
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: LA <m> and <n> wrote the nasals m and n.
+    testable: partial
+    test: Consistency of m and n in names shared with LB.
+    kill: Systematic m/n confusion in shared names.
+    tier: 3
+  - id: D17
+    page: 153
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: LA <s> wrote a sibilant that was s or sh, pronounced sh (perhaps also voiced).
+    testable: names
+    test: Greek renderings of Minoan <s> words; the book argues from loanword spellings.
+    kill: Not decidable from our corpora.
+    tier: 3
+  - id: D18
+    page: 157
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: Minoan had labialised and palatalised consonants, written by the series q (kw), nw, rj and tj.
+    testable: corpus
+    test: These series should be rare and restricted in which signs follow them, in the way complex consonants are.
+    kill: Their distribution is indistinguishable from plain consonant series of equal frequency.
+    tier: 2
+  - id: D19
+    page: 161
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: Minoan first had three vowels, a, i, u. The vowels e and o arose later, partly from ai and au contracting when a suffix was added, which is why they pile up in the last two syllables of words.
+    testable: corpus
+    test: Share of e-series and o-series signs by position counted from the word end, against a within-word shuffle.
+    kill: e and o signs are no more frequent in final and penultimate position than elsewhere.
+    tier: 1
+  - id: D20
+    page: 163
+    chapter: 3
+    kind: greek
+    status: active
+    claim: A short Minoan u before a labial consonant could weaken to a neutral vowel that LB wrote as <a>.
+    testable: names
+    test: LA words with Cu before p or m whose LB counterparts have Ca.
+    kill: No such pairs beyond what random a/u swaps would give.
+    tier: 3
+  - id: D21
+    page: 170
+    chapter: 3
+    kind: minoan
+    status: active
+    claim: The Minoan sound system had five vowels and at least 18 consonants (nasals m, n, nw; stops p, t, tj, k, kw with voicing and aspiration not distinctive; fricatives of the lips, teeth and a sibilant; one affricate; glides w and j; r, rj, l, lj). Some still unread signs probably wrote further fricatives such as h or kh.
+    testable: partial
+    test: Summary of D01 to D20; stands or falls with them.
+    kill: Its parts fail.
+    tier: 3
+
+  # Chapter 4: morphology
+  - id: D22
+    page: 204
+    chapter: 4
+    kind: minoan
+    status: active
+    claim: The consonants n, r, s, t and the vowels e, o carried much of Minoan grammar, especially in suffixes.
+    testable: corpus
+    test: Signs with these consonants and vowels should be over-represented word-finally against a positional baseline, in LA but not in a shuffled control.
+    kill: No excess at word end after correcting for sign frequency.
+    tier: 1
+  - id: D23
+    page: 204
+    chapter: 4
+    kind: minoan
+    status: active
+    claim: Six signs probably mark affixes. Word-initial a and i are prefixes. Word-final re, ro, te and ti are suffixes.
+    testable: corpus
+    test: Re-run the Packard-style positional statistics blind on anonymised signs and see whether these six come out on top. Same procedure on LB should return known Greek endings.
+    kill: The six are not among the top-ranked positional outliers, or the LB control returns non-endings.
+    tier: 1
+  - id: D24
+    page: 204
+    chapter: 4
+    kind: minoan
+    status: active
+    claim: Final te marks a suffix or clitic with the sense of a genitive, an ablative, or an adjective of origin (of a place or of a father).
+    testable: corpus
+    test: Words in final te should attach to stems that also occur bare, and should concentrate on place-name-like stems and in the formula slot that holds mountain names.
+    kill: te-final words share stems with bare forms no more often than words ending in a frequency-matched sign.
+    tier: 1
+
+  # Chapter 5: syntax and orthography
+  - id: D25
+    page: 218
+    chapter: 5
+    kind: minoan
+    status: active
+    claim: The normal word order of Minoan was most likely verb, subject, object.
+    testable: partial
+    test: In the aligned libation formulas the first slot should be the one that carries the prefix alternation and the least place-name-like content. Rests on one text type.
+    kill: The alternating, verb-like slot is not first once all versions are aligned.
+    tier: 2
+  - id: D26
+    page: 223
+    chapter: 5
+    kind: spelling
+    status: active
+    claim: LA spells a consonant cluster inside a word in one of three ways. It copies the vowel of the preceding syllable, copies the vowel of the following syllable, or leaves the first consonant out. Which one depends on the relative strength of the two consonants (stops over fricatives over nasals over glides over liquids) and on the region. Central Crete uses the following vowel when the first consonant is stronger and omits the first when it is weaker. Eastern Crete copies the preceding vowel in the weaker and equal cases.
+    testable: corpus
+    test: Rate of adjacent signs sharing a vowel, split by consonant class order and by region, against a shuffle that keeps sign frequencies.
+    kill: Vowel-copy rates do not differ between central and eastern sites, or do not depend on consonant class order.
+    tier: 2
+
+  # Chapter 7: syllabotactic analysis of Linear A
+  - id: D27
+    page: 284
+    chapter: 7
+    kind: control
+    status: active
+    claim: Positive control. Four LB target texts and the LB benchmark come out as one language.
+    testable: corpus
+    test: Rebuild the five LB texts from DAMOS at the stated pair counts and rerun the permutation test.
+    kill: Any LB target scores under 2 standard deviations above chance against the LB benchmark.
+    tier: 1
+  - id: D28
+    page: 285
+    chapter: 7
+    kind: control
+    status: active
+    claim: Negative control. The LB targets do not match the LA benchmark, so LA is not Greek.
+    testable: corpus
+    test: Same run as D27, scored against the LA benchmark.
+    kill: An LB target scores 2 or more standard deviations above chance against the LA benchmark.
+    tier: 1
+  - id: D29
+    page: 312
+    chapter: 7
+    kind: result
+    status: active
+    claim: The four regional LA targets do not match the LB benchmark, so LA is not Greek.
+    testable: corpus
+    test: Rebuild the regional LA texts and score them against the LB benchmark.
+    kill: An LA target scores 2 or more standard deviations above chance against the LB benchmark.
+    tier: 1
+  - id: D30
+    page: 313
+    chapter: 7
+    kind: result
+    status: superseded
+    superseded_by: D31
+    claim: First wording. The four LA targets and the LA benchmark encode the same language.
+    testable: corpus
+    test: See D31.
+    kill: See D31.
+    tier: 1
+  - id: D31
+    page: 313
+    chapter: 7
+    kind: result
+    status: active
+    claim: LA writes one language (or very close dialects) all over Crete. Reported scores against the LA benchmark are West 57 of 118, North Central 111 of 239, East Central 37 of 74 and East 124 of 262, between 3.8 and 8.4 standard deviations above chance.
+    testable: corpus
+    test: Reproduce the four scores and their baselines. Then stress it. Does a same-size target of a different language written in a related syllabary also pass? Do shared administrative vocabulary and recurring names drive the score?
+    kill: Scores cannot be reproduced within a few pairs, or the test also passes for a known different language at the same size.
+    tier: 1
+
+  # Chapter 8: Phaistos Disc against Linear A
+  - id: D32
+    page: 330
+    chapter: 8
+    kind: control
+    status: active
+    claim: Positive control. A CS text of Phaistos Disc size matches the LB benchmark, so sign shapes shared by CS and LB can be taken to share sounds.
+    testable: corpus
+    test: Needs a CS corpus cut to disc size and the CS to LB homomorph table.
+    kill: The CS target is not significant against LB.
+    tier: 2
+  - id: D33
+    page: 333
+    chapter: 8
+    kind: control
+    status: active
+    claim: Negative control. The CS target does not match the LA benchmark.
+    testable: corpus
+    test: As D32, against LA.
+    kill: The CS target is significant against LA.
+    tier: 2
+  - id: D34
+    page: 338
+    chapter: 8
+    kind: result
+    status: active
+    claim: The Phaistos Disc text does not match the LB benchmark, so it is not Greek.
+    testable: corpus
+    test: Needs the PD to LA and LB homomorph table from the book.
+    kill: The PD text is significant against LB.
+    tier: 2
+  - id: D35
+    page: 339
+    chapter: 8
+    kind: result
+    status: active
+    claim: The Phaistos Disc text matches the LA benchmark, so the disc and LA write the same language and LA sound values can be carried over to look-alike disc signs.
+    testable: corpus
+    test: Reproduce, then test how sensitive the result is to the choice of which disc signs count as look-alikes of which LA signs. That table is a large free choice on a 240-sign text.
+    kill: The result disappears under modest changes to the homomorph table, or random homomorph tables pass as often.
+    tier: 2
+
+  # Chapter 9: Cretan Hieroglyphic against Linear A
+  - id: D36
+    page: 353
+    chapter: 9
+    kind: control
+    status: active
+    claim: Positive control. A CS text of CH corpus size matches the LB benchmark.
+    testable: corpus
+    test: As D32 at CH size.
+    kill: The CS target is not significant against LB.
+    tier: 2
+  - id: D37
+    page: 355
+    chapter: 9
+    kind: control
+    status: active
+    claim: Negative control. That CS text does not match the LA benchmark.
+    testable: corpus
+    test: As D33 at CH size.
+    kill: The CS target is significant against LA.
+    tier: 2
+  - id: D38
+    page: 360
+    chapter: 9
+    kind: result
+    status: active
+    claim: CH does not match the LB benchmark, so it is not Greek.
+    testable: corpus
+    test: Needs a CH corpus and the CH to LA homomorph table.
+    kill: CH is significant against LB.
+    tier: 2
+  - id: D39
+    page: 361
+    chapter: 9
+    kind: result
+    status: active
+    claim: CH matches the LA benchmark, so CH and LA write the same language and LA values can be carried over to look-alike CH signs.
+    testable: corpus
+    test: Reproduce, with the same sensitivity check on the homomorph table as D35.
+    kill: As D35.
+    tier: 2
+
+  # Chapter 10: Cypro-Minoan
+  - id: D40
+    page: 380
+    chapter: 10
+    kind: control
+    status: active
+    claim: Positive control. Two CS targets match a CS benchmark.
+    testable: corpus
+    test: Needs a split CS corpus.
+    kill: A CS target is not significant against the CS benchmark.
+    tier: 3
+  - id: D41
+    page: 381
+    chapter: 10
+    kind: control
+    status: active
+    claim: Negative control. The CS targets do not match the CM2 benchmark, so CM2 is not Greek.
+    testable: corpus
+    test: Needs a CM corpus, which we do not hold yet.
+    kill: A CS target is significant against CM2.
+    tier: 3
+  - id: D42
+    page: 390
+    chapter: 10
+    kind: result
+    status: active
+    claim: CM1 and CM3 do not match the CS benchmark, so they are not Greek.
+    testable: corpus
+    test: Needs a CM corpus.
+    kill: CM1 or CM3 is significant against CS.
+    tier: 3
+  - id: D43
+    page: 391
+    chapter: 10
+    kind: result
+    status: superseded
+    superseded_by: D44
+    claim: First wording. The two CM targets and the CM2 benchmark encode the same language.
+    testable: corpus
+    test: See D44.
+    kill: See D44.
+    tier: 3
+  - id: D44
+    page: 391
+    chapter: 10
+    kind: result
+    status: active
+    claim: Cypro-Minoan writes one language across its three subcorpora.
+    testable: corpus
+    test: Needs a CM corpus.
+    kill: A CM target is not significant against the CM2 benchmark.
+    tier: 3
+
+  # Chapter 11: Eteocypriot and Linear A against Cypro-Minoan
+  - id: D45
+    page: 417
+    chapter: 11
+    kind: control
+    status: active
+    claim: Positive control, both directions. LB and CS match each other.
+    testable: corpus
+    test: Buildable from DAMOS and the IG XV 1 Cypriot corpus.
+    kill: Either direction is not significant.
+    tier: 2
+  - id: D46
+    page: 419
+    chapter: 11
+    kind: control
+    status: active
+    claim: Negative control, both directions. LA and CS do not match.
+    testable: corpus
+    test: Buildable from the LA corpus and the Cypriot corpus.
+    kill: Either direction is significant.
+    tier: 2
+  - id: D47
+    page: 419
+    chapter: 11
+    kind: control
+    status: active
+    claim: Negative control, both directions. Eteocypriot and Greek-language CS do not match, so Eteocypriot is not Greek.
+    testable: corpus
+    test: Needs the Eteocypriot texts separated from the Greek ones in the Cypriot corpus.
+    kill: Either direction is significant.
+    tier: 3
+  - id: D48
+    page: 431
+    chapter: 11
+    kind: result
+    status: active
+    claim: LB and CM do not match in either direction, so CM is not Greek.
+    testable: corpus
+    test: Needs a CM corpus.
+    kill: Either direction is significant.
+    tier: 3
+  - id: D49
+    page: 431
+    chapter: 11
+    kind: result
+    status: active
+    claim: LA and CM do not match in either direction, so they write different languages.
+    testable: corpus
+    test: Needs a CM corpus.
+    kill: Either direction is significant.
+    tier: 3
+  - id: D50
+    page: 432
+    chapter: 11
+    kind: result
+    status: active
+    claim: Eteocypriot and CM match in both directions, so they write the same language (possibly at different stages) and CS values can be carried over to look-alike CM signs.
+    testable: corpus
+    test: Needs a CM corpus and the Eteocypriot texts.
+    kill: Either direction is not significant.
+    tier: 3
