@@ -12,6 +12,7 @@ Preparation, December 2026. Nothing here is a finding yet.
 - The locked test set is fixed: [locked/](locked/README.md).
 - First look at the sources, their licences and how far they disagree: [docs/sources.md](docs/sources.md).
 - Working rules: [docs/protocol.md](docs/protocol.md).
+- What a replication of Davis 2026 has to reproduce: [docs/davis-replication.md](docs/davis-replication.md).
 
 Plan: corpus audit first, then a replication of Davis 2026. Go or stop review in June 2027.
 
