@@ -39,3 +39,9 @@ python3 -I tools/pair_counts.py sources/upstream/kaphtor/data/linear-a/corpus.js
 ```
 
 Upstream data keeps its own licence and is not redistributed here. See [docs/sources.md](docs/sources.md).
+
+## Licence
+
+Everything original in this repository, code, text and data alike, is dedicated to the public domain under [CC0 1.0](LICENSE). Use it for anything, with or without credit.
+
+This covers only our own work. The upstream corpora and the books we study keep their own terms and are not part of the repository; see [docs/sources.md](docs/sources.md). The hypotheses in `priors/` are our own restatements of published claims and cite their source.
