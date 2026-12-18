@@ -325,7 +325,7 @@ The field distinguishes the **combinatorial** method (work out meaning from cont
 ### Practical setup
 
 - **Stack.** Python for the analysis, a git repository as the lab notebook, Claude Code with subagents for the roles above. The strongest model for the proposer and adversary; cheaper models for bulk classification.
-- **Start from what exists.** Fork or read kaphtor for its reconciled corpus and its Claude Code skills, and lineara.xyz for inscription images and transcriptions. Check licences first: SigLA is CC BY-NC-SA 4.0, kaphtor data is CC BY 4.0.
+- **Start from what exists.** Fork or read kaphtor for its reconciled corpus and its Claude Code skills, and lineara.xyz for inscription images and transcriptions. Check licences first: SigLA is CC BY-NC-SA 4.0. kaphtor's own additions are CC BY 4.0, but its corpus builds on SigLA and so carries CC BY-NC-SA 4.0 as well (see [sources.md](sources.md)).
 - **Keep context clean.** The adversary and the statistician must not see the proposer's reasoning, only its claim. This is the main defence against agents agreeing with each other.
 - **Talk to specialists early.** A short, modest note with a replication result will get more attention than a claimed decipherment. Brent Davis, Ester Salgarella, Silvia Ferrara's INSCRIBE group in Bologna and the Aegeanet mailing list are the natural audience.
 - **Budget for a null result.** Decide in advance that "we showed rigorously that X cannot be determined from this corpus" counts as success. It does, and it is the most likely kind.
