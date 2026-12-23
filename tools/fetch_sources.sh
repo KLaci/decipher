@@ -1,12 +1,15 @@
 #!/bin/sh
-# Fetch the upstream corpora into sources/ (gitignored) at the commits this repo was checked against.
+# Fetch the upstream corpora at the commits this repo was checked against.
 # Needs git and git-lfs. Nothing fetched here is redistributed by this repo: see docs/sources.md.
+# The Linear A repositories contain the locked documents, so they live outside the working tree
+# (docs/protocol.md). Controls and reading material stay in sources/ (gitignored).
 set -eu
 root="$(cd "$(dirname "$0")/.." && pwd)/sources"
-mkdir -p "$root/upstream" "$root/controls/damos" "$root/controls/neurodecipher"
+upstream="${DECIPHER_UPSTREAM:-$HOME/.local/share/decipher/upstream}"
+mkdir -p "$upstream" "$root/controls/damos" "$root/controls/neurodecipher"
 
 fetch() { # name url commit
-  dir="$root/upstream/$1"
+  dir="$upstream/$1"
   [ -d "$dir/.git" ] || git clone --quiet "$2" "$dir"
   git -C "$dir" fetch --quiet origin "$3"
   git -C "$dir" checkout --quiet "$3"
