@@ -39,3 +39,10 @@ Fewer than four slot pairs, or p of 0.05 or more.
 
 ## Outcome
 
+
+- 2026-12-24, script at commit 688bb17, `--corpus la-confirm`, 20,000 shuffles.
+- 89 inscriptions off the administrative supports in the confirm half; 14 hold a formula word (S1 in 8 inscriptions at 5 sites, S2 in 4 at 3, S3 in 3 at 2, S4 in 4 at 3, S5 in 4 at 2); 5 hold two or more slots.
+- Slot pairs in formula order: 16 of 16, p 0.0002. One inscription holds all five slots in order.
+- Kill condition not met. With the definition half (21 of 21) the open split has 37 of 37 pairs in order.
+- Adversary verdict: pending
+- Ledger status: pending
