@@ -5,7 +5,7 @@ date: 2026-12-23
 layer: structure
 track: accounting
 builds_on: [H0001]
-status: registered
+status: tested
 ---
 
 ## Claim
@@ -47,3 +47,8 @@ The number of instances has p of 0.05 or more.
 ## Outcome
 
 Appended after the test. Never edit the sections above once this is filled in.
+
+- 2026-12-23, script at commit 5c8a3fc, `--perms 20000`: 23 documents with a total, 7 with 2 or more. Grand-total instances 0, shuffled mean 3.22, p 1.0.
+- Kill condition met. Dead in the open split.
+- Adversary verdict: pending
+- Ledger status: pending

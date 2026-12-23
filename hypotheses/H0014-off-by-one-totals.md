@@ -5,7 +5,7 @@ date: 2026-12-23
 layer: structure
 track: accounting
 builds_on: [H0001, H0013]
-status: registered
+status: tested
 ---
 
 ## Claim
@@ -45,3 +45,8 @@ off_by_one has p of 0.05 or more.
 ## Outcome
 
 Appended after the test. Never edit the sections above once this is filled in.
+
+- 2026-12-23, script at commit 5c8a3fc: off_by_one 2 (O0027:5 by -1, O0346:9 by +1), shuffled mean 0.37, p 0.030.
+- Prediction met, kill condition not met. Two instances; p does not survive correction over the 9 rows of the class table (Bonferroni 0.27). The explore half of H0001 had already shown near misses, so this is not a blind result.
+- Adversary verdict: pending
+- Ledger status: pending

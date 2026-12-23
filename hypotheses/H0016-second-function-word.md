@@ -5,7 +5,7 @@ date: 2026-12-23
 layer: structure
 track: accounting
 builds_on: [H0001]
-status: registered
+status: tested
 ---
 
 ## Claim
@@ -47,3 +47,8 @@ No pair without the total word passes. A passing pair made only of the total wor
 ## Outcome
 
 Appended after the test. Never edit the sections above once this is filled in.
+
+- 2026-12-23, script at commit 5c8a3fc, `--perms 5000`: 48 words x 9 relations = 432 tests. Three pairs pass, all of them the total word S156-S133 (multiple_prev 13, run_above 6, column_above 3). Best other pair: S050 minus_run, 1 hit, family-wise p 0.33; S103-S133 adjacent_diff, 2 hits, family-wise p 0.69.
+- Kill condition met: no second function word can be shown on this data.
+- Adversary verdict: pending
+- Ledger status: pending

@@ -5,7 +5,7 @@ date: 2026-12-23
 layer: structure
 track: accounting
 builds_on: [H0001]
-status: registered
+status: tested
 ---
 
 ## Claim
@@ -50,3 +50,9 @@ exact_column has p of 0.01 or more, or exact plus exact_column has p of 0.01 or 
 ## Outcome
 
 Appended after the test. Never edit the sections above once this is filled in.
+
+- 2026-12-23, script at commit 5c8a3fc, `--corpus la@anon --perms 10000`: 31 total entries in 23 documents. exact 4 (shuffled mean 0.26, p 0.0001), exact_column 1 (mean 0.00, p 0.0014), together 5 (p 0.0001).
+- Prediction partly failed: exact_column is 1, not the 3 or more predicted. It is one entry, O0371:12.
+- Kill condition not met. The support for columns is one entry and is too thin for more than open.
+- Adversary verdict: pending
+- Ledger status: pending

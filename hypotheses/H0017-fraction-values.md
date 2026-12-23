@@ -5,7 +5,7 @@ date: 2026-12-23
 layer: structure
 track: accounting
 builds_on: [H0001, H0013]
-status: registered
+status: tested
 ---
 
 ## Claim
@@ -48,3 +48,8 @@ Another assignment closes strictly more sums than the corpus values, or the corp
 ## Outcome
 
 Appended after the test. Never edit the sections above once this is filled in.
+
+- 2026-12-23, script at commit 5c8a3fc, `--perms 200`: 8 checkable sums with fractions in 7 documents. Corpus values close 2 (O0371:12, O1142:3); shuffled mean 0.26, p 0.010. The maximum over all assignments is 3, reached by 296 assignments.
+- Kill condition met: other assignments close strictly more than the corpus values. No glyph is pinned down: O0371:12 closes whatever the values, the third sum comes from changing a glyph that only one equation constrains, and F07 = 1/2 rests on the single sum O1142:3 (see tools/acct_detail.py).
+- Adversary verdict: pending
+- Ledger status: pending
