@@ -41,3 +41,13 @@ No lexicon under p 0.00625 on either rule. Then the vessel names give no measura
 
 ## Outcome
 
+
+- 2026-12-24, script at commit 3c84d98, 10,000 draws. Six labels: K-P, S-P, K-R-P, S-P-R, P-T-K, D-R-P.
+- Akkadian (62 vessel words): strict 2 of 6 against a chance of 1.5, p 0.48; lenient 3 against 2.6, p 0.57.
+- Hebrew (37): strict 2 against 0.4, p 0.048; lenient 3 against 0.9, p 0.043.
+- Syriac (9): none.
+- Proto-Semitic roots (77): strict 4 of 6 (K-P, S-P, K-R-P, P-T-K) against a chance of 1.9, p 0.058; lenient 4 against 2.5, p 0.16.
+- Kill condition met: nothing under 0.00625. Four of the six labels do have a Proto-Semitic vessel root with the same consonants, but two of six is what random roots give, because skeletons of two or three consonants over twelve classes are cheap to match. The uncorrected p values of Hebrew and Proto-Semitic sit at the 0.05 line.
+- Reading: the vessel names are neither confirmed nor excluded as Semitic loans. Six labels cannot carry the argument either way.
+- Adversary verdict: pending
+- Ledger status: pending
