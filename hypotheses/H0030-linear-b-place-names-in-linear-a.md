@@ -43,3 +43,7 @@ Near: p at or above 0.05. The near result is the one that decides; the exact res
 
 ## Outcome
 
+- 2026-12-24, script at commit ff79082, `--corpus la`, 10,000 decoy lists.
+- Near (decides): 0 of 21 listed places; decoys mean 0.23, maximum 2; p 1.0. Two matches would have been needed for p below 0.05.
+- Exact (not blind): 2 of 21 (PA-I-TO, SE-TO-I-JA); decoys 0.00, maximum 0; p 0.0001. Both were known from H0010.
+- Kill condition met. Ledger status (proposed): Dead. The exact count stands as a description, not as a test.

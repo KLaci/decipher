@@ -39,3 +39,8 @@ p at or above 0.05.
 
 ## Outcome
 
+- 2026-12-24, script at commit dbd4315, `--corpus la`, 5,000 redeals.
+- 380 types without exact match; twins 16; redeal mean 8.86, maximum 20, p 0.0114. Kill condition not met.
+- Post hoc (`tools/names_stem_check.py`): the registered null can create exact matches, which its statistic drops, so it may run low. Counting exact or twin in the null: mean 10.47, p 0.042. The Linear B cuts stay at p 0.009 or lower, shuffled Linear A 0.35.
+- Adversary verdict: pending
+- Ledger status (proposed): Open

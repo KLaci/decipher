@@ -42,3 +42,9 @@ p at or above 0.05 under either null.
 
 ## Outcome
 
+- 2026-12-24, script at commit ff79082, `--corpus la`, 2,000 permutations.
+- 390 types; final-vowel twins without exact match 16. Relabel null mean 1.02, maximum 7, p 0.0005. Order null mean 7.11, maximum 15, p 0.0005.
+- Decoy rule (final consonant): 11; relabel mean 2.09, p 0.0005; order mean 9.42, p 0.35.
+- Kill condition not met. Against the order null about 7 of the 16 are expected by accident, and the test does not say which.
+- Adversary verdict: pending
+- Ledger status (proposed): Probable
