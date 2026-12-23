@@ -44,3 +44,11 @@ For 1: any region with enough material (60 pairs or more) under 2 SD. For 2: two
 
 ## Outcome
 
+
+- 2026-12-24, script at commit db0043e, 5,000 permutations, 47 shared signs, Linear A benchmark 353 pairs, Pylos cut to 353.
+- Prediction 1 met. Against the Linear A benchmark: west 33 of 70 (+5.9 SD), north central 59 of 162 (+6.2 SD), east central 20 of 47 (+3.2 SD), east 74 of 175 (+8.0 SD). The book has +5.4, +7.8, +3.8, +8.4 on the whole corpus.
+- Prediction 2 failed, kill condition met for this part: against Pylos the west scores +2.3 SD (18 of 70, p 0.019) and the east central +2.2 SD (14 of 47, p 0.030); north central +1.9, east -0.4. By the 2 SD rule two Linear A regions "match" Greek. Linear B sites against the Linear A benchmark do not: Mycenae +0.9, Thebes -0.3, Knossos +1.2.
+- Prediction 3 met under both conventions: every region scores above the highest of 116 to 118 spelled lexica cut to its own size (west +5.8 against a highest lexicon of +3.0 and +3.5; north central +6.1 against +4.6 and +4.7; east central +3.3 against +3.3 and +2.8; east +8.0 against +4.4 and +5.0).
+- Reading: the regions share with the south central benchmark more than a sound pattern. No unrelated language written with the same values comes as close. That supports one language, or at least one stock of words, names and formulas, across Crete, and it does so on a firmer footing than the 2 SD rule. The "not Greek" half cannot be had from the 2 SD rule on this material; it rests on the other evidence (H0021, H0022).
+- Adversary verdict: pending
+- Ledger status: pending

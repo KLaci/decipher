@@ -38,3 +38,9 @@ A quarter or fewer of the lexica reach 2 SD under both conventions. Then the rul
 
 ## Outcome
 
+
+- 2026-12-24, script at commit db0043e, lexica cut to 175 pairs, 500 permutations each.
+- Convention `lb`: 42 of 116 lexica (36 percent) score 2 SD or more against the Linear A benchmark, median +1.7 SD; highest Icelandic +4.7, Northern Khanty +4.6, Uzbek +4.0. Convention `cv`: 46 of 116 (40 percent), highest Northern Khanty +4.9, Uzbek +4.5, Korean +4.1.
+- Prediction met, kill condition not met. The rule has a false positive rate near 40 percent against Linear A and near 70 percent against Pylos, where 2.3 percent is implied. A match by this rule shows that two texts use the same sign values for languages that are not wildly different in sound. It cannot show that they write one language. This bears on priors D30, D31, D35 and D39; D31 is rescued by the calibrated test in H0026, the others are not tested here.
+- Adversary verdict: pending
+- Ledger status: pending
