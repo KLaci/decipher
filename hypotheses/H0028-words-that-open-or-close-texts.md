@@ -41,3 +41,10 @@ No type under family-wise p 0.025 in either role.
 
 ## Outcome
 
+
+- 2026-12-24, script at commit fcc72b1, `--corpus la@anon`, 5,000 shuffles: 85 texts of three or more words, 18 word types in three or more texts.
+- Role "last": S156-S133 is the last word in 15 of its 21 texts, expected 4.3, family-wise p 0.0002. Next is S103-S133 with 4 of 8, family-wise p 0.45.
+- Role "first": S021-S148-S075-S117-S080-S168 in 3 of 3 texts (family-wise p 0.05), S113-S081 in 3 of 4 (0.10). Neither passes.
+- Kill condition not met. Key opened after the run: S156-S133 is KU-RO, the total word of H0001, now placed by position alone. S103-S133 is KI-RO. The two near misses in the first role are A-TA-I-*301-WA-JA (the opening of the stone vessel formula, H0024) and KA-PA.
+- Adversary verdict: pending
+- Ledger status: pending
