@@ -1,0 +1,43 @@
+---
+id: H0028
+title: Some words open or close texts more often than their frequency explains
+date: 2026-12-24
+layer: structure
+track: word classes
+builds_on: [H0001]
+status: registered
+---
+
+## Claim
+
+Administrative texts have headings and closing terms. On anonymised signs, at least one word type stands first in its texts, or last, more often than a random order of the words would give.
+
+## Prediction
+
+`tools/word_roles.py --corpus la@anon`: some word type has a family-wise p below 0.025 in the role "first" or in the role "last". The total word S156-S133 (H0001) is expected among the late words but need not be last, since its number follows it and other entries can come after.
+
+## Test
+
+- Script: `tools/word_roles.py`, developed on Linear B and synthetic text
+- Data: open split, anonymised, texts with three or more clean words of 2+ signs, word types in three or more texts
+- Statistic: texts in which the type is the first word, and the last word
+- Null baseline: word order shuffled inside each text, 5,000 times; family-wise p over all types by the smallest pointwise p
+
+## Kill condition
+
+No type under family-wise p 0.025 in either role.
+
+## Free choices
+
+- Two roles: Bonferroni 2
+- Minimum of three texts, words of 2+ signs, texts of 3+ words: 1 option each
+- Record sides are separate texts: 2 options
+
+## Controls
+
+- Linear B cut to Linear A size, two seeds: PU-RO (Pylos, the heading of a tablet) is first in 3 of 3 and 4 of 4 texts, family-wise p 0.10 and 0.0075. PE-MO (seed) and KO-WO (boy) are last in 6 of 7 and 6 of 6, 6 of 6 and 12 of 13 texts, family-wise p 0.0005 to 0.03.
+- All of Linear B: the same words and more, all at the floor.
+- Synthetic: smallest family-wise p 0.14. Words dealt out again among texts: no type in three texts.
+
+## Outcome
+
