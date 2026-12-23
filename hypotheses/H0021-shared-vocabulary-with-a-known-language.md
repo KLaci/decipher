@@ -52,3 +52,6 @@ No lexicon reaches z of 6 as the first-ranked one under either convention. Then 
 - The one list that is near the top in all four runs is the substrate words in Greek (rank 2 or 3, z +2.0 to +3.2). Its hits are mostly the names already found in H0010 (PA-I-TO, MA-TE-RE, PA-RA-NE). Not significant; recorded as a lead.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: KILL: the negative conclusion of no shared vocabulary; the run stands only as a failure to find
+- Ledger status, 2026-12-24: Dead, kill condition met for the registered claim
+- Post hoc, 2026-12-24: the adversary found two transliteration bugs in the word list reader (Hebrew ch read as the Z series; the plain h of the Hittite, Luwian and Amarna lists dropped). Fixed in `tools/lexica.py` (`prep_hebrew`, `prep_laryngeal`) and rerun with convention lb: the best lexical z is unchanged (+3.12, nelex:lbe; then nelex:tur +2.69, greek-substrate-words +2.02). Hebrew goes from lexical z +1.17 (rank 11) to +0.50 (rank 29), Hittite 1936 from +1.17 to -0.28, Luwian from +0.62 to +0.96. No lexicon reaches 6. Output: `out/posthoc-lang-la-lb.txt`.

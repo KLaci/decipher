@@ -52,3 +52,5 @@ Appended after the test. Never edit the sections above once this is filled in.
 - Kill condition met: no second function word can be shown on this data.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

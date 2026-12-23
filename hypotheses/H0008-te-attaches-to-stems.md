@@ -42,3 +42,5 @@ Fewer than 3 attachments for TE, or p at or above 0.05.
 - 2026-12-23, script at commit 46a9dff, `--corpus la --perms 2000`: TE is not among the signs that attach to an attested stem above chance. The signs that do best are JA (6 against a redealt mean of 2.0, p 0.0075) and ME (3 against 0.55, p 0.0095); neither survives a Bonferroni correction over the 20 or so final signs tested.
 - Kill condition met. On the open split, final TE is frequent (second strongest final outlier, H0005) but there is no evidence that it is added to words that also stand bare.
 - Ledger status: Dead
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corpus as C  # noqa: E402
 import lab  # noqa: E402
+import lexica  # noqa: E402
 import spell as S  # noqa: E402
 
 VESSEL = re.compile(r"\b(vessel|bowl|cup|jar|pot|jug|goblet|vase|pitcher|basin|flask|beaker|cauldron|kettle|bottle|"
@@ -64,7 +65,8 @@ def load(data_dir):
             rows = json.load(open(path, encoding="utf-8"))["roots"]
         entries = []
         for r in rows:
-            sk = form_skeleton(r.get(fkey) or "")
+            form = r.get(fkey) or ""
+            sk = form_skeleton(lexica.prep_hebrew(form) if name == "hebrew" else form)
             if sk:
                 entries.append((sk, bool(VESSEL.search(str(r.get(mkey, ""))))))
         out[name] = entries

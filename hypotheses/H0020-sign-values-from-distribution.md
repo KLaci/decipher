@@ -53,3 +53,5 @@ Consonant top-1 accuracy not above the null at p below 0.05. In that case no val
 - What the pass does add: the consonant series of the grid can be partly recovered from Linear A distribution alone, a second line of support for H0002.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Open, p does not survive correction and no adversary has seen it

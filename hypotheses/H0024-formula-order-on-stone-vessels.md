@@ -46,3 +46,5 @@ Fewer than four slot pairs, or p of 0.05 or more.
 - Kill condition not met. With the definition half (21 of 21) the open split has 37 of 37 pairs in order.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: WEAKENED: fell, the strength of the confirm p (needs IOZa2, damaged readings and a fixed start together); the order stands
+- Ledger status, 2026-12-24: Open, the method has no known-answer control, which the protocol requires before it counts

@@ -50,3 +50,5 @@ Appended after the test. Never edit the sections above once this is filled in.
 - Prediction met, kill condition not met. Two instances; p does not survive correction over the 9 rows of the class table (Bonferroni 0.27). The explore half of H0001 had already shown near misses, so this is not a blind result.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Open, p does not survive correction

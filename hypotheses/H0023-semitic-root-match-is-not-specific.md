@@ -52,3 +52,6 @@ A Semitic lexicon is first of all lexica with a robust z of 3.5 or more under bo
 - Kill condition not met. The claim stands: Linear A words do match Semitic roots more often than sign-permuted words, and they match Dutch, Latvian and Bengali better. The root match is no evidence for a Semitic reading. By the control it is no evidence against one either.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: PASS: as a description; it is no evidence for or against Semitic
+- Ledger status, 2026-12-24: Probable, a descriptive result with no p value for the comparison
+- Post hoc, 2026-12-24: with the Hebrew ch read as a velar (bug found by the adversary, fixed in `tools/lexica.py`) 87 of 120 lexica still have z of 2 or more (median +2.74). Hebrew moves from z +3.06 (rank 42) to +3.39 (rank 33); Akkadian rank 19, Syriac rank 20 as before. Output: `out/posthoc-lang-la-lb.txt`.

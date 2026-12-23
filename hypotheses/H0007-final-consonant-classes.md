@@ -43,3 +43,5 @@ p at or above 0.05 for 3a.
 - Prediction met. Linear B at this size does not show the consonant effect (z -0.4 and -0.6), so it is a property of Linear A and not of the script family.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: WEAKENED: fell, the S series and the claim as one about consonant series; the pooled count stands
+- Ledger status, 2026-12-24: Probable, adversary WEAKENED caps it

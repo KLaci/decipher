@@ -46,3 +46,5 @@ p at or above 0.05 under the label-permutation null.
 - Reading: words tend to be built from signs of one vowel column, but neighbours share a vowel no more often than two signs anywhere in the same word. So there is no sign of the copied-vowel spelling that Linear B uses for clusters, and the excess under the label null may come from the weight of the A column alone. Linear B at this size passes both nulls (z +3.7 to +5.1 under the order null).
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: KILL: the whole result, an artefact of unequal sign frequencies
+- Ledger status, 2026-12-24: Dead, the registered null is passed by shuffled text

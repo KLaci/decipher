@@ -43,3 +43,5 @@ p at or above 0.05 under the label-permutation null.
 - Kill condition met. Linear A does not write a J sign after an I vowel or a W sign after a U vowel more often than chance. Linear B at the same size shows the effect at z = +8 to +12.
 - This kills the corpus test attached to D15, not the claim that the J and W series wrote glides. It does say that the Linear B spelling habit of a glide between vowels was not a Linear A habit, or that the sounds behind J and W behaved as full consonants.
 - Ledger status: Dead
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

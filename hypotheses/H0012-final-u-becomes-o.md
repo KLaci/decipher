@@ -43,3 +43,5 @@ Fewer than 3 pairs, or p at or above 0.05.
 - Kill condition met (fewer than 3 pairs).
 - What the table shows instead: 9 of the 11 final-vowel changes end in Linear B O, whatever the Linear A vowel (E to O 4, I to O 2, U to O 2, A to O 1). That pattern was seen after the run, the Linear B O column is the commonest ending in any case, and it has no baseline yet. It goes into the log as an observation, not a result.
 - Ledger status: Dead
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

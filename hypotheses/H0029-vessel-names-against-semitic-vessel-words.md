@@ -51,3 +51,6 @@ No lexicon under p 0.00625 on either rule. Then the vessel names give no measura
 - Reading: the vessel names are neither confirmed nor excluded as Semitic loans. Six labels cannot carry the argument either way.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met
+- Post hoc, 2026-12-24: the Hebrew list writes het as ch, which the reader took for the Z series (bug found by the adversary, fixed with `lexica.prep_hebrew` in `tools/vessel_names.py`). Rerun: Hebrew strict 2 (chance 0.63, p 0.118), lenient 3 (chance 1.25, p 0.107); before the fix p 0.048 and 0.043. Akkadian, Syriac and Proto-Semitic unchanged (Proto-Semitic strict 4 of 6, chance 1.91, p 0.058). Output: `out/posthoc-vessel.txt`.

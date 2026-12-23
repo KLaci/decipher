@@ -1,11 +1,13 @@
 """Which words open documents, and which close them, more often than their frequency explains?
 
 For every word type found in --min-docs or more texts: the number of texts in which it is the
-first word (role "first") or the last word (role "last"). Null: the order of the words inside
+first word (role "first"), the second word ("second") or the last word ("last"). Null: the order of the words inside
 each text is shuffled. The family-wise p of a type is the share of shuffles in which some type
 has a pointwise p as small as its own. Texts with fewer than three words are left out.
 
-Usage: python3 -I tools/word_roles.py --corpus la@anon [--min-docs 3] [--min-len 2] [--perms 5000] [--seed 1]
+Usage: python3 -I tools/word_roles.py --corpus la@anon [--min-docs 3] [--min-len 2] [--max-len 99]
+           [--roles first,last] [--perms 5000] [--seed 1]
+--max-len limits the word types that are tested; the texts keep all words of --min-len or more.
 """
 import argparse
 import random
@@ -27,6 +29,8 @@ def main():
     ap.add_argument("--perms", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--top", type=int, default=6)
+    ap.add_argument("--max-len", type=int, default=99)
+    ap.add_argument("--roles", default="first,last")
     a = ap.parse_args()
     rng = random.Random(a.seed)
     texts = []
@@ -36,12 +40,14 @@ def main():
         if len(ws) >= 3:
             texts.append(ws)
     docs = Counter(w for ws in texts for w in set(ws))
-    types = sorted(w for w, n in docs.items() if n >= a.min_docs)
+    types = sorted(w for w, n in docs.items() if n >= a.min_docs and len(w) <= a.max_len)
     idx = {w: i for i, w in enumerate(types)}
     print(f"corpus {a.corpus}: {len(texts)} texts of 3+ words, {len(types)} word types in {a.min_docs}+ texts")
     if not types:
         return
-    for role, pick in (("first", 0), ("last", -1)):
+    for role, pick in (("first", 0), ("second", 1), ("last", -1)):
+        if role not in a.roles.split(","):
+            continue
         real = np.zeros(len(types), dtype=int)
         for ws in texts:
             if ws[pick] in idx:

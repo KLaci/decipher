@@ -44,3 +44,5 @@ p at or above 0.05.
 - Post hoc (`tools/names_stem_check.py`): the registered null can create exact matches, which its statistic drops, so it may run low. Counting exact or twin in the null: mean 10.47, p 0.042. The Linear B cuts stay at p 0.009 or lower, shuffled Linear A 0.35.
 - Adversary verdict: pending
 - Ledger status (proposed): Open
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Open, p does not survive correction and no adversary has seen it
