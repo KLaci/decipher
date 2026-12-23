@@ -7,6 +7,7 @@ Corpus selectors, accepted by every script as --corpus:
   shuf:<seed>   open split with the signs of every word shuffled inside the word
   mix:<seed>    open split with all word signs redealt across the corpus (word lengths kept)
   syn:<seed>    a synthetic CV language of Linear A size with no grammar
+  syn-total:<seed>  the same, with a planted total word on 30 percent of the documents
 A selector may end in "@anon" to run on the anonymised files.
 """
 import random
@@ -78,8 +79,9 @@ def redealt(records, seed):
     return _map_words(records, lambda signs: [next(it) for _ in signs])
 
 
-def synthetic(seed, n_words=LA_SIZE_WORDS, n_types=600):
-    """A grammarless CV language: Zipfian syllables, Zipfian lexicon, lengths like Linear A."""
+def synthetic(seed, n_words=LA_SIZE_WORDS, n_types=600, planted_total=0.0):
+    """A grammarless CV language: Zipfian syllables, Zipfian lexicon, lengths like Linear A.
+    With planted_total > 0, that share of documents ends in the word TO-TA plus the true sum."""
     rng = random.Random(seed)
     cons = ["", "D", "J", "K", "M", "N", "P", "Q", "R", "S", "T", "W", "Z"]
     sylls = [c + v for c in cons for v in "AEIOU"]
@@ -105,6 +107,11 @@ def synthetic(seed, n_words=LA_SIZE_WORDS, n_types=600):
                          "ok": True, "raw": ""})
             toks.append({"t": "B"})
             i += 1
+        if planted_total and k >= 3 and rng.random() < planted_total:
+            total = sum(t["v"] for t in toks if t["t"] == "N")
+            toks += [{"t": "W", "signs": ["TO", "TA"], "clean": True, "dotted": False, "lb": False,
+                      "rb": False, "restored": False, "raw": "TO-TA"},
+                     {"t": "N", "v": total, "ok": True, "raw": ""}, {"t": "B"}]
         recs.append({"id": f"SYN{len(recs)}", "doc": f"SYN{len(recs)}", "site": f"site{rng.randint(1, 5)}",
                      "support": "Tablet", "cls": "tablet", "scribe": "", "context": "", "findspot": "",
                      "half": "explore", "tokens": toks})
@@ -124,6 +131,9 @@ def select(spec):
         return C.load(lb_file)
     if name == "lb-cut":
         return lb_cut(C.load(lb_file), int(arg or 0))
+    if name == "lb-size":  # lb-size:<clean word tokens>:<seed>
+        n, _, seed = arg.partition(":")
+        return lb_cut(C.load(lb_file), int(seed or 0), target=int(n))
     if name == "lb-kn":
         return [r for r in C.load(lb_file) if r["site"] == "Knossos"]
     if name == "shuf":
@@ -132,6 +142,8 @@ def select(spec):
         return redealt(C.load(la_file), int(arg or 0))
     if name == "syn":
         return synthetic(int(arg or 0))
+    if name == "syn-total":
+        return synthetic(int(arg or 0), planted_total=0.3)
     raise SystemExit(f"unknown corpus selector {spec}")
 
 
