@@ -44,3 +44,11 @@ A Semitic lexicon is first of all lexica with a robust z of 3.5 or more under bo
 
 ## Outcome
 
+
+- 2026-12-24, script at commit c8f121f, relabel null 200 times, 121 lexica (120 after dropping the Greek list built from Linear B).
+- Prediction 1 met: 87 of 120 lexica have z of 2 or more against the relabel null (median +2.75) with lexica cut to 800 forms; 91 with whole lexica.
+- Prediction 2 met: the first lexica are Burushaski (+5.4), Dutch (+5.4), Latvian (+5.1), Bengali (+5.0), Sakha (+4.9). Semitic ranks: Akkadian 19 (z +4.0), Syriac 20 (+4.0), Hebrew 42 (+3.1), Amarna Canaanite 51 (+2.9), Arabic 67 (+2.6), Modern Hebrew 74 (+2.4), Aramaic roots 90 (+1.9), Proto-Semitic 102 (+1.5). Largest robust z of a Semitic lexicon: +1.07.
+- Prediction 3 met: all Semitic z values lie inside or below what Linear B gives for the same lexica (+2.0 to +4.3).
+- Kill condition not met. The claim stands: Linear A words do match Semitic roots more often than sign-permuted words, and they match Dutch, Latvian and Bengali better. The root match is no evidence for a Semitic reading. By the control it is no evidence against one either.
+- Adversary verdict: pending
+- Ledger status: pending

@@ -43,3 +43,12 @@ No lexicon reaches z of 6 as the first-ranked one under either convention. Then 
 
 ## Outcome
 
+
+- 2026-12-24, script at commit c8f121f, 200 pseudo lexica per language, 442 word types in plain grid signs, 291 of 3+ signs, 118 vocalised lexica.
+- Lexica cut to 800 forms. Convention `lb`: best is Lak (10 hits against 3.6, z +3.1), then Turkish (+2.7), substrate words in Greek (+2.0). Convention `cv`: Dargwa (+3.0), substrate words in Greek (+2.4), Lak (+2.4).
+- Whole lexica. `lb`: Turkish (+2.5), Lule Sami (+2.4), substrate words in Greek (19 hits against 12.2, +2.2). `cv`: Dargwa (+4.8), substrate words in Greek (21 against 11.3, +3.2).
+- Named candidates, best z in the four runs: Akkadian +2.2, Hebrew +1.6, Syriac +0.5, Amarna Canaanite -0.0, Proto-Semitic -0.3, Arabic +1.5, Luwian +0.6, Hittite +1.4, Hurrian 0.0 (no hit), Hattic -0.8 (no hit), Modern Greek +0.7.
+- Kill condition met: no lexicon reaches z of 6. No shared vocabulary with any of the 118 lexica is shown. By the controls this is what one also gets for Linear B against Modern Greek, so it rules out no language; it only says that none of these word lists is the language of the tablets or a close dialect of it.
+- The one list that is near the top in all four runs is the substrate words in Greek (rank 2 or 3, z +2.0 to +3.2). Its hits are mostly the names already found in H0010 (PA-I-TO, MA-TE-RE, PA-RA-NE). Not significant; recorded as a lead.
+- Adversary verdict: pending
+- Ledger status: pending
