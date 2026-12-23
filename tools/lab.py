@@ -131,6 +131,9 @@ def select(spec):
         return C.load(lb_file)
     if name == "lb-cut":
         return lb_cut(C.load(lb_file), int(arg or 0))
+    if name == "lb-size":  # lb-size:<clean word tokens>:<seed>
+        n, _, seed = arg.partition(":")
+        return lb_cut(C.load(lb_file), int(seed or 0), target=int(n))
     if name == "lb-kn":
         return [r for r in C.load(lb_file) if r["site"] == "Knossos"]
     if name == "shuf":
