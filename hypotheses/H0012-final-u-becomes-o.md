@@ -39,3 +39,7 @@ Fewer than 3 pairs, or p at or above 0.05.
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff: U to O 2 of 45 types; all other vowel changes 9 of 1,407 chances; Fisher one-sided p 0.043.
+- Kill condition met (fewer than 3 pairs).
+- What the table shows instead: 9 of the 11 final-vowel changes end in Linear B O, whatever the Linear A vowel (E to O 4, I to O 2, U to O 2, A to O 1). That pattern was seen after the run, the Linear B O column is the commonest ending in any case, and it has no baseline yet. It goes into the log as an observation, not a result.
+- Ledger status: Dead

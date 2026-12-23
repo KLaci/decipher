@@ -44,3 +44,11 @@ No word reaches a family-wise p below 0.01 on the whole open split, or the top w
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff, `--corpus la@anon --perms 2000`: 144 documents with 3+ exact quantities, 970 entries. One word passes: S156-S133, 6 sum hits in 26 quantified entries, family-wise p 0.0010. No other word has more than 1 hit. Sum-hit entries overall 30 against a shuffled mean of 20.0 (p 0.008).
+- Halves: explore, top word S156-S133 with 2 hits (family-wise p 0.22 on its own); confirm, top word S156-S133 with 4 hits (family-wise p 0.002). Same top word in both, as predicted.
+- Faces joined (`--by-doc`): S156-S133, 6 hits in 27, family-wise p 0.0005.
+- Key opened after the run: S156-S133 is KU-RO. The blind pipeline returns the accepted total word and nothing else.
+- Only 6 of 26 KU-RO entries are exact sums of the run above them. A look at the explore half shows why: columns of two commodities interleaved (HT 118, HT 123+124a), damaged entries, and totals that miss by one (HT 94a: 111 against 110; HT 119: 159 against 160). A column-aware audit is registered separately as H0013.
+- Prediction met. Kill condition not met.
+- Adversary verdict: pending
+- Ledger status: pending

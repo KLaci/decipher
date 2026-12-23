@@ -40,3 +40,9 @@ p at or above 0.05 under the label-permutation null.
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff, `--corpus la --perms 5000`: 1,030 neighbour pairs. Same vowel 262. Label-permutation null: mean 204.3, z = +3.19, p 0.0020. Order null: mean 262.3, z = -0.04, p 0.55.
+- Halves, label null: explore z = +2.51, p 0.0098; confirm z = +3.09, p 0.0030. Order null: no effect in either half.
+- The prediction asked for both nulls and only the first is met. The kill condition (label null) is not met.
+- Reading: words tend to be built from signs of one vowel column, but neighbours share a vowel no more often than two signs anywhere in the same word. So there is no sign of the copied-vowel spelling that Linear B uses for clusters, and the excess under the label null may come from the weight of the A column alone. Linear B at this size passes both nulls (z +3.7 to +5.1 under the order null).
+- Adversary verdict: pending
+- Ledger status: pending

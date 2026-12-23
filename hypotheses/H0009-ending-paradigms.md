@@ -39,3 +39,7 @@ p at or above 0.05.
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff, `--corpus la --perms 2000`: 29 stems carry 2+ endings, giving 35 ending pairs. None of the pairs recurs on a second stem: 5b = 0 against a redealt mean of 0.7, p 1.0.
+- Kill condition met. Linear B at the same size shows 3 or 4 recurring pairs (JA/JO, NA/NO, RA/RO) with p 0.004 and 0.002. Kober's kind of evidence for inflection is not in the Linear A open split.
+- This does not show that Minoan had no inflection. It shows that the proof which worked for Linear B at this corpus size does not work here.
+- Ledger status: Dead

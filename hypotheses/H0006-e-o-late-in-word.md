@@ -39,3 +39,7 @@ p at or above 0.05.
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff, `--corpus la --perms 2000`: 163 E and O signs in the last two positions against a shuffled mean of 124.1, z = +5.83, p 0.0005.
+- Prediction met. The distribution D19 describes is there. Linear B at this size shows it as well (z +4.4 to +6.1), so the test cannot tell the history D19 proposes (late vowels from contraction) from plain suffix vowels.
+- Adversary verdict: pending
+- Ledger status: pending

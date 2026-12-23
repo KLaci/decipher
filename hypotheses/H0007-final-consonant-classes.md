@@ -39,3 +39,7 @@ p at or above 0.05 for 3a.
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff, `--corpus la --perms 2000`: 217 N, R, S, T signs in final position against a shuffled mean of 165.3, z = +5.92, p 0.0005. Vowel half: 111 E and O signs in final position against 62.0, z = +7.95.
+- Prediction met. Linear B at this size does not show the consonant effect (z -0.4 and -0.6), so it is a property of Linear A and not of the script family.
+- Adversary verdict: pending
+- Ledger status: pending

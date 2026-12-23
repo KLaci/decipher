@@ -40,3 +40,9 @@ Fewer than 5 matches, or p at or above 0.05 under either null.
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff, `--corpus la --perms 2000`: 390 Linear A word types of 3+ signs. Exact matches in Linear B: 10 (Knossos 6, mainland 4). Relabel null: mean 0.23, maximum 3. Order null: mean 1.44, maximum 7. p 0.0005 under both.
+- Matched: A-RO-TE (mainland), A-TI-KA (Knossos), DA-I-PI-TA (Knossos), DA-MA-TE (mainland), I-TA-JA (Knossos), KU-MI-NA (mainland), MA-TE-RE (mainland), PA-I-TO (Knossos), PA-RA-NE (Knossos), SE-TO-I-JA (Knossos).
+- Listed alternative, 4+ signs: 2 matches, both at Knossos (DA-I-PI-TA, SE-TO-I-JA), nulls at 0.00.
+- Prediction met. The count says that the shared sign names produce far more shared words than random identifications. It does not say that each match is a shared name: on the mainland side at least DA-MA-TE and MA-TE-RE are ordinary Greek words, and the order null expects 1 or 2 accidents.
+- Adversary verdict: pending
+- Ledger status: pending

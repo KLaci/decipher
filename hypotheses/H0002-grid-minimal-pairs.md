@@ -47,3 +47,10 @@ p at or above 0.05 for the primary statistic. Between 0.01 and 0.05 the hypothes
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff, `--corpus la --perms 5000`: 584 word types, 49 grid signs, 755 minimal pairs. Either: 250 against a null mean of 198.4, z = +4.21, p 0.0002. Same consonant: 77 against 48.8, z = +4.30, p 0.0002. Same vowel: 173 against 149.6, z = +2.02, p 0.031.
+- By position: final, same consonant 47 against 26.2, z = +4.49, p 0.0002; initial, same vowel 82 against 65.0, z = +2.12, p 0.028; medial, nothing (21 pairs).
+- Halves: explore "either" z = +2.71, p 0.0064; confirm z = +3.31, p 0.0016.
+- Listed alternative, words of 3+ signs: 73 minimal pairs, either 33 against 19.2, z = +3.40, p 0.0018; final same consonant 7 against 2.0, p 0.004.
+- Prediction met. The consonant series carried over from Linear B behave as categories inside Linear A, most clearly at the word end, at about the strength Linear B itself shows at this size.
+- Adversary verdict: pending
+- Ledger status: pending

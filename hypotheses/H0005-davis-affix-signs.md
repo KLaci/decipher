@@ -41,3 +41,10 @@ A is not in the top three initial signs, or fewer than two of RE, RO, TE are in 
 
 ## Outcome
 
+- 2026-12-23, script at commit 46a9dff, `--corpus la --perms 2000`: 390 word types of 3+ signs, 56 signs with 5+ uses.
+- Initial: A first, 68 of 79 uses, shuffled mean 20.6, z = +12.4, p 0.0005. Then I (z = +3.44), O (+3.44), *306 (+3.34), QA (+2.99).
+- Final: RE first (27 of 44, z = +5.10), TE second (23 of 41, z = +4.57), NE third (13 of 19, z = +4.45), NA (+3.27), ME (+3.01), SE (+2.76), RO seventh (11 of 19, z = +2.53, p 0.012). TI ranks twelfth.
+- Prediction met: A first, and RE and TE in the top six. RO misses the top six by one rank. Of the two signs Davis added from earlier scholarship, I comes out second at the start and TI does not come out at the end. NE is as strong as TE and is not among the six.
+- The caution in the Controls section stands: initial A is what a pure vowel sign does in any CV script.
+- Adversary verdict: pending
+- Ledger status: pending
