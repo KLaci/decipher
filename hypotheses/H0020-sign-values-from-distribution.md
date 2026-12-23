@@ -44,3 +44,12 @@ Consonant top-1 accuracy not above the null at p below 0.05. In that case no val
 
 ## Outcome
 
+
+- 2026-12-23, script at commit 288bfeb, `--corpus la --perms 200`: 584 word types, 49 grid signs.
+- Consonant, leave one out: top-1 0.163 (8 of 49 signs) against a permuted-label mean of 0.057, p 0.015; top-2 0.286 against 0.114, p 0.010. Vowel: top-1 0.163 against 0.194, p 0.69. Nothing for the vowel.
+- The kill condition is not met, but the pass is thin: one consonant series in six is recovered, half the rate Linear B gives at the same size.
+- Second check, signs with a known value that were kept out of training: PA3 is put in the Z series, RA2 in S, TA2 in J, PU2 in K. All four are wrong.
+- Model guesses for the unread signs, for the record only: *301 D series, *21F K series, *118 K series, *306 N series. With a measured hit rate of one in six and four misses out of four on the outside check, these are not proposals. The entry for the unread signs is "cannot be determined from this corpus by this method".
+- What the pass does add: the consonant series of the grid can be partly recovered from Linear A distribution alone, a second line of support for H0002.
+- Adversary verdict: pending
+- Ledger status: pending
