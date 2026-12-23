@@ -1,0 +1,41 @@
+---
+id: H0024
+title: The words of the stone vessel formula keep one order
+date: 2026-12-24
+layer: structure
+track: libation formula
+builds_on: []
+status: registered
+---
+
+## Claim
+
+The inscriptions on stone vessels and other non-administrative objects repeat a formula whose words stand in a fixed order: a word with *301 after I or TI, a word with SA-SA-RA, a word opening with U-NA, a word opening with I-PI-NA, a word opening with SI-RU. The slots and the order were read off the explore half of the open split. The formula is known in the literature; the test is whether the order holds on inscriptions I have not looked at.
+
+## Prediction
+
+`tools/formula.py --corpus la-confirm`: at least four slot pairs can be tested, and the number standing in formula order is above the shuffled word order with p below 0.05. Formula words turn up in at least five inscriptions of the confirm half.
+
+## Test
+
+- Script: `tools/formula.py`
+- Data: confirm half of the open split, inscriptions not on tablets, nodules, roundels, sealings or bars; damaged words count when the defining signs are read
+- Statistic: slot pairs in the order S1 < S2 < S3 < S4 < S5 over inscriptions with two or more different slots
+- Null baseline: word order shuffled inside each inscription, 20,000 times
+
+## Kill condition
+
+Fewer than four slot pairs, or p of 0.05 or more.
+
+## Free choices
+
+- Slot patterns: fixed from the explore half before the confirm half was touched, 1 set
+- Supports included: 1 option
+
+## Controls
+
+- Definition half: 21 of 21 pairs in order, p 0.00005. This is circular and only shows the script runs.
+- The null of the test is its own negative control: an exact permutation of word order. The sign-shuffled corpus is not a control here, because it keeps word order.
+
+## Outcome
+
