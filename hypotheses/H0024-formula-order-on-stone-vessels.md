@@ -48,3 +48,5 @@ Fewer than four slot pairs, or p of 0.05 or more.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: WEAKENED: fell, the strength of the confirm p (needs IOZa2, damaged readings and a fixed start together); the order stands
 - Ledger status, 2026-12-24: Open, the method has no known-answer control, which the protocol requires before it counts
+- Adversary verdict, 2026-12-24: batch 6, R2, on the control of this test: WEAKENED. With entries as units it finds the Linear B formula at size; it passes any recurring words and fails with whole texts as units. On Linear A, slots chosen by rule give the same 16 of 16.
+- Ledger status, 2026-12-24: Probable (was Open). The known-answer control now passes at size (H0051) and has been reviewed. The claim is only that these recurring words have an order; 10 of the 16 pairs are one inscription.

@@ -159,3 +159,10 @@ What is left: Linear A words of three signs lie nearer to Linear B words than no
 
 - Scripts: `tools/adversary/b6_r1.py`, `b6_r2.py`, `b6_r2b.py`, `b6_r3.py`.
 - Outputs: `out/adversary/b6/b6_r1_*.txt`, `b6_r2_*.txt`, `b6_r2b_*.txt`, `b6_r3_*.txt`, and the reruns of the registered scripts (`r1_la_anon.txt`, `r1_lb_seed<s>.txt`, `r1_lb_seed<s>-dealt.txt`, `r2_h0050_v<k>.txt`, `r2_h0051_v<k>.txt` with their `-shuffled` twins, `r3_la_sets.txt`).
+
+## Notes added by the statistician (pass 3)
+
+Not the adversary's text. Two places where the report and its own outputs differ; neither changes a verdict.
+
+- R1, "MA passes in 3" of 40 draws: the separate runs give 2 (draws 1 to 10, 5,000 deals) and 3 (draws 11 to 40, 2,000 deals), so 5. E agrees at 9. MA sits near the bar of 0.025.
+- R2, "18 sets have four or more confirm pairs and 12 are under 0.05; the best is 8 of 8, p 0.017": this is the run with the formula words removed. With them left in the figures are 19, 13 and p 0.015.

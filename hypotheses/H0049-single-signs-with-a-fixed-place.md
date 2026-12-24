@@ -52,3 +52,5 @@ No single sign under family-wise p 0.025 in either role.
 - Limits: nearly all uses are from Haghia Triada (NI also at Khania). The test says that a sign is counted directly, not what it stands for.
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open. It passes the correction but has no control at size and no adversary review.
+- Adversary verdict, 2026-12-24: batch 6, R1: WEAKENED. The counts stand, but the null tests the class of single signs and not the sign; with single signs dealt among single-sign places no sign passes. This replaces 'not reviewed' above.
+- Ledger status, 2026-12-24: Dead (was Open). The registered null is invalid for single signs. Surviving part, Open: NI and *304 stand before numbers more often than dealing all words gives.

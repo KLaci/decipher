@@ -48,3 +48,6 @@ Fewer than 5 of the 10 draws show a passing sign, or a sign passes that is not o
 - Role "before a number", reported: DI passes in 8 draws, O in 6, PA in 4.
 - As registered, the control failed: I had written that any sign outside the seven counts against it. The numbers themselves say that the test finds the same four adjuncts in every draw of Linear A size and raises no alarm on dealt texts; whether E and MA are further adjuncts or noise this corpus cannot tell without a handbook.
 - Correction, 2026-12-24 (found by the adversary, batch 6): in the role "before a number" DI passes in 9 draws and O in 7, not 8 and 6; PA in 4 stands.
+- Adversary verdict, 2026-12-24: batch 6, R1: WEAKENED. The control passes adjuncts before goods signs while the Linear A result is before a number; the draws overlap.
+- Ledger status, 2026-12-24: Dead. The kill condition was met by its second clause. Surviving part, Open: KI, KU, PA and PE pass in every draw. Reproduced on seeds 1, 4, 7.
+- Note on the commands, 2026-12-24 (found by the statistician): the ten main runs used `--perms 5000 --top 8`. The dealt runs used `--deal-once <seed> --perms 2000 --top 1`, not 5,000 deals; the adversary's dealt reruns give a sign under 0.025 in 1 of 100 runs.

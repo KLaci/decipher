@@ -40,3 +40,5 @@ p at or above 0.05 with 5 or more uses of I and TE. With fewer uses the lead sta
 ## Outcome
 
 - Not run. The test needs the locked documents, which the agent cannot read. It is the owner's to start.
+- Adversary verdict, 2026-12-24: not reviewed. The lead comes from batch 6. Note: under the same null on Linear B, of the seven known signs only PE, KI, KU and PA pass (10, 8, 8, 3 of 10 draws).
+- Ledger status, 2026-12-24: Open. Not run; it needs the locked documents.
