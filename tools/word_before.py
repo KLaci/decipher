@@ -71,15 +71,10 @@ def main():
                 for w, flag in zip(ws, text[col]):
                     if flag and w in idx:
                         null[k, idx[w]] += 1
-        p_real = ((null >= real).sum(axis=0) + 1) / (a.perms + 1)
-        order = np.sort(null, axis=0)
-        p_null = np.empty(null.shape)
-        for j in range(len(types)):
-            p_null[:, j] = (a.perms - np.searchsorted(order[:, j], null[:, j], side="left")) / a.perms
-        min_null = p_null.min(axis=1)
+        p_real, p_fw = lab.familywise(real, null)
         print(f"-- role {role}")
         for j in np.argsort(p_real)[:a.top]:
-            fw = ((min_null <= p_real[j]).sum() + 1) / (a.perms + 1)
+            fw = p_fw[j]
             print(f"   {lab.fmt(types[j]):24s} {real[j]:2d} of {uses[types[j]]:2d} uses  expected {null[:, j].mean():5.2f}  "
                   f"p {p_real[j]:.4f}  family-wise p {fw:.4f}")
 

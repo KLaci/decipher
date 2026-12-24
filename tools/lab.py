@@ -238,6 +238,19 @@ def select(spec):
     raise SystemExit(f"unknown corpus selector {spec}")
 
 
+def familywise(real, null):
+    """Pointwise and family-wise p of every test (larger value = more extreme). The data row is
+    ranked among the shuffles, so a value above all shuffles cannot fall under what a shuffle can reach."""
+    import numpy as np
+    rows = np.vstack([np.asarray(real)[None, :], np.asarray(null)])
+    n = rows.shape[0]
+    p = np.empty(rows.shape)
+    for j in range(rows.shape[1]):
+        p[:, j] = (n - np.searchsorted(np.sort(rows[:, j]), rows[:, j], side="left")) / n
+    mins = np.sort(p.min(axis=1))
+    return p[0], np.searchsorted(mins, p[0], side="right") / n
+
+
 def word_types(records, min_len=2, strict=False):
     return Counter(w for _, _, w in C.words(records, clean=True, min_len=min_len, strict=strict))
 

@@ -121,14 +121,7 @@ def main():
     rng = random.Random(a.seed)
     null = np.stack([score(rng)[0] for _ in range(a.perms)])
     n = len(null)
-    # p of every value against its own test's null, for the data and for each shuffle
-    p_real = np.empty(nw * nr)
-    p_null = np.empty((n, nw * nr))
-    for j in range(nw * nr):
-        s = np.sort(null[:, j])
-        p_real[j] = (1 + n - np.searchsorted(s, real[j], "left")) / (1 + n)
-        p_null[:, j] = (n - np.searchsorted(s, null[:, j], "left")) / n
-    min_null = np.sort(p_null.min(axis=1))
+    p_real, p_fw = lab.familywise(real, null)
     print(f"corpus {a.corpus}: {nw} words in 3+ documents x {nr} relations = {nw * nr} tests, "
           f"{int((null.max(axis=0) > 0).sum())} of them can occur under the shuffle, {a.perms} shuffles")
     print("word\trelation\thits\tdocs_with_hit\tdocs_with_word\tshuffle_mean\tp\tp_familywise\tverdict")
@@ -136,7 +129,7 @@ def main():
     order = sorted((j for j in range(nw * nr) if real[j] > 0), key=lambda j: (p_real[j], -real[j]))
     for rank, j in enumerate(order):
         w, r = divmod(j, nr)
-        pf = (1 + np.searchsorted(min_null, p_real[j], "right")) / (1 + n)
+        pf = p_fw[j]
         nd = len(hitdocs[(w, r)])
         ok = pf < 0.05 and real[j] >= 3 and nd >= 2
         passes += bool(ok)
