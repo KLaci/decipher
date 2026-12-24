@@ -2,6 +2,9 @@
 agreement and anonymised, plus the Linear B control. Locked documents are skipped: this script
 writes nothing about them anywhere and prints aggregates only.
 
+With --locked first it builds the locked documents instead, for the one scoring at the end
+(tools/score_locked.py), into locked/texts/locked.json, and prints counts only.
+
 Writes (none of it committed):
   data/corpus/open.json        open records, real sign names
   data/corpus/open_anon.json   the same with opaque ids
@@ -13,6 +16,7 @@ Each open record carries half = explore | confirm (hash of the document id). Hyp
 from looking at the texts are formed on the explore half and tested on the confirm half.
 
 Usage: python3 -I tools/build_corpus.py <kaphtor corpus.json> <lineara.xyz LinearAInscriptions.js> <damos-corpus.json>
+       python3 -I tools/build_corpus.py --locked <kaphtor corpus.json> <lineara.xyz LinearAInscriptions.js>
 """
 import hashlib
 import json
@@ -69,15 +73,16 @@ def contains(seq, sub):
     return any(seq[i:i + n] == sub for i in range(len(seq) - n + 1))
 
 
-def build_la(kaphtor_path, xyz_path):
+def build_la(kaphtor_path, xyz_path, locked=False):
+    """The open records, or with locked=True the locked ones and nothing else."""
     raw = json.loads(Path(kaphtor_path).read_text(encoding="utf-8"))
     xyz = load_xyz(xyz_path)
     open_recs = []
     stats = Counter()
     for rid, rec in raw.items():
         stats["records"] += 1
-        if is_locked(rid):
-            stats["locked_skipped"] += 1
+        if is_locked(rid) != locked:
+            stats["open_skipped" if locked else "locked_skipped"] += 1
             continue
         tokens, aligned = C.tokenize_record(rec)
         stats["glyph_aligned"] += aligned
@@ -243,7 +248,20 @@ def summary(label, recs):
     print(f"{label}: {len(recs)} records, {docs} documents, tokens {dict(sorted(c.items()))}")
 
 
+def main_locked(kaphtor, xyz):
+    recs, stats = build_la(kaphtor, xyz, locked=True)
+    ids = set((C.ROOT / "locked" / "ids.txt").read_text(encoding="utf-8").split("\n")) - {""}
+    if {r["id"] for r in recs} != ids:
+        sys.exit("the locked records of this source are not the ids of locked/ids.txt")
+    print(f"upstream: {dict(stats)}")
+    summary("locked", recs)
+    dump(C.ROOT / "locked" / "texts" / "locked.json", recs,
+         {"source": "kaphtor corpus.json at the pinned commit", "licence": "upstream terms apply, not redistributed"})
+
+
 def main():
+    if sys.argv[1] == "--locked":
+        return main_locked(*sys.argv[2:4])
     kaphtor, xyz, damos = sys.argv[1:4]
     open_recs, stats = build_la(kaphtor, xyz)
     print(f"upstream: {dict(stats)}")
