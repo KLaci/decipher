@@ -46,3 +46,9 @@ Fewer than 50 percent of the samples reach p below 0.05, or the shuffled control
 
 ## Outcome
 
+- 2026-12-24, script at commit b6a5fa3. Outputs: `out/H0037-formula-control-entry.txt`, `out/H0037-formula-control-entry-shuffled.txt`.
+- Learned order: KE-KE-ME-NA < PA-RO < O-NA-TO < KO-TO-NA < DA-MO < PE-MO, the same as in H0036.
+- Test half: 147 entries with two or more slots, 745 of 1,017 slot pairs in the learned order (73 percent), p 0.0005 (the floor of 2,000 shuffles).
+- Samples of about 16 pairs (median 3 entries, 19 pairs): p below 0.05 in 55 percent, below 0.01 in 4 percent. Prediction 1 (70 percent) is not met. The kill line (50 percent) is not crossed.
+- Shuffled control: p below 0.05 in 4 percent of samples. Prediction 2 met.
+- Result: at the sample size of the Linear A test the method finds this known formula in about half of the samples and raises a false alarm in 4 percent. The Linear B formula is looser than the Linear A one: 73 percent of its pairs keep the order and no sample had every pair in order, where Linear A has 16 of 16 and 37 of 37.

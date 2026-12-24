@@ -42,3 +42,10 @@ Part A: fewer than 10 of the 20 draws of 970 entries return the total word at fa
 
 ## Outcome
 
+- 2026-12-24, scripts at commit 6965d96 (`tools/acct_totals.py` unchanged since H0001). Outputs: `out/H0035/`.
+- Part A, Sumerian accounts, 970 entries (73 documents on average): the total word is the word with the most sum hits in 0 of 20 draws. It is among the twelve most hit words in 4 draws and has a pointwise p below 0.01 in 1. Another word passes family-wise at 0.01 in 9 draws. The most hit words are u4 (6 draws), mu (6), udu (3), niga (2), iti, ki, masz2.
+- Part A with 144 documents: on top in 0 of 20; among the twelve most hit in 6; pointwise p below 0.01 in 2. Another word passes family-wise at 0.01 in 17 draws (mu 7, u4 5, udu 3, ki 2, iti 2, gu4 1).
+- Part B, all of Linear B with measured quantities joined: 643 documents, 4,658 entries, 82 sum-hit entries against 77.2 in the shuffle (p 0.27). TO-SO-DE is the most hit word with 4 hits in 99 entries, family-wise p 0.82; TO-SO 3 in 63. At 970 entries (10 draws): a form of the total word is on top in 2 draws, never below family-wise p 0.27.
+- Kill condition met. The method does not recover the known total word in either solved script, at Linear A size or on the whole of Linear B.
+- What the numbers show. In the Sumerian accounts the method does find words that stand before sums, with family-wise p at the floor, but they are not the total word: mu (year), u4 (day), iti (month) and ki open the closing formula of a tablet, after which the total is often written as a bare number, and udu (sheep), gu4 (ox) and niga are the goods of the entry before. Two features of that script defeat the reading rule: the number comes before its words, and goods are written as words where the Aegean scripts use separate signs. In Linear B the totals are there but few tablets sum their own entries, so there is next to nothing to find. Neither corpus is a fair known answer for this method, and I have no third one.
+- Consequence for H0001: it keeps the status the ledger gave it. The Sumerian run adds a caution to its reading: the method shows that the number after a word is a sum, not what the word means.
