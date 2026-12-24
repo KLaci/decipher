@@ -45,3 +45,4 @@ p at or above 0.05.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: WEAKENED: fell, O and the penultimate position; only E-vowel signs in final position stand
 - Ledger status, 2026-12-24: Probable, adversary WEAKENED caps it
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed on the locked documents (uncorrected, p 0.0002): size 32 new types of 3+ signs with an E-vowel sign, count 21 against 11.20 expected, p 0.0002. It counts partly the same words as H0005 (RE and TE) and H0007: three readings of one finding, not three confirmations. Status after: Probable.

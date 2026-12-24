@@ -52,3 +52,4 @@ Appended after the test. Never edit the sections above once this is filled in.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open, p does not survive correction
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): NO VERDICT, status unchanged: size 5 KU-RO entries with a number, count 0 against 0.01 expected, p 1.0000. A pass needs 2 hits, and a miss does not count at this size. Status after: Open.

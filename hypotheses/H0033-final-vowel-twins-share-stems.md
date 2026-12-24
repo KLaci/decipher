@@ -48,3 +48,4 @@ p at or above 0.05.
 - Ledger status, 2026-12-24: Open, p does not survive correction and no adversary has seen it
 - Adversary verdict, 2026-12-24: WEAKENED (batch 4, P1): the excess stands weakly and is not specific to names or the final vowel
 - Ledger status, 2026-12-24: Open. It fails the correction.
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed on the locked documents before correction (p 0.0204, Holm p 0.1836): size 90 new types of 3+ signs without an exact match, count 7 against 3.19 expected. Status after: Open.

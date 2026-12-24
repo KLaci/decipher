@@ -50,3 +50,4 @@ A is not in the top three initial signs, or fewer than two of RE, RO, TE are in 
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: PASS
 - Ledger status, 2026-12-24: Probable, one listed choice combination (tokens, 2+ signs) meets the kill condition and half the prediction is a property of the script
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): both halves PASS, passed on the locked documents (uncorrected). A first: size 11 new types of 3+ signs with A, count 10 against 3.08 expected, p 1.9e-05. RE or TE last: size 15 new types, count 11 against 4.88, p 0.0009. It counts partly the same words as H0006 and H0007: three readings of one finding, not three confirmations. RO is not part of the scored claim. Status after: Probable.

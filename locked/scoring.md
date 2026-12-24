@@ -164,3 +164,46 @@ Second pass, on commit db7f896, with the same limits. The adversary could not ki
 Not changed: the kill conditions of the six leads, which are registered. The adversary's note that H0053's wording does not say "in texts of 2+ words" needs no change: the count of its file (23 uses) is made that way.
 
 ## Outcome
+
+Run once on 24 December 2026 at commit ad8200f. The report is `ledger/reports/locked-score.txt` (commit a5a8014).
+
+- The build wrote 328 records in 308 documents: 218 clean words of 2+ signs, 178 word types, 131 of them new, 93 of those of 3+ signs. The two source files rebuilt the open split exactly and the ids were those of `ids.txt`.
+- Neither the build nor the run stopped. Nothing was repaired and nothing was run a second time; a second start is refused.
+- The deny rule was out of `.claude/settings.json` for the two commands and was put back from git directly after them. It was never committed in the lifted state.
+- No agent has opened the locked file. What is known of the locked documents is the report: counts, expected values and p values.
+
+| Test | Size | Count | Expected | p | Holm p | Verdict | By the rules |
+|---|---|---|---|---|---|---|---|
+| H0028 | 3 texts | 2 | 0.44 | 0.052 | | NO VERDICT | Solid, unchanged: under 8 texts a miss does not count |
+| H0001 | 4 entries | 2 | 0.08 | 0.0015 | | PASS | Open, unchanged: passed, uncorrected; its cap stands |
+| H0013 | 5 entries | 2 | 0.06 | 0.0005 | | PASS | Open, unchanged: passed, uncorrected; its cap stands |
+| H0014 | 5 entries | 0 | 0.01 | 1 | | NO VERDICT | Open, unchanged |
+| H0005a | 11 types | 10 | 3.08 | 0.00002 | | PASS | Probable, unchanged: both halves passed, uncorrected |
+| H0005b | 15 types | 11 | 4.88 | 0.0009 | | PASS | as above; shares words with H0006 and H0007 |
+| H0006 | 32 types | 21 | 11.20 | 0.0002 | | PASS | Probable, unchanged: passed, uncorrected; shares words |
+| H0007 | 18 types | 13 | 5.97 | 0.0005 | | PASS | Probable, unchanged: passed, uncorrected; shares words |
+| H0010 | 93 types | 3 | 0.41 | 0.0078 | | PASS | Probable, unchanged: passed, uncorrected |
+| H0024 | 2 slot pairs | 2 | 1.00 | 0.25 | | NO VERDICT | Probable, unchanged |
+| H0039 | 131 types | 31 | 19.30 | 0.0068 | | PASS | Probable, unchanged: passed, uncorrected |
+| H0033 | 90 types | 7 | 3.19 | 0.020 | 0.18 | PASS | Open, unchanged: passed before correction only |
+| H0040 | 3 kinds | 6 of 6 pairs | 3.00 | 0.125 | 0.63 | NO VERDICT | Open, unchanged |
+| H0042 | 3 uses | 3 | 1.50 | 0.125 | 0.63 | NO VERDICT | Open, unchanged |
+| H0043 | 12 stems | 0 | 0.37 | 1 | 1 | FAIL | Open to Dead |
+| H0044 | 4 W signs | 1 | 0.68 | 0.53 | 1 | NO VERDICT | Open, unchanged: under 5 W signs |
+| H0047 | 1 entry | 0 | 0.01 | 1 | 1 | NO VERDICT | Open, unchanged: under 5 entries |
+| H0048 | 19 uses | 10 | 5.82 | 0.034 | 0.27 | PASS | Open, unchanged: passed before correction only |
+| H0053 | 9 uses | 3 | 0.91 | 0.045 | 0.31 | PASS | Open, unchanged: passed as registered, not inside its texts (p 0.125 there) |
+| H0054 | 47 types | 1 | 0.09 | 0.092 | 0.55 | NO VERDICT | Open, unchanged |
+
+11 tests pass, 1 fails and 8 give no verdict. One status changes: H0043 goes from Open to Dead. No claim rises, because no test of the family promote is below 0.05 after the correction; the smallest Holm p is 0.18.
+
+What the reported lines add:
+
+- H0010 against its registered order null: 3 where 0.40 is expected, p 0.0002.
+- H0013: both hits are exact sums over all entries; none is exact only over a goods column.
+- H0040: all 6 pairs stand in the open order. With a coin for every kind of pair, the unit this plan fixed before the run, three kinds cannot go below 0.125. With a coin for every pair, the null of the hypothesis file, p is 0.016, and 0.14 after the correction over nine: Open either way. Larger value first: 4 of 4 pairs with both values known, p 0.0625.
+- H0053: inside its texts 1.42 hits are expected with all words dealt and 2.50 with single signs dealt, against 3 found.
+- H0054: 102 locked records are not from Haghia Triada by site name and 102 by id. The one hit is not a pass, so no pass rests on a single hit.
+- The four tests on the place of signs passed at 11, 15, 32 and 18 types, each at or above the size from which a miss would have counted.
+
+The last column is a reading of the rules. The ledger entries are written by the statistician from the report and the rules, in `ledger/ledger.md` and `ledger/reports/statistician-locked-score.md`; where they differ from this table, the ledger governs.

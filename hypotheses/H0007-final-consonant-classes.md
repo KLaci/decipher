@@ -45,3 +45,4 @@ p at or above 0.05 for 3a.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: WEAKENED: fell, the S series and the claim as one about consonant series; the pooled count stands
 - Ledger status, 2026-12-24: Probable, adversary WEAKENED caps it
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed on the locked documents (uncorrected, p 0.0005): size 18 new types of 3+ signs with NE, RE or TE, count 13 against 5.97 expected, p 0.0005. It counts partly the same words as H0005 (RE and TE) and H0006: three readings of one finding, not three confirmations. Status after: Probable.

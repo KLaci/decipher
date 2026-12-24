@@ -42,3 +42,4 @@ p at or above 0.05 with 5 or more uses of I and TE. With fewer uses the lead sta
 - Not run. The test needs the locked documents, which the agent cannot read. It is the owner's to start.
 - Adversary verdict, 2026-12-24: not reviewed. The lead comes from batch 6. Note: under the same null on Linear B, of the seven known signs only PE, KI, KU and PA pass (10, 8, 8, 3 of 10 draws).
 - Ledger status, 2026-12-24: Open. Not run; it needs the locked documents.
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed as registered, not inside its texts: size 9 uses of I and TE, count 3 against 0.91 expected, p 0.0448, Holm p 0.3136. With the words of each text dealt among its word places: 1.42 expected, p 0.1250. Status after: Open.

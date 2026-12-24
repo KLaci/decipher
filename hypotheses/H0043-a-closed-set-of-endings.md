@@ -43,3 +43,4 @@ p at or above 0.05. If fewer than three stems qualify, the test has no power and
 - Not run. The test needs the locked documents, which the agent cannot read. It is the owner's to start.
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open. Not run; needs unseen text.
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): FAIL, its registered kill condition: size 12 stems with 2+ endings and a new word, pairs inside the set 0 against 0.37 expected, p 1.0000, Holm p 1.0000. The same test says FAIL in 399 of 400 parts of the open split (1.00 of all parts, 399 of 399 parts with a verdict), and Linear B gives it no positive control. Status after: Dead.

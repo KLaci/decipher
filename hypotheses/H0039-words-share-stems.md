@@ -51,3 +51,4 @@ p of the suffix side at or above 0.05.
 - What the numbers show beyond the prediction (post hoc): in Linear A the two sides are equally strong, and the suffix side is about half as strong as in Linear B. In Linear B the suffix side is three times as strong as the prefix side. Linear A words come in families that differ at the front as often as at the end.
 - Adversary verdict, 2026-12-24: WEAKENED (batch 5, Q1): the count stands, the reading as suffixes and prefixes does not
 - Ledger status, 2026-12-24: Probable. Shared first or last signs exceed the null, without showing affixes.
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed on the locked documents (uncorrected, p 0.0068): size 131 new types of 2+ signs, count 31 against 19.30 expected, p 0.0068. Suffix side only. Status after: Probable.

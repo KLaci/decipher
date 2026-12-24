@@ -58,3 +58,4 @@ Appended after the test. Never edit the sections above once this is filled in.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open, rests on one entry and no adversary has seen it
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed on the locked documents (uncorrected, p 0.0005): size 5 KU-RO entries with a number, count 2 against 0.06 expected, p 0.0005. Both hits are sums over all entries; none is exact only over a goods column (0, p 1.0000, no verdict), so the pass says nothing on the column half of the claim. H0001 draws on the same KU-RO entries, and the report does not show whether the hits are the same ones. The cap (no adversary review of the claim) stays. Status after: Open.

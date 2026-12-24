@@ -53,3 +53,4 @@ No type under family-wise p 0.025 in the role "before goods".
 - Post hoc, 2026-12-24: `tools/word_before.py` had the family-wise p formula that the adversary faulted in batch 4. Replaced by `lab.familywise` and rerun with 20,000 deals (`out/posthoc/H0042-fwfix.txt`): 12 of 14 uses against 8.02, pointwise p 0.0071, family-wise p 0.0094. The outcome above is unchanged.
 - Adversary verdict, 2026-12-24: WEAKENED (batch 5, Q4): p 0.059 with the first word held in place
 - Ledger status, 2026-12-24: Open. The pass fails the correction and was seen before registration.
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): NO VERDICT, status unchanged: size 3 uses of SA-RA2, count 3 against 1.50 expected, p 0.1250, Holm p 0.6250; a miss does not count at this size. Status after: Open.

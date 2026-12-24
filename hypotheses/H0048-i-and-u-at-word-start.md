@@ -43,3 +43,4 @@ p at or above 0.05 with 15 or more uses of I and U. With fewer uses the lead sta
 - Not run. The test needs the locked documents, which the agent cannot read. It is the owner's to start.
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open. Not run; needs unseen text.
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed on the locked documents before correction (p 0.0337, Holm p 0.2693): size 19 uses of I and U in new types, count 10 against 5.82 expected. Status after: Open.
