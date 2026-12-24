@@ -12,6 +12,9 @@ document: a land-tenure tablet repeats the formula in every entry.
 
 --learner pairwise learns the order from which word of each pair of slots stands first more often
 (the mean-position learner returns different orders on different halves). --salt names the split.
+--learn-pairs N cuts the learning side to size as well: for every sample the order is learned anew
+from units of the learning half drawn until they hold N slot pairs, and slots not seen there are
+left out of the test.
 
 Usage: python3 -I tools/formula_control.py [--unit document|entry] [--learner mean|pairwise]
        [--salt formula-control-v1:] [--pairs 16] [--samples 200] [--perms 2000] [--seed 1] [--shuffled]
@@ -50,6 +53,57 @@ def p_value(seqs, perms, rng):
     return good, total, (hits + 1) / (perms + 1)
 
 
+def pairwise_order(units):
+    before = Counter()
+    seen = set()
+    for words in units:
+        sl = [w for w in words if w in SLOTS]
+        seen.update(sl)
+        before.update((x, y) for i, x in enumerate(sl) for y in sl[i + 1:] if x != y)
+    slots = [s for s in SLOTS if s in seen]
+    wins = {s: sum(before[(s, t)] > before[(t, s)] for t in slots if t != s) for s in slots}
+    net = {s: sum(before[(s, t)] - before[(t, s)] for t in slots if t != s) for s in slots}
+    return sorted(slots, key=lambda s: (-wins[s], -net[s]))
+
+
+def n_pairs(words):
+    sl = [w for w in words if w in SLOTS]
+    return sum(1 for i, x in enumerate(sl) for y in sl[i + 1:] if x != y)
+
+
+def cut_to_size(docs, a, rng):
+    """Every sample learns its own order from a learning set of --learn-pairs slot pairs."""
+    learn = [w for w in docs[0] if n_pairs(w)]
+    test = [w for w in docs[1] if n_pairs(w)]
+    ps, sizes, full = [], [], 0
+    for _ in range(a.samples):
+        rng.shuffle(learn)
+        got, units = 0, []
+        for w in learn:
+            units.append(w)
+            got += n_pairs(w)
+            if got >= a.learn_pairs:
+                break
+        order = pairwise_order(units)
+        rank = {s: k + 1 for k, s in enumerate(order)}
+        full += len(order) == len(SLOTS)
+        rng.shuffle(test)
+        sample, pairs = [], 0
+        for w in test:
+            seq = [rank.get(x, 0) for x in w]
+            if concordant(seq)[1]:
+                sample.append(seq)
+                pairs += concordant(seq)[1]
+                if pairs >= a.pairs:
+                    break
+        ps.append(p_value(sample, a.perms, rng)[2])
+        sizes.append(len(units))
+    print(f"unit {a.unit}, learner pairwise on about {a.learn_pairs} slot pairs (median {statistics.median(sizes):.0f} units, "
+          f"all six slots seen in {full / a.samples:.0%} of learning sets), split {a.salt}")
+    print(f"{a.samples} samples of about {a.pairs} slot pairs: p below 0.05 in {sum(p < 0.05 for p in ps) / a.samples:.0%}, "
+          f"below 0.01 in {sum(p < 0.01 for p in ps) / a.samples:.0%}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pairs", type=int, default=16)
@@ -60,6 +114,7 @@ def main():
     ap.add_argument("--unit", choices=("document", "entry"), default="document")
     ap.add_argument("--learner", choices=("mean", "pairwise"), default="mean")
     ap.add_argument("--salt", default="formula-control-v1:")
+    ap.add_argument("--learn-pairs", type=int, default=0)
     a = ap.parse_args()
     rng = random.Random(a.seed)
     docs = {0: [], 1: []}
@@ -74,6 +129,9 @@ def main():
                 rng.shuffle(words)
             if any(w in SLOTS for w in words):
                 docs[half(r["id"], a.salt)].append(words)
+    if a.learn_pairs:
+        cut_to_size(docs, a, rng)
+        return
     # learn the order on half 0
     pos = {s: [] for s in SLOTS}
     for words in docs[0]:
