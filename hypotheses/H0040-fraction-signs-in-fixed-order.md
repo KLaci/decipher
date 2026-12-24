@@ -48,3 +48,4 @@ p of A at or above 0.05, or p of B at or above 0.05.
 - Kill condition not met (both p below 0.05). The result is weak: no pair of signs is ever written in both orders, and the order agrees with the corpus values in three cases out of four.
 - Adversary verdict, 2026-12-24: WEAKENED (batch 5, Q3): p 1.0 with the compound as unit; one reversal once the composite JE is opened
 - Ledger status, 2026-12-24: Open. Prediction B failed and a general order is not shown.
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): NO VERDICT, status unchanged: size 3 kinds of pair, count 6 against 3.00 expected, p 0.1250, Holm p 0.6250; all 6 pairs of these kinds stand in the open order, but three kinds cannot go below 0.125. With a coin for every pair p 0.0156, reported without a verdict; larger value first 4 of 4, p 0.0625, no verdict. Status after: Open.

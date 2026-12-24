@@ -54,3 +54,4 @@ No word reaches a family-wise p below 0.01 on the whole open split, or the top w
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: PASS
 - Ledger status, 2026-12-24: Open, the method has not recovered the known answer from Linear B, which the protocol requires before it counts
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed on the locked documents (uncorrected, p 0.0015): size 4 KU-RO entries with an exact number, count 2 against 0.08 expected, p 0.0015. The cap (failed control) stays. H0013 draws on the same KU-RO entries and the report does not show whether its 2 hits are these, so the two passes are not two findings. Status after: Open.

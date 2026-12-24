@@ -48,3 +48,4 @@ Fewer than 5 matches, or p at or above 0.05 under either null.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: PASS: the count; the relabel half of the prediction has no weight
 - Ledger status, 2026-12-24: Probable, it does not survive the correction under the hardest baseline
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): PASS, passed on the locked documents (uncorrected, p 0.0078): size 93 new types of 3+ signs, count 3 against 0.41 expected, p 0.0078. Null: nonsense lists. Registered order null, reported without a verdict: mean 0.40, p 0.0002. The matches are not named, so which words or whose stays not shown. Status after: Probable.

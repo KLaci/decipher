@@ -1,0 +1,153 @@
+Scoring of the locked documents. Counts and p values only.
+commit ad8200f344a2c5311d04aa10d412b570aa205888
+sha256 of locked/texts/locked.json ee37e03f8cb079845076305d24e999205da0d78f3d4471976b21a66df187f0c1
+sha256 of data/corpus/open.json 4821521e300be3f1e3762d88a3947fc48c768d6d4b39a1e2b82ac6a5a6fa555c
+sha256 of data/corpus/lb.json 0a59a7d583d4c91dcd2974d671432c3d8237fcb907e74d690015d213868206b6
+
+unseen part: 328 records, 308 documents, 218 clean words of 2+ signs, 178 word types, 131 of them new (93 of 3+ signs)
+open part: 1391 records, 584 word types of 2+ signs
+
+H0028  KU-RO is the last word of its text
+   size 3 (texts of 3+ words that hold the word)
+   statistic 2, expected under the null 0.44, p 0.0518
+   3 of these texts are from Haghia Triada
+   a miss counts from size 8 on
+   verdict: NO VERDICT
+H0001  the number after KU-RO is the sum of the entries above
+   size 4 (KU-RO entries with an exact number, in texts of 3+ exact numbers)
+   statistic 2, expected under the null 0.08, p 0.0015
+   a pass needs 2 or more hits
+   a miss does not count at this size of corpus
+   verdict: PASS
+H0013  KU-RO entries are exact sums, over all entries or over one goods column
+   size 5 (KU-RO entries with a number)
+   statistic 2, expected under the null 0.06, p 0.0005
+   a pass needs 2 or more hits
+   of these exact only over a goods column: 0, shuffled mean 0.00, p 1.0000 (reported, no verdict)
+   a miss does not count at this size of corpus
+   verdict: PASS
+H0014  KU-RO entries that miss the sum by exactly one
+   size 5 (KU-RO entries with a number)
+   statistic 0, expected under the null 0.01, p 1.0000
+   a pass needs 2 or more hits
+   a miss does not count at this size of corpus
+   verdict: NO VERDICT
+H0005a  A stands first, in new words of 3+ signs
+   size 11 (new word types of 3+ signs that hold A)
+   statistic 10, expected under the null 3.08, p 1.9e-05
+   a miss counts from size 7 on
+   verdict: PASS
+H0005b  RE and TE stand last, in new words of 3+ signs
+   size 15 (new word types of 3+ signs that hold RE or TE)
+   statistic 11, expected under the null 4.88, p 0.0009
+   a miss counts from size 14 on
+   verdict: PASS
+H0006  signs with the vowel E stand last, in new words of 3+ signs
+   size 32 (new word types of 3+ signs that hold a sign with E)
+   statistic 21, expected under the null 11.20, p 0.0002
+   a miss counts from size 31 on
+   verdict: PASS
+H0007  NE, RE and TE stand last, in new words of 3+ signs
+   size 18 (new word types of 3+ signs that hold NE, RE or TE)
+   statistic 13, expected under the null 5.97, p 0.0005
+   a miss counts from size 10 on
+   verdict: PASS
+H0010  new words of 3+ signs that are Linear B words
+   size 93 (new word types of 3+ signs)
+   statistic 3, expected under the null 0.41, p 0.0078
+   registered order null (signs shuffled inside each word): mean 0.40, p 0.0002 (reported, no verdict)
+   a miss does not count at this size of corpus
+   verdict: PASS
+H0024  formula words in the order learned on the open split
+   size 2 (slot pairs)
+   statistic 2, expected under the null 1.00, p 0.2518
+   inscriptions off the administrative supports with a formula word: 6, with two or more slots: 2
+   a pass needs 4 or more slot pairs
+   a miss counts from size 8 on
+   verdict: NO VERDICT
+H0039  new words share a stem with another word
+   size 131 (new word types of 2+ signs)
+   statistic 31, expected under the null 19.30, p 0.0068
+   a miss does not count at this size of corpus
+   verdict: PASS
+H0033  new words with a Linear B twin that differs in the last vowel
+   size 90 (new word types of 3+ signs without an exact match)
+   statistic 7, expected under the null 3.19, p 0.0204
+   a pass needs 2 or more hits
+   a miss does not count at this size of corpus
+   verdict: PASS
+H0040  compound fractions keep the sign order of the open split
+   size 3 (kinds of pair of fraction signs with a commoner order in the open split)
+   statistic 6, expected under the null 3.00, p 0.1250
+   pairs of these kinds: 6, in the open order: 6; with a coin for every pair: binomial p 0.0156 (reported, no verdict)
+   all pairs of different fraction signs in compounds: 13
+   larger value first: 4 of 4 pairs with both values known, binomial p 0.0625 (reported, no verdict)
+   a miss does not count at this size of corpus
+   verdict: NO VERDICT
+H0042  SA-RA2 stands directly before a goods sign
+   size 3 (uses of the word in texts of 2+ words)
+   statistic 3, expected under the null 1.50, p 0.1250
+   a pass needs 2 or more hits
+   a miss does not count at this size of corpus
+   verdict: NO VERDICT
+H0043  new stems take their endings from RA, RE, RO, TE, TI
+   size 12 (stems with 2+ endings and a new word, the six known stems left out)
+   statistic 0, expected under the null 0.37, p 1.0000
+   a verdict needs 3 or more stems, a pass 2 or more pairs inside the set
+   verdict: FAIL
+H0044  a W sign follows a sign with the vowel U, in new words
+   size 4 (W signs with a grid sign before them)
+   statistic 1, expected under the null 0.68, p 0.5290
+   neighbouring pairs of grid signs: 223, with a U sign first: 38
+   a verdict needs 5 or more W signs
+   verdict: NO VERDICT
+H0047  the number after KI-RO or KI is the difference of the two numbers above
+   size 1 (entries of KI-RO or KI with an exact number and two exact numbers directly above)
+   statistic 0, expected under the null 0.01, p 1.0000
+   entries of KI-RO or KI with a number: 2
+   a verdict needs 5 or more testable entries, a pass 2 or more hits
+   verdict: NO VERDICT
+H0048  I and U stand first, in new words of 2+ signs
+   size 19 (uses of I and U in new word types of 2+ signs)
+   statistic 10, expected under the null 5.82, p 0.0337
+   uses of all signs but A: 392, first in the word: 120
+   a verdict needs 15 or more uses
+   verdict: PASS
+H0053  the single signs I and TE stand directly before a goods sign
+   size 9 (uses of I and TE as single-sign words, in texts of 2+ words)
+   statistic 3, expected under the null 0.91, p 0.0448
+   single-sign words: 89, directly before a goods sign: 9
+   inside the texts, all words of a text dealt among its word places: expected 1.42, exact p 0.1250 (reported; the ledger row needs it under 0.05 too)
+   inside the texts, single signs dealt among the single-sign places: expected 2.50, exact p 0.5000 (reported, no verdict)
+   a verdict needs 5 or more uses
+   verdict: PASS
+H0054  D for T: new words outside Haghia Triada that become Linear B words
+   size 47 (new word types of 2+ signs from sites other than Haghia Triada)
+   statistic 1, expected under the null 0.09, p 0.0920
+   records used: 102 of 328 are not from Haghia Triada; 102 have an id that does not begin with HT
+   a miss counts only from 300 types on
+   verdict: NO VERDICT
+
+test	family	size	statistic	expected	p	Holm p	verdict
+H0028	confirm	3	2	0.44	0.0518	-	NO VERDICT
+H0001	confirm	4	2	0.08	0.0015	-	PASS
+H0013	confirm	5	2	0.06	0.0005	-	PASS
+H0014	confirm	5	0	0.01	1.0000	-	NO VERDICT
+H0005a	confirm	11	10	3.08	1.9e-05	-	PASS
+H0005b	confirm	15	11	4.88	0.0009	-	PASS
+H0006	confirm	32	21	11.20	0.0002	-	PASS
+H0007	confirm	18	13	5.97	0.0005	-	PASS
+H0010	confirm	93	3	0.41	0.0078	-	PASS
+H0024	confirm	2	2	1.00	0.2518	-	NO VERDICT
+H0039	confirm	131	31	19.30	0.0068	-	PASS
+H0033	promote	90	7	3.19	0.0204	0.1836	PASS
+H0040	promote	3	6	3.00	0.1250	0.6250	NO VERDICT
+H0042	promote	3	3	1.50	0.1250	0.6250	NO VERDICT
+H0043	promote	12	0	0.37	1.0000	1.0000	FAIL
+H0044	promote	4	1	0.68	0.5290	1.0000	NO VERDICT
+H0047	promote	1	0	0.01	1.0000	1.0000	NO VERDICT
+H0048	promote	19	10	5.82	0.0337	0.2693	PASS
+H0053	promote	9	3	0.91	0.0448	0.3136	PASS
+H0054	promote	47	1	0.09	0.0920	0.5517	NO VERDICT
+
+Holm p: over the 9 tests of the family promote, the Open claims and leads.

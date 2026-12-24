@@ -52,3 +52,4 @@ No type under family-wise p 0.025 in either role.
 - Ledger status, 2026-12-24: Solid, it survives the correction, the Linear B control and the adversary, within one site
 
 - Post hoc, 2026-12-24: `tools/word_roles.py` had the family-wise p formula that the adversary faulted in batch 4. Replaced by `lab.familywise` and rerun with 20,000 shuffles (`out/posthoc/H0028-fwfix.txt`): role last, the total word in 15 of 21 texts against 4.27, above every shuffle, family-wise p 0.00005; role first, best type 3 of 3 texts, family-wise p 0.050. The outcome above is unchanged.
+- Locked score, 2026-12-24, run at commit ad8200f (report commit a5a8014): NO VERDICT, status unchanged: size 3 texts of 3+ words that hold KU-RO, all at Haghia Triada, count 2 against 0.44 expected, p 0.0518. A miss counts from 8 texts. Status after: Solid.
