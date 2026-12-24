@@ -1,52 +1,70 @@
 # Linear A: verdict after the first full pass
 
-24 December 2026. Based on the open four fifths of the corpus: 1,391 records, 810 clean words of two or more signs, 584 different words. 33 hypotheses were registered and pushed before their tests ran (H0001 to H0033). Two independent adversary passes then tried to break the results; what they broke is marked. The locked fifth has not been scored (see Limits).
+24 December 2026. Based on the open four fifths of the corpus: 1,391 records, 810 clean words of two or more signs, 584 different words. 48 hypothesis files were written: 44 tests, each registered and pushed before it ran, and 4 leads registered for text that nobody has looked at. Five adversary passes then tried to break every result that mattered, and a statistician fixed the status of each claim in the ledger (`ledger/ledger.md`). The words Solid, Probable, Open and Dead below are the ledger's. The locked fifth has not been scored (see Limits).
 
-## In one paragraph
+## The short answer
 
-Linear A is not deciphered here, and this pass gives measured reasons why it cannot be deciphered from the surviving texts alone. What holds: the word for "total" falls out of the arithmetic without any knowledge of the signs; a religious formula keeps one word order on inscriptions I had not looked at; three regions of Crete share one stock of spellings with the south; a handful of Linear A words recur in Linear B, two of them known place names. The consonant values borrowed from Linear B find support inside Linear A; the vowel values could not be tested. Beyond that no word can be translated, no grammar can be shown, and no known language can be shown to be related or unrelated. The same methods, run on Linear B cut down to the size of Linear A, find Greek endings and Greek paradigms; on Linear A they find nothing comparable. The limit is not only the small corpus. It is the lack of anything to compare with: no bilingual and no word list of a close relative.
+Linear A is not deciphered here. No word is translated, no grammar is shown, and no language is identified or excluded. I can make no further progress with the texts and the comparison material that exist, and the pass gives measured reasons why: for each main question there is a control on a solved script that shows what the method would have seen, and what it cannot see.
 
-## How far each layer got
+What the pass does establish is small and mostly known to scholars already. Its value is that each item now has a chance level and has survived an attempt to break it.
+
+- One word, KU-RO, closes the accounts of Haghia Triada and stands before numbers that are sums. Found on signs without names.
+- A religious formula on stone vessels keeps one word order, on inscriptions set aside before the order was defined. The same test finds a known formula in Linear B.
+- Three signs, RE, TE and NE, prefer the end of words. A stands at the start, as a plain vowel sign does.
+- Ten Linear A words recur sign for sign in Linear B, more than nonsense gives. Two are the Cretan place names Phaistos and Setoia.
+- The west, north centre and east of Crete share a stock of spellings with the south.
+- Two popular kinds of argument do not work. Matching sign pairs "2 standard deviations above chance" is passed by a third to a half of unrelated languages. Matching Semitic roots "above chance" is passed by 87 of 120 word lists of any language.
+
+Everything else is either an open lead or dead. The same methods, run on Linear B cut down to the size of Linear A, find Greek endings, Greek spelling habits and a third of the sign grid. On Linear A they find nothing comparable. The limit is not only the size of the corpus. It is the lack of anything to compare it with: no bilingual, and no word list of a close relative.
+
+## Where each layer stands
 
 | Layer | Question | Answer |
 |---|---|---|
-| Sound values | Can the signs be read aloud? | Probably, for the consonants: the rows of the Linear B grid are supported by a test inside Linear A. The vowel columns are untested. Signs without a Linear B twin (*301, *118, *188, *306, *21F) stay unread. |
-| Accounting | Is the bookkeeping understood? | The total word and its place in the text, yes, at Haghia Triada. Fractions, deficits and other terms, no. |
-| Words | Is any word translated? | KU-RO "total" is proved by sums. PA-I-TO and SE-TO-I-JA are place names known from Linear B. SA-SA-ME and KU-MI-NA may be the sesame and cumin of Linear B. Nothing else. |
-| Grammar | Are there endings or paradigms? | Three signs (RE, TE, NE) prefer the end of words. No pair of endings repeats on two stems. |
-| Language | Which language is it? | Unknown. The tests built here cannot name it and cannot exclude any candidate. |
+| Sound values | Can the signs be read aloud? | Only by borrowing the values of Linear B, and Linear A alone cannot prove them. In their favour: the shared words, the sign A at the word start, and pairs of words that differ within one consonant row (open). Signs without a Linear B twin stay unread, and the method that should place them cannot. |
+| Accounting | Is the bookkeeping understood? | The closing word and its sums at one site, yes. Three single signs (NI, *304, KA) are counted like goods. A deficit word and the fraction values are not shown. |
+| Words | Is any word translated? | No. KU-RO stands where a total stands, which is a function and not a translation. PA-I-TO and SE-TO-I-JA are spelled as two Linear B place names. |
+| Grammar | Are there endings or paradigms? | Three signs prefer the word end. No pair of endings repeats on two stems, where Linear B at the same size almost always shows one. |
+| Language | Which language is it? | Unknown. The tests built here can neither name a language nor exclude one. |
 
 ## Solid
 
-Shown by the texts, survived an adversary, and with a control that shows the method can tell signal from nonsense.
+Shown by the texts, survived the adversary, and the method has a control that tells signal from nonsense.
 
-1. **KU-RO is the word for a total.** On anonymised signs one word stands before a number that equals the sum of the entries above it: 6 exact sums in 26 uses, family-wise p 0.001. The adversary rebuilt the test with harder baselines and it held (p 0.0002), and no other word behaves this way. Position alone finds the same word: it closes 15 of its 21 texts where chance gives 4. The caveat: all six sums and 20 of those 21 texts are from Haghia Triada, and the word was known beforehand, so this is a blind reproduction and not a discovery. (H0001, H0028)
-2. **The stone vessel formula has one word order.** Five word slots were defined on one half of the data. On the other half all 16 testable pairs stand in that order, and 37 of 37 over both halves, with no pair out of order under any variant the adversary tried. The strength on the unseen half is modest once damaged readings or the one longest inscription are set aside (p 0.02 instead of 0.0002). The words: A-TA-I-*301-WA-JA, JA-SA-SA-RA-ME, U-NA-KA-NA-SI, I-PI-NA-MA, SI-RU-TE, each with variants. (H0024)
-3. **The west, north centre and east of Crete share a stock of spellings with the south.** Their sign pairs recur in the Haghia Triada and Phaistos material 6 to 8 standard deviations above chance, above every one of 116 word lists of other languages written with the same sign values, and still so when the words they have in common are removed. The east centre has too little text to say (47 pairs). (H0026)
-4. **Linear A words recur in Linear B more often than nonsense words do.** Ten words of three or more signs are identical in the two scripts; the hardest nonsense baselines give 2 to 3.5 (p 0.0005 to 0.0025). Two are Cretan place names in Linear B (PA-I-TO, SE-TO-I-JA). Which of the other eight are more than accident the test cannot say. (H0010, H0030)
-5. **Two results about method.**
-   - The rule of Davis 2026, that sign pairs matching 2 SD above a sign permutation show one language, is passed by 32 to 47 percent of unrelated languages against Linear A and by 39 to 73 percent against a Linear B benchmark, depending on the spelling convention. His result for the regions of Crete survives the stricter test of point 3. His other uses of the rule (Phaistos Disc, Cretan Hieroglyphic) are not tested here and should not be taken as shown. (H0027)
-   - Matching Linear A words to Semitic root consonants "above chance" is not evidence of anything. 87 of 120 word lists of any language match above the same baseline, Dutch, Latvian and Bengali better than any Semitic list, and Linear B Greek matches Semitic roots just as well. The same statistic also fails to notice a corpus that is 40 percent Hebrew, so it cannot speak against Semitic either. (H0023)
+1. **KU-RO is the last word of the accounts it stands in.** On signs without names, one word is the last word of 15 of its 21 texts where chance gives 4.3 (chance of any word doing this: 1 in 20,000 or less). The same test on Linear B finds the Greek closing words. 20 of the 21 texts are from Haghia Triada, so this is a fact about one archive. (H0028)
+2. **The "2 standard deviations" rule cannot show that two texts are in one language.** Davis 2026 calls two texts the same language when their sign pairs overlap 2 standard deviations above a random relabelling. Against the Linear A benchmark 36 to 40 percent of 116 word lists of unrelated languages pass that rule (32 to 47 percent over reruns), and against a Linear B benchmark 39 to 73 percent. The book's conclusions for the Phaistos Disc, Cretan Hieroglyphic and Cypro-Minoan rest on this rule and should not be taken as shown. (H0027)
 
 ## Probable
 
 Passes, but on one line of evidence, with a thin margin, or after the adversary removed part of it.
 
-- **The consonant rows of the Linear B grid hold in Linear A.** Words that differ in one sign differ within one consonant row more often than chance: 77 pairs against 49, and this holds against every fair baseline the adversary built (p 0.001 to 0.008). Most of the pairs are two-sign words. The vowel columns show nothing, but the same test cannot see them in Linear B either at this size. The statistic I had registered as the main one (row or column) was broken by the adversary: in Linear A the commonest signs mostly have the vowel A, and that alone produced it. (H0002)
-- **Three signs close words: RE, TE, NE.** The vowel E stands in final position twice as often as chance (98 against 51). I had counted this three times, as affix signs, as late E and O, and as final N, R, S, T; the adversary showed it is one finding. O does not take part, the S signs do not, and the sign A opening words is a property of any syllabary with vowel signs (Linear B shows it equally). RE and TE are two of the four final signs of Davis 2026; NE is as strong and is not on his list. What they mean is unknown. (H0005, H0006, H0007)
-- **Names seem to have been taken over with a changed last vowel.** 16 Linear A words have a Linear B twin that differs only in the final vowel, mostly Linear B -O; chance gives 7 to 10 by the stricter baselines. Not reviewed by an adversary. (H0031, H0033)
-- **Some totals miss by one or by a fraction** (for example 110 written where the entries give 111). Known in the literature; here above chance only before correction. (H0014)
+3. **The stone vessel formula has one word order.** Five word slots were defined on one half of the data. On the other half all 16 testable pairs of slots stand in that order (p 0.0002), and 37 of 37 over both halves. One long inscription gives 10 of the 16 pairs, and without it, or without damaged words, p is 0.02. The method now has a known answer: with the order learned pair by pair it finds the Linear B land-tenure formula in 84 to 100 percent of samples of the same size, on twelve fresh splits, with 2 to 4 percent false alarms. The words: A-TA-I-*301-WA-JA, JA-SA-SA-RA-ME, U-NA-KA-NA-SI, I-PI-NA-MA, SI-RU-TE, each with variants. What the formula says is unknown. (H0024, H0050)
+4. **Three signs close words: RE, TE, NE.** The vowel E stands in final position twice as often as chance (98 against 51). I had counted this three times, as affix signs, as late E and O, and as final N, R, S, T; the adversary showed it is one finding. O does not take part and the S signs do not. RE and TE are two of the four final signs of Davis 2026; NE is as strong and is not on his list; his RO and TI rank seventh and twelfth. These are positions, not proven suffixes. (H0005, H0006, H0007)
+5. **A stands at the start of words.** 84 of its 95 uses are in first position, first of 45 signs. This is what a plain vowel sign does in a syllabary, and the Linear B sign does the same, so it supports that one borrowed value and says nothing about a prefix. (H0005; the count is from the run of H0045)
+6. **Linear A words recur in Linear B more often than nonsense words do.** Ten words of three or more signs are identical in the two scripts; the hardest nonsense baselines give 2 to 3.5 (p 0.0015 to 0.0025, which does not survive the correction for all tests of this pass). Two are place names of Crete in Linear B (PA-I-TO, SE-TO-I-JA). KU-MI-NA is spelled exactly like the cumin of a Mycenae tablet. Which of the others are more than accident the test cannot say. (H0010)
+7. **Three regions share a stock of spellings with the south.** Sign pairs of the west, the north centre and the east recur in the Haghia Triada and Phaistos material above every one of 116 word lists of other languages written with the same sign values. The east centre has too little text (47 pairs) and falls. This is the part of Davis's regional result that survives a fair baseline. It shows shared spelling habits and words; one language is the simplest reading and not the only one. (H0026)
+8. **A match with Semitic roots "above chance" is evidence of nothing.** 87 of 120 word lists of any language match Linear A words above the same baseline, and the Semitic lists rank 19th to 102nd. The same statistic also fails to notice a corpus that is 40 percent Hebrew or Akkadian, so it cannot speak against Semitic either. (H0023)
+9. **Words share their beginnings and endings with other words.** Words that differ only in the last sign, or are another word plus one sign: 77 cases where the positions of the signs give 49 (p 0.0004), and 63 against 37.5 at the front. Linear B cut to size shows the same and redealt signs do not. This is not proof of suffixes or prefixes: 72 of 93 ordinary dictionary lists pass the same test, the excess is absent among words used once (where Linear B has a strong one), and once its eight free choices are counted it does not survive the correction. Specific to Linear A are 11 and 8 pairs with a shared stem of three or more signs where chance gives one. (H0039)
+10. **A word for "all" that sounds like KU-RO is rare among the world's languages.** 24 of 1,402 languages outside Afro-Asiatic (1.7 percent) have a word for "all" with the consonants k and r or l. This is a fact about languages and not about Linear A; what it means for the Semitic comparison is under Open. (H0038)
 
-## Open leads
+## Open
 
-Not shown. Worth a specialist's time or more data.
+Not shown. Either the evidence is thin, or the method has no control on a solved script.
 
-- **How it sounds.** Linear A has many A, I, U and almost no O (3 percent of signs). Of 118 spelled word lists a Hittite list is the nearest in every resampling. This is a statement about sign frequencies and nothing more: the Linear A signs in random order are just as near, the Hittite list comes from cuneiform, which writes no O, and for Linear B the same measure points at Spanish before Greek. (H0022)
-- **A and JA at the start of words.** A-SA-SA-RA beside JA-SA-SA-RA, A-DI-KI-TE beside JA-DI-KI-TE, A-TA-I-*301-WA-JA beside JA-TA-I-*301-U-JA. It is the commonest initial alternation in both halves of the data, but it missed the bar I had registered. (H0025)
-- **Substrate words in Greek.** The list of Greek words thought to come from a lost language is the only list near the top in all four vocabulary runs (z +2.0 to +3.2, bar 6). Its hits are mostly the names of point 4. (H0021)
-- **Vessel names.** Four of the six words written beside vessel signs have a Proto-Semitic vessel root with the same consonants; random roots give two (p 0.06 before correction). Six words cannot settle it. (H0029)
-- **KI-RO.** Usually read as "deficit". It closes 4 of its 8 texts, but no arithmetic in the open data proves a meaning. (H0016, H0028)
-- **Consonant rows from distribution.** A sign's row can be guessed from its neighbours for 8 of 49 signs, chance 3 (p 0.015). Thin, and all four hidden test signs came out wrong. (H0020)
+- **KU-RO stands before sums.** Six of its 26 numbers are the exact sum of the entries above (chance of any word doing this: 0.0008), all at Haghia Triada, and the adversary's harder baselines agree. By the project's own rule this stays Open, because the method failed its known-answer control twice: it does not recover the total word of Sumerian accounts (0 of 40 samples, and it certifies date words and a word for sheep instead) or of Linear B (where few tablets sum their own entries). The arithmetic shows that the number after KU-RO is a sum. It does not show what the word means. Together with point 1 the plain reading is still "the word that introduces the total". (H0001, H0013, H0035)
+- **A word for a deficit.** As registered, no second word has an arithmetic function (432 tests). The adversary then counted the single sign KI together with KI-RO: the number after them is the difference of the two numbers above in 4 of 13 documents (chance 0.015 to 0.05, found after the fact). Registered as a lead for unseen text. (H0016, H0047)
+- **Signs that are counted like goods.** Among single signs written alone, NI (37 of 46 uses), *304 (13 of 14) and KA (8 of 9) stand directly before a number far more often than the other words of their texts. NI and *304 are the handbooks' goods signs; here they come out from position alone. On all of Linear B the same test finds the known one-sign adjuncts. Not yet reviewed by an adversary. (H0049)
+- **SA-RA2 stands before goods signs.** 12 of its 14 uses, where its texts give 8 (chance 0.011), before grain, cyperus and oil alike, so it is a term of the account and not the name of one product. With the heading of each text held in place the chance is 0.06 to 0.11. One site. (H0042)
+- **The consonant rows of the grid.** Words that differ in one sign differ within one consonant row more often than chance: 77 pairs against 49 (p 0.001 to 0.005 under fair baselines), mostly two-sign words. The vowel columns show nothing. What I had registered as the main statistic was broken by the adversary. (H0002)
+- **I and U as vowel signs.** U stands first in 19 of 32 uses and I in 31 of 62, second and seventh of 45 signs, where their Linear B twins do not. The registered test failed its bar (p 0.056) because the rare sign E was part of it. Lead for unseen text. (H0045, H0048)
+- **A closed set of endings.** No pair of endings recurs, but five endings (RA, RE, RO, TE, TI) alternate with each other on six stems, 8 of the 10 possible pairs. Found by the adversary after looking (p 0.005, about 0.035 after correction). Lead for unseen text. (H0009, H0043)
+- **A W sign after a U sign.** Linear A does not write a J sign after an I sign as Linear B does (9 cases, chance 13 to 14; Linear B passes in 30 of 30 cuts). For W after U my test was blind; a fair count gives 6 of 13 against a base of 18 percent (p 0.02, found after the fact). Lead for unseen text. (H0004, H0044)
+- **Names taken over with a changed sound.** 16 Linear A words have a Linear B twin that differs in the last vowel, and 21 have one under the consonant changes that Davis proposes (T to D, D to R, D to T, D to S, Z to K). Both counts beat words with redealt signs (p about 0.01 and 0.02), neither survives the correction, and both fade against fair decoys: dictionaries of other languages give 8 to 15 twins, and random sets of consonant changes do as well in one case of twenty. Nearly all the pairs are three-sign words. The first test of the twins is dead, because nonsense lists passed its baselines. (H0033, H0046; dead: H0031)
+- **A and JA at the start of words.** A-SA-SA-RA beside JA-SA-SA-RA, A-TA-I-*301-WA-JA beside JA-TA-I-*301-U-JA. It is the commonest initial alternation in the half of the data that was set aside, but it lives on formula words already known and gave one new pair of equal words. The registered test failed. (H0025)
+- **KU-RO and Semitic kull, "all".** The fit is rare (point 10), so it is not the cheap coincidence I had registered it to be, and that claim of mine is dead. But about thirty languages have been tried against Linear A, and the chance that at least one of thirty offers such a word is 0.4 to 0.9 depending on how strictly the fit is defined. Under the spelling rules of Linear B a word kull would be written KU, not KU-RO. One word cannot carry a language. (H0034, H0038)
+- **How it sounds.** Linear A has many A, I, U and almost no O. Of 118 spelled word lists a Hittite list is nearest in every resampling. This is a statement about sign frequencies only: the Linear A signs in random order are as near, and for Linear B the same measure points at Spanish before Greek. (H0022)
+- **Totals that miss by one**, for example 110 where the entries give 111. Two cases, above chance only before correction. (H0014)
+- **Fraction signs.** Inside a compound fraction two signs keep one order in 46 of 47 cases, but only five compounds are written more than once, so this is weak. The larger value stands first in 7 of 10 compounds (p 0.17). (H0040)
 
 ## Dead
 
@@ -54,69 +72,107 @@ Registered, tested, and failed its own kill condition or was broken by the adver
 
 | Claim | Result | Id |
 |---|---|---|
-| Minimal pairs confirm rows and columns of the grid together | broken by the adversary: nonsense text passes in 57 to 89 percent of runs. Only the consonant rows survive (see Probable) | H0002 |
-| Neighbouring signs share a vowel | broken by the adversary: an effect of sign frequency, 262 against 258 to 261 in nonsense | H0003 |
-| Linear A spells glides as Linear B does (I before J signs, U before W signs) | 15 cases, chance 17 to 23. Linear B has z +8 to +12 at the same size | H0004 |
-| TE attaches to stems as a suffix | not among the attaching signs | H0008 |
-| Endings alternate in paradigms | 29 stems with two or more endings, no pair of endings on two stems. Linear B at the same size: clear (p 0.002) | H0009 |
-| Shared words sit at Knossos more than on the mainland | 6 against 4, p 0.12, no power | H0011 |
-| Linear A final U becomes Linear B O | 2 of 45 | H0012 |
-| Grand totals add up the totals | none in 23 documents | H0015 |
-| A second accounting word can be shown by arithmetic | 432 tests, only the total word passes | H0016 |
-| The fraction values in the handbooks are fixed by the sums | 2 of 8 checkable sums close; other values close 3 | H0017 |
-| Linear A shares vocabulary with a tested language | best z +3.1 of 118 lists, bar 6. The adversary showed the test also misses Greek in Linear B, so this is no evidence of absence | H0021 |
-| The vessel names are Semitic vessel words | nothing under the corrected bar | H0029 |
-| Linear B place names match Linear A by a final vowel rule | 0 of 21 | H0030 |
-| Matched words stand in a special context | no difference | H0032 |
+| Minimal pairs confirm rows and columns of the grid together | broken: nonsense text passes in 57 to 89 percent of runs; only the consonant rows are left (Open) | H0002 |
+| Neighbouring signs share a vowel (a trace of cluster spelling) | broken: an effect of sign frequency, 262 against 258 to 261 in nonsense | H0003 |
+| Linear A writes a J sign after I as Linear B does | 9 cases against 13 to 14; the W half is open | H0004 |
+| TE attaches to stems as a suffix | TE is not among the signs that attach | H0008 |
+| Endings alternate in pairs, as in a paradigm | 29 stems with two or more endings, no pair on two stems; Linear B shows one in 38 of 40 cuts | H0009 |
+| Shared words sit at Knossos more than on the mainland | 6 against 4, no power | H0011 |
+| Linear A final U becomes Linear B O | 2 cases | H0012 |
+| Grand totals add up the totals | none where chance gives 3 | H0015 |
+| A second accounting word can be shown by arithmetic | none as registered; see the KI-RO lead | H0016 |
+| The sums fix the fraction values | 3 of 8 sums carry information and two of them disagree | H0017 |
+| Linear A shares vocabulary with a tested language | best of 118 lists z +3.1, bar 6; the test also misses Greek in Linear B, so this is no evidence of absence | H0021 |
+| The registered test of an A and JA alternation | failed; see Open | H0025 |
+| All four regions match the south, and none matches Linear B | the east centre fails, and two regions pass the 2 SD rule against Pylos | H0026 |
+| The vessel names are Semitic vessel words | no excess; words for tools and weapons match as well; the test would have seen four true matches of six | H0029 |
+| Linear B place names recur with a changed final vowel | 0 of 21 | H0030 |
+| Final-vowel twins beat a relabelling and a reordering of signs | so do decoy and nonsense lists, in 36 to 81 percent of draws; the weaker excess over redealt final signs is Open | H0031 |
+| Words with a Linear B match stand in a special context | no difference | H0032 |
+| The fit of KU-RO with a word for "all" is common across languages | false: about 1 language in 60 | H0034 |
+| The total-word method recovers the total word of solved scripts | 0 of 40 samples of Sumerian accounts, not in Linear B | H0035 |
+| First formula control (whole tablet as unit, order learned from mean position) | 25 percent of samples, 80 predicted | H0036 |
+| Second formula control (entry as unit, same learner) | 55 percent, 70 predicted; 18 to 96 percent over other splits, so the number measured the learner | H0037 |
+| Signs are doubled inside words more than chance | 29 against 28.6 | H0041 |
+| E, I, O and U stand at the word start as a set | p 0.056; I and U are a lead | H0045 |
 
 ## Cannot be determined from this corpus
 
 Each line rests on a control that shows what the method can do on a solved script.
 
-- **The values of the unread signs.** The method that guesses a sign's consonant row from its neighbours is right for one sign in three on Linear B at this size, one in six on Linear A, and wrong for all four signs whose value is known but was hidden (PA3, RA2, TA2, PU2). No value is proposed for *301 or any other.
-- **The language.** The vocabulary test reacts only when the very words of the texts stand in the word list: it finds Greek in Linear B from a list drawn up from Linear B vocabulary (z +13 from 400 words of text), and it finds close dialects (Finnish finds Karelian, Latin finds Italian). It does not find Greek from a Modern Greek list at any size tried, and it does not notice a corpus made 40 percent of Hebrew or Akkadian words that are missing from the sample it holds. Tablets full of names are the worst case for it. So the null result for Linear A excludes no language, tested or not.
-- **The fractions.** Eight sums with fractions can be checked. They fix the value of no sign.
-- **What the formula says.** Its order is fixed and its words vary at their ends (U-NA-KA-NA-SI beside U-NA-RU-KA-NA-TI, I-PI-NA-MA beside I-PI-NA-MI-NA), which looks like inflection. Too few cases to test.
-- **Grammar.** Linear B cut to the same size shows its paradigms. Linear A does not. Either the language marks grammar differently, or the lists of names that fill the tablets carry little grammar. The data cannot tell these apart.
+- **The values of the unread signs.** A sign's consonant row can be guessed from the signs it shares words with for one sign in three on Linear B at this size and for one in six on Linear A, which shuffled text matches in 6 of 20 runs. For signs as rare as *301, *118 or *306 the method is right 13 to 18 percent of the time even in Linear B. No value is proposed for any unread sign. (H0020)
+- **The language.** The vocabulary test reacts only when the very words of the texts stand in the word list. It finds Greek in Linear B from a list drawn up from the tablets, and it finds close dialects. It does not find Greek from a Modern Greek list at any size of text, and it does not notice a corpus made 40 percent of Hebrew or Akkadian words that are missing from the sample it holds. Tablets full of names are the worst case for it. So the null result for Linear A excludes no language, tested or not.
+- **Grammar.** Linear B cut to the same size shows a recurring pair of endings in 38 of 40 cuts and its own spelling of glides in 30 of 30. Linear A shows neither. Either the language marks grammar differently, or the lists of names that fill the tablets carry little of it. The data cannot tell these apart. Linear A is also the less repetitive text: 59 percent of its words occur once (Linear B cuts: 48 to 57), its words are shorter (3.0 signs against 3.2 to 3.4) and spread over nearly twice as many documents.
+- **The fractions.** Eight sums with fractions can be checked. Four cannot close under any values, one closes under all, and of the three that carry information two disagree about the commonest sign. A solver given nine to twelve accounts with clean sums recovers planted values in three runs of four, so new tablets would settle this.
+- **What the formula says, and the meaning of any word.** A fixed order and a place in an account are functions. Nothing here turns a function into a meaning.
 
-## More of the same text would not be enough
+## What more text would and would not give
 
-The same methods on Linear B, cut to different sizes (two random cuts each).
+The same methods on Linear B at different sizes (adversary's rerun, ten cuts for the signs).
 
-| Clean words of text | Consonant rows recovered (chance 0.06) | Modern Greek list, z (bar 6) | Greek list drawn up from Linear B, z |
-|---|---|---|---|
-| 400 | 0.25 to 0.30 | +1.4 to +2.2 | +13 to +17 |
-| 810, the size of Linear A | 0.24 to 0.43 | +1.8 to +2.2 | +17 |
-| 1,600 | 0.29 to 0.34 | +2.7 to +3.3 | +20 to +21 |
-| 3,200 | 0.36 to 0.41 | +3.6 to +4.0 | +24 to +25 |
-| 6,400 | 0.41 to 0.42 | +3.8 to +4.1 | +28 |
+| Clean words of text | Consonant rows recovered (chance 0.06) | Modern Greek list, z (bar 6) | 3,300 words of ancient Greek, z | List drawn up from the tablets, z |
+|---|---|---|---|---|
+| 400 | 0.27 | +1.4 to +2.2 | | +13 to +17 |
+| 810, the size of Linear A | 0.31 | +0.1 to +3.8 | +2.4 to +3.8 | +17 |
+| 1,600 | 0.35 | +0.5 to +3.5 | +2.9 to +4.4 | +20 to +21 |
+| 3,200 | 0.41 | +1.7 to +4.1 | +4.5 to +5.9 | +24 to +25 |
+| 6,400 | 0.41 | +2.3 to +4.3 | +6.1 to +6.6 | +28 |
+| all 9,904 | 0.39 | +2.9 to +4.9 | +7.0 | |
 
-Eight times as much text would still leave six signs in ten unplaced and the language unrecognised from a descendant three thousand years younger. What decides is the comparison material.
+- **Sign values:** the method stops at four signs in ten however much text it gets. More text of the same kind would not read the unread signs.
+- **Language:** a descendant three thousand years younger is never recognised. A list of 3,300 words of the same language a few centuries younger is recognised once the text is eight times the size of Linear A. A list of the very words is recognised at once. So more Linear A would help only together with a word list of the language or of a close relative, and nobody has one.
 
 ## What would change this verdict
 
 1. A bilingual, or a long connected text, would outweigh everything here.
-2. A word list of a close relative of the language, of the right period. The test is built and calibrated; it needs only the list.
-3. New tablets with totals and fractions. A dozen clean sums would fix the fraction signs.
+2. A word list of a close relative of the language, of the right period. The test is built and calibrated; it needs the list and more text.
+3. New tablets with totals and fractions. A dozen clean sums would fix the fraction signs and test the deficit word.
 4. More inscribed stone vessels. The formula is the one place where grammar may show.
-5. A check of the readings by a specialist. Everything here uses one transcription, with a second as a cross check.
+5. Scoring the locked fifth, and the four leads registered for it (H0043, H0044, H0047, H0048). Cheap, and the only out-of-sample check this project can still make.
+6. A check of the readings by a specialist. Everything here uses one transcription, with a second as a cross check.
 
-## What the independent checks did
+## How the work was checked
 
-- **Accountant** (ledger/reports/accounting.md): audited every total. 31 uses of the total word in 23 documents: 4 exact, 1 exact by column, 2 off by one, 2 off by a fraction, 9 damaged, 7 that do not add up. No grand totals, no second function word, no fraction value fixed.
-- **Adversary, first batch** (ledger/reports/adversary-batch1.md): the total word and the shared words passed. The grid test was broken down to its consonant half, the vowel adjacency claim was killed, and three of my "findings" about word endings were shown to be one. It also found that my synthetic control could not have caught the flaw, and that I had not run the shuffled-text control for three hypotheses before writing their outcomes.
-- **Adversary, second batch** (ledger/reports/adversary-batch2.md): the formula order, the closing word, three of four regions and the false match rate of the 2 SD rule stood. "Each region" was false for the east centre. "No shared vocabulary" was broken as worded: the test cannot support a negative. It found two transliteration bugs in my word list reader (the Hebrew ch and the Hittite h). Fixed and rerun: no conclusion changes; one near-significant Hebrew figure for the vessel names went from p 0.05 to 0.12.
-- **Librarian** (ledger/reports/librarian.md): most structural results are known in the literature (the total word, the formula order, final RE and TE, the A and JA alternation, no paradigms). It found no published version of: the blind recovery of the total word, the test for glide spelling, a chance level for the shared words, the decoy-language tests of the Semitic match and of vocabulary, and the false match rate of the 2 SD rule. Its search was limited and mostly in English, so "not found" is weaker than "new".
-- **Name catalogue** (ledger/reports/names.md): the ten exact and sixteen near matches with Linear B, with the kind of evidence for each.
-- **Statistician**: wrote the ledger (ledger/ledger.md) with the correction for 33 tests.
+- **Adversary, five passes** (`ledger/reports/adversary-batch1.md` to `adversary-batch5.md`, scripts in `tools/adversary/`). Each got the claim and the script, never my reasoning. Of 29 claims put to it, 11 stood as worded, 15 lost a part and 3 were broken. The larger corrections:
+  - The grid test and the vowel test were artefacts of sign frequency (batch 1). Three "findings" about endings were one.
+  - "Each region" was false for the east centre, and "no shared vocabulary" claimed more than the test can show (batch 2).
+  - "More text would not be enough" was true of the Modern Greek list only, and my glide test could not see half of what it tested (batch 3).
+  - The final-vowel twins and the fraction order rested on baselines that decoys pass. The search for a second accounting word had left out the single signs (batch 4).
+  - My figure for the KU-RO and kull fit depended on one rule; my word families are a property of any word list; my formula control failed because of how it learned the order (batch 5).
+- **Faults it found in my scripts**, all recorded in the reports: a label permutation that ignored sign frequency; two transliteration rules (Hebrew ch, Hittite h); a family-wise p with a floor that ignored the number of tests; a redeal that silently stopped after 50 tries on large corpora; a fraction reader that took a composite sign for one sign; an order learner that was unstable; a cuneiform reader that took editorial comments for words. Each is fixed or noted, and where a fix could move a result the test was rerun. No Solid or Probable result changed.
+- **Accountant** (`ledger/reports/accounting.md`): audited every total. 31 uses of the total word in 23 documents: 4 exact, 1 exact by column, 2 off by one, 2 off by a fraction, 9 damaged, 7 that do not add up.
+- **Librarian** (`ledger/reports/librarian.md`): most structural results are in the literature (the total word, the formula order, final RE and TE, the A and JA alternation, no paradigms). It found no published version of: the blind recovery of the closing word, a test for glide spelling, a chance level for the shared words, decoy-language tests of the Semitic match and of vocabulary, and the false match rate of the 2 SD rule. Its search was limited and mostly in English, so "not found" is weaker than "new".
+- **Name catalogue** (`ledger/reports/names.md`): the ten exact and sixteen near matches with Linear B, with the kind of evidence for each.
+- **Statistician**: wrote the ledger with the correction for all tests of the pass.
+
+## The 50 published hypotheses
+
+The starting prior was the 50 hypotheses of Davis 2026 (`priors/davis-2026.yaml`).
+
+| Group | What this pass can say |
+|---|---|
+| D01 to D14, D16, D17, D20, D21: the sounds of Minoan, argued from how Linear B and Greek spell Minoan names | Not testable from the corpora held, with one exception: the consonant changes of D03, D05, D06, D10 and D11 give 21 word pairs between the scripts, which is weak (H0046, Open) |
+| D15: J and W wrote glides | No J after I as in Linear B; W after U is a lead (H0004, H0044) |
+| D18: labialised and palatalised series | Not tested |
+| D19: E and O arose late and pile up at the word end | Only E, and only in the last position (H0006) |
+| D22: N, R, S, T and E, O carry the grammar | The signs RE, TE, NE do stand at the word end; S and O do not (H0007) |
+| D23: six affix signs | A, RE and TE come out on top without names; RO and TI rank seventh and twelfth; I is a lead. A at the start is a property of the script, not a prefix (H0005, H0045) |
+| D24: final TE is a suffix of origin | TE is not shown to attach to stems (H0008) |
+| D25: verb, subject, object | Not testable. The formula has a fixed order and its first slot carries the A and JA alternation (H0024, H0025) |
+| D26: three ways to spell a consonant cluster | No trace: neighbouring signs do not share a vowel beyond chance (H0003) |
+| D27 to D31: one language all over Crete, and not Greek | Three of four regions share spellings with the south above every decoy; two regions also pass his rule against Pylos; the rule itself is unsound (H0026, H0027) |
+| D32 to D50: Phaistos Disc, Cretan Hieroglyphic, Cypro-Minoan, Eteocypriot | Not tested: the corpora and the sign equivalences are not held. All rest on the 2 SD rule of H0027 |
 
 ## Limits of this pass
 
-- **The locked fifth has not been scored.** The protocol asks for one final scoring of the surviving hypotheses on the 328 locked records. My corpus build was stopped from writing those texts, by the same rule that keeps agents out of them, so I built the open split only and did not look for another route. As a substitute every idea that came from looking at data was formed on one half of the open split and tested on the other. The final scoring is still owed and is the owner's decision.
-- **Little here is out of sample in the strict sense.** The total word, the grid, the endings, the formula and the shared names were all proposed by scholars who had the whole corpus. A pass here is a reproduction with a stated chance level, not a confirmation on new material. The locked fifth would not change that.
+- **The locked fifth has not been scored.** The protocol asks for one final scoring of the surviving hypotheses on the 328 locked records. The rule that keeps agents out of those texts also stopped my corpus build from writing them, so I built the open split only and did not look for another route. As a substitute, ideas that came from looking at data were formed on one half of the open split and tested on the other where I could. The final scoring is still owed and is the owner's decision.
+- **Little here is out of sample in the strict sense.** The total word, the grid, the endings, the formula and the shared names were all proposed by scholars who had the whole corpus. A pass here is a reproduction with a stated chance level, not a confirmation on new material.
+- **Several tests were made after looking.** Where a registration says so (H0042, H0045, the four leads), the result is a check of something seen and not a discovery.
+- **The last six hypotheses (H0045 to H0050) were not put to an adversary.** None of them is above Open except the formula control.
 - **One exposure to record.** The agent that searched the literature saw passages of a book kept locally that quote inscriptions, possibly including locked ones. It was used for nothing else, and nothing from it entered any test.
 - **The corpus is one transcription** with a flag where a second one agrees. Disagreements between editions were not audited. Damaged words are left out of most tests.
 - **The word lists are uneven.** The 107 living languages come from one uniform database. The ancient lists are transliterations of varying quality, and Hurrian (129 forms) and Hattic (299) are too small to carry a test.
+- **One solved script is the only control.** A second one was looked for: the Cypriot syllabary set held locally has 273 clean Greek words, too few. Sumerian accounts served for the arithmetic only.
 - **Two inputs came from a model's memory** and need checking against the books: the list of Linear B place names of Crete, and the split of sites into regions (five site names in it match nothing in the data).
 - **No specialist has seen any of this.**
 
@@ -125,16 +181,22 @@ Eight times as much text would still leave six signs in ten unplaced and the lan
 ```sh
 tools/fetch_sources.sh
 .venv/bin/python -I tools/build_corpus.py <kaphtor corpus.json> <lineara.xyz LinearAInscriptions.js> sources/controls/damos/damos-corpus.json
+.venv/bin/python -I tools/build_cdli.py sources/controls/cdli/cdliatf_unblocked.atf      # control for H0035
 .venv/bin/python -I tools/acct_totals.py --corpus la@anon          # H0001
+.venv/bin/python -I tools/word_roles.py --corpus la@anon           # H0028
+.venv/bin/python -I tools/word_before.py --corpus la@anon          # H0042; with --min-len 1 --max-len 1: H0049
 .venv/bin/python -I tools/grid_test.py --corpus la                 # H0002 to H0004
 .venv/bin/python -I tools/affix_stats.py --corpus la               # H0005 to H0009
+.venv/bin/python -I tools/vowel_signs.py --corpus la               # H0045
+.venv/bin/python -I tools/stem_share.py --corpus la                # H0039, H0041
 .venv/bin/python -I tools/name_match.py --corpus la                # H0010 to H0012
+.venv/bin/python -I tools/series_shift.py --corpus la              # H0046
 .venv/bin/python -I tools/sign_predict.py --corpus la              # H0020
-.venv/bin/python -I tools/lang_match.py --corpus la --nelex <forms.csv> --kaphtor <data dir>   # H0021 to H0023
 .venv/bin/python -I tools/formula.py --corpus la-confirm           # H0024
+.venv/bin/python -I tools/formula_control.py --unit entry --learner pairwise --salt formula-control-v13:   # H0050
+.venv/bin/python -I tools/lang_match.py --corpus la --nelex <forms.csv> --kaphtor <data dir>   # H0021 to H0023
 .venv/bin/python -I tools/syllabotactic.py --mode la --nelex <forms.csv> --kaphtor <data dir>  # H0026, H0027
-.venv/bin/python -I tools/word_roles.py --corpus la@anon           # H0028
-.venv/bin/python -I tools/vessel_names.py --kaphtor <data dir>     # H0029
+.venv/bin/python -I tools/total_etym_asjp.py --asjp-dir sources/lexica/asjp                    # H0038
 ```
 
-Each hypothesis file in `hypotheses/` names its script, its controls and its outcome. The ledger is in `ledger/ledger.md`, the agent reports in `ledger/reports/`, the adversary's scripts in `tools/adversary/`.
+Each hypothesis file in `hypotheses/` names its script, its controls and its outcome. The ledger is `ledger/ledger.md`, the agent reports are in `ledger/reports/`, the adversary's scripts in `tools/adversary/`.

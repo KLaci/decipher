@@ -55,3 +55,5 @@ Consonant top-1 accuracy not above the null at p below 0.05. In that case no val
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open, p does not survive correction and no adversary has seen it
+- Adversary verdict, 2026-12-24: STANDS for the negative (batch 3, N3); the 8 of 49 is weaker than stated
+- Ledger status, 2026-12-24: Open. No value for an unread sign, and the weak positive fails the correction.

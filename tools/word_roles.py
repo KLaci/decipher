@@ -58,20 +58,10 @@ def main():
                 w = ws[rng.randrange(len(ws))]  # a uniformly chosen word is what a shuffle puts first
                 if w in idx:
                     null[k, idx[w]] += 1
-        # pointwise p of every count under the null, for the real row and for each null row
-        ge = (null[None, :, :] >= null[:, None, :]).sum(axis=1) if a.perms <= 1500 else None
-        p_real = ((null >= real).sum(axis=0) + 1) / (a.perms + 1)
-        if ge is not None:
-            p_null = ge / a.perms
-        else:
-            order = np.sort(null, axis=0)
-            p_null = np.empty(null.shape)
-            for j in range(len(types)):
-                p_null[:, j] = (a.perms - np.searchsorted(order[:, j], null[:, j], side="left")) / a.perms
-        min_null = p_null.min(axis=1)
+        p_real, p_fw = lab.familywise(real, null)
         print(f"-- role {role}")
         for j in np.argsort(p_real)[:a.top]:
-            fw = ((min_null <= p_real[j]).sum() + 1) / (a.perms + 1)
+            fw = p_fw[j]
             print(f"   {lab.fmt(types[j]):24s} {real[j]:2d} of {docs[types[j]]:2d} texts  expected {null[:, j].mean():5.2f}  "
                   f"p {p_real[j]:.4f}  family-wise p {fw:.4f}")
 

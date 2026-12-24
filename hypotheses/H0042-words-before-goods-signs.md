@@ -49,3 +49,7 @@ No type under family-wise p 0.025 in the role "before goods".
 - Kill condition not met. Key opened after the run: S003-S138 is SA-RA2, S156-S133 is KU-RO. On the named corpus the same run gives family-wise p 0.019 for SA-RA2.
 - Controls. Words dealt out once before the test, three seeds: smallest family-wise p 0.15, 0.52, 0.92. Linear B cut to Linear A size, seeds 1 to 4: PE-MO (seed, before the grain sign) passes in 4 of 4 with family-wise p 0.001 or less, KA-KO (bronze, before the bronze sign) in the cut that holds it; the words the test finds there name or describe the goods.
 - Limits: all uses are from one site. The excess is 12 against 8, because the texts that hold the word are full of goods signs. The p does not survive a correction over the hypotheses of this pass.
+
+- Post hoc, 2026-12-24: `tools/word_before.py` had the family-wise p formula that the adversary faulted in batch 4. Replaced by `lab.familywise` and rerun with 20,000 deals (`out/posthoc/H0042-fwfix.txt`): 12 of 14 uses against 8.02, pointwise p 0.0071, family-wise p 0.0094. The outcome above is unchanged.
+- Adversary verdict, 2026-12-24: WEAKENED (batch 5, Q4): p 0.059 with the first word held in place
+- Ledger status, 2026-12-24: Open. The pass fails the correction and was seen before registration.

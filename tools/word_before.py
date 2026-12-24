@@ -6,7 +6,7 @@ a number or a fraction. For every word type with --min-uses or more uses in text
 more slots: its uses in such slots. Null: the words of each text dealt out again among its
 slots. Family-wise p: the share of deals in which some type has a pointwise p as small.
 
-Usage: python3 -I tools/word_before.py --corpus la@anon [--min-uses 4] [--min-len 2] [--perms 5000] [--seed 1]
+Usage: python3 -I tools/word_before.py --corpus la@anon [--min-uses 4] [--min-len 2] [--max-len 0] [--perms 5000] [--seed 1]
 """
 import argparse
 import random
@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--corpus", default="la@anon")
     ap.add_argument("--min-uses", type=int, default=4)
     ap.add_argument("--min-len", type=int, default=2)
+    ap.add_argument("--max-len", type=int, default=0, help="test only word types of at most this many signs")
     ap.add_argument("--perms", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--top", type=int, default=6)
@@ -52,7 +53,7 @@ def main():
         for ws, _, _ in texts:
             deal.shuffle(ws)
     uses = Counter(w for ws, _, _ in texts for w in ws)
-    types = sorted(w for w, n in uses.items() if n >= a.min_uses)
+    types = sorted(w for w, n in uses.items() if n >= a.min_uses and (not a.max_len or len(w) <= a.max_len))
     idx = {w: i for i, w in enumerate(types)}
     print(f"corpus {a.corpus}: {len(texts)} texts of 2+ words, {len(types)} word types with {a.min_uses}+ uses")
     if not types:
@@ -71,15 +72,10 @@ def main():
                 for w, flag in zip(ws, text[col]):
                     if flag and w in idx:
                         null[k, idx[w]] += 1
-        p_real = ((null >= real).sum(axis=0) + 1) / (a.perms + 1)
-        order = np.sort(null, axis=0)
-        p_null = np.empty(null.shape)
-        for j in range(len(types)):
-            p_null[:, j] = (a.perms - np.searchsorted(order[:, j], null[:, j], side="left")) / a.perms
-        min_null = p_null.min(axis=1)
+        p_real, p_fw = lab.familywise(real, null)
         print(f"-- role {role}")
         for j in np.argsort(p_real)[:a.top]:
-            fw = ((min_null <= p_real[j]).sum() + 1) / (a.perms + 1)
+            fw = p_fw[j]
             print(f"   {lab.fmt(types[j]):24s} {real[j]:2d} of {uses[types[j]]:2d} uses  expected {null[:, j].mean():5.2f}  "
                   f"p {p_real[j]:.4f}  family-wise p {fw:.4f}")
 

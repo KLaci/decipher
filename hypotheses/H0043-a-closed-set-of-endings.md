@@ -41,3 +41,5 @@ p at or above 0.05. If fewer than three stems qualify, the test has no power and
 ## Outcome
 
 - Not run. The test needs the locked documents, which the agent cannot read. It is the owner's to start.
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Open. Not run; needs unseen text.

@@ -45,3 +45,5 @@ p at or above 0.05.
 - Ledger status: Dead
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Dead, kill condition met
+- Adversary verdict, 2026-12-24: WEAKENED (batch 3, N2): the count stands, the test has low power on Linear B
+- Ledger status, 2026-12-24: Dead. The kill condition is met, which does not show that there were no endings.

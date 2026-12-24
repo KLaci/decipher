@@ -52,3 +52,5 @@ Fewer than 50 percent of the samples reach p below 0.05, or the shuffled control
 - Samples of about 16 pairs (median 3 entries, 19 pairs): p below 0.05 in 55 percent, below 0.01 in 4 percent. Prediction 1 (70 percent) is not met. The kill line (50 percent) is not crossed.
 - Shuffled control: p below 0.05 in 4 percent of samples. Prediction 2 met.
 - Result: at the sample size of the Linear A test the method finds this known formula in about half of the samples and raises a false alarm in 4 percent. The Linear B formula is looser than the Linear A one: 73 percent of its pairs keep the order and no sample had every pair in order, where Linear A has 16 of 16 and 37 of 37.
+- Adversary verdict, 2026-12-24: WEAKENED (batch 5, Q6): 55 percent is one draw from 18 to 96 percent over 12 splits
+- Ledger status, 2026-12-24: Dead. The 70 percent prediction failed and the figure measures the learner.

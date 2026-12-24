@@ -12,6 +12,7 @@ Corpus selectors, accepted by every script as --corpus:
   lbm-docs:<n>:<seed>   n random documents of lbm that hold 3+ exact quantities
   cun:<n>:<seed>        n random cuneiform accounts with 3+ exact counts (tools/build_cdli.py)
   cun-entries:<n>:<seed> / lbm-entries:<n>:<seed>   such documents until they hold n quantities
+  lb-single:<n>:<seed>  Linear B documents with a single sign written as a word, until they hold n of them
 A selector may end in "@anon" to run on the anonymised files.
 """
 import random
@@ -128,6 +129,25 @@ def acct_docs(records, n, seed, entries=0):
     return out
 
 
+def single_sign_docs(records, n, seed):
+    """Random records with two or more clean words, one of them a single sign, until they hold n single signs."""
+    rng = random.Random(seed)
+    pool = []
+    for r in records:
+        ws = [t["signs"] for t in r["tokens"] if t["t"] == "W" and t["clean"]]
+        k = sum(1 for w in ws if len(w) == 1)
+        if len(ws) >= 2 and k:
+            pool.append((r, k))
+    rng.shuffle(pool)
+    out, got = [], 0
+    for r, k in pool:
+        out.append(r)
+        got += k
+        if got >= n:
+            break
+    return out
+
+
 def _map_words(records, fn):
     out = []
     for r in records:
@@ -225,6 +245,9 @@ def select(spec):
         n, _, seed = arg.partition(":")
         recs = C.load("cun") if name == "cun-entries" else lb_measures(C.load(lb_file))
         return acct_docs(recs, 0, int(seed or 0), entries=int(n))
+    if name == "lb-single":  # lb-single:<single-sign words>:<seed>
+        n, _, seed = arg.partition(":")
+        return single_sign_docs(C.load(lb_file), int(n), int(seed or 0))
     if name == "lb-kn":
         return [r for r in C.load(lb_file) if r["site"] == "Knossos"]
     if name == "shuf":
@@ -236,6 +259,19 @@ def select(spec):
     if name == "syn-total":
         return synthetic(int(arg or 0), planted_total=0.3)
     raise SystemExit(f"unknown corpus selector {spec}")
+
+
+def familywise(real, null):
+    """Pointwise and family-wise p of every test (larger value = more extreme). The data row is
+    ranked among the shuffles, so a value above all shuffles cannot fall under what a shuffle can reach."""
+    import numpy as np
+    rows = np.vstack([np.asarray(real)[None, :], np.asarray(null)])
+    n = rows.shape[0]
+    p = np.empty(rows.shape)
+    for j in range(rows.shape[1]):
+        p[:, j] = (n - np.searchsorted(np.sort(rows[:, j]), rows[:, j], side="left")) / n
+    mins = np.sort(p.min(axis=1))
+    return p[0], np.searchsorted(mins, p[0], side="right") / n
 
 
 def word_types(records, min_len=2, strict=False):

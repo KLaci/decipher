@@ -28,6 +28,18 @@ Open gap: a full running-text Ugaritic corpus. It is needed for the decipherabil
 
 Linear B was the main unknown before this check. It is available in bulk and the download is checksum-pinned.
 
+## Added during the first full pass (24 December 2026)
+
+| Source | What it is | Licence | Used for |
+|---|---|---|---|
+| [NorthEuraLex](https://github.com/lexibank/northeuralex), CLDF | Word lists of 107 living languages of northern Eurasia, about 1,000 meanings each, in one transcription | CC BY 4.0 | Decoy languages for every language test (H0021 to H0023, H0026, H0027, H0034) |
+| [ASJP](https://github.com/lexibank/asjp), CLDF | 40 basic meanings in several thousand languages | CC BY 4.0 | The rate of a word shape for "all" across language families (H0038) |
+| [CDLI data dump](https://github.com/cdli-gh/data) | Transliterations of about 135,000 cuneiform texts | No licence stated in the repository | A second solved accounting corpus: Sumerian accounts as a known answer for the total word method (H0035) |
+| Word lists inside kaphtor (`data/contact`, `data/ane/hittite-open-lexicon`, `data/semitic-roots`, `data/pre-greek`, and the root lists in `data/linear-a`) | Akkadian, Hebrew, Syriac, Aramaic, Amarna Canaanite, Hittite (two lists), Luwian, Hurrian, Hattic, Egyptian, Semitic roots and substrate words in Greek, of uneven quality and size | As stated per list upstream | Ancient comparison lists in the language tests |
+| IG XV 1 records inside kaphtor | 311 inscriptions in the Cypriot syllabary | CC BY 4.0 | Looked at as a second solved syllabary. Only 273 clean Greek words of 2+ signs, too few for a control, so not used |
+
+All are fetched by `tools/fetch_sources.sh` at pinned commits with checksums, except the lists inside kaphtor, which come with that repository. None of it is committed here.
+
 ## First look: how far the Linear A sources disagree
 
 `python3 -I tools/source_diff.py sources/upstream`. Token = one word, number or logogram. Line breaks ignored.

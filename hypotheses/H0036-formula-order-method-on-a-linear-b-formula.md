@@ -50,3 +50,5 @@ Fewer than 50 percent of the samples reach p below 0.05, or the shuffled control
 - Shuffled control: 0 percent below 0.05. Prediction 3 met.
 - Kill condition met. The control as designed does not recover the formula.
 - What the numbers show: 7,277 pairs in 60 documents is about 120 pairs a document, where one run of a six-word formula has at most 15. A land-tenure tablet repeats the formula in every entry, so a whole tablet mixes many runs, and pairs across runs stand in both orders. A Linear A inscription carries its formula once. The unit of this control was wrong. A changed design is a new file (H0037).
+- Adversary verdict, 2026-12-24: not reviewed as a claim; batch 5 (Q6) traces the failure to the order learner
+- Ledger status, 2026-12-24: Dead. The kill condition is met.

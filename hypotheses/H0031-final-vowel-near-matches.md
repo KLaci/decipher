@@ -50,3 +50,5 @@ p at or above 0.05 under either null.
 - Ledger status (proposed): Probable
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open, no adversary has seen it and a fairer sibling null does not survive correction
+- Adversary verdict, 2026-12-24: WEAKENED (batch 4, P1): decoy and nonsense lists pass both registered nulls
+- Ledger status, 2026-12-24: Dead. The registered pass is not evidence; what is left is the claim of H0033.

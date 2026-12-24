@@ -27,3 +27,22 @@ for f in uga-heb.no_spe.cog linear_b-greek.cog linear_b-greek.names.cog; do
   [ -f "$root/controls/neurodecipher/$f" ] || curl -sSL -o "$root/controls/neurodecipher/$f" \
     "https://raw.githubusercontent.com/j-luo93/NeuroDecipher/480bad2487820e3737fecfdd108214efa769e34b/data/$f"
 done
+
+# Word lists of living languages (decoys) and a second solved accounting corpus (control).
+get() { # file url sha256
+  mkdir -p "$(dirname "$1")"
+  [ -f "$1" ] || curl -sSL -o "$1" "$2"
+  echo "$3  $1" | shasum -a 256 -c -
+}
+nelex=https://raw.githubusercontent.com/lexibank/northeuralex/e9a8119f25cf6078299132d8c4e7db338d46ff23/cldf
+get "$root/lexica/northeuralex/forms.csv" "$nelex/forms.csv" 30601828761662c5bf8a3f1e4d8f07aa7de485a48ce2e165dd5e8f4017f21565
+get "$root/lexica/northeuralex/languages.csv" "$nelex/languages.csv" 47f2b7190b3ebe5d978805474a65c7b63707190eb1a2ac400234a64cb7c20df0
+get "$root/lexica/northeuralex/parameters.csv" "$nelex/parameters.csv" b32bacf932a08b511e762d0fb14093314cb43d791626737a53a90f8a7213206b
+asjp=https://raw.githubusercontent.com/lexibank/asjp/cf4bf0d13c95256b1b48f440d07c5c098500a770/cldf
+get "$root/lexica/asjp/forms.csv" "$asjp/forms.csv" 4ee30b771a2cba59e7e904587f7f60dc3d823824a7b9aae9dd6f73a960139321
+get "$root/lexica/asjp/languages.csv" "$asjp/languages.csv" 647174df2eb812eff370355b02b6843d76bfb2b082147bc263e5ccd4cc628be5
+get "$root/lexica/asjp/parameters.csv" "$asjp/parameters.csv" 2ed306c24552ea61e48ad6dc067859d8b70029abfc1d36668246214a5a1183ec
+# stored with git-lfs upstream, so the media host and not the raw host
+get "$root/controls/cdli/cdliatf_unblocked.atf" \
+  https://media.githubusercontent.com/media/cdli-gh/data/d66b12b065af39a57d640576b4c7e098db5dac7f/cdliatf_unblocked.atf \
+  2896ec253767fa07fcaa5424af6fc25d6a047dc30b99c95f99d57ce75384d836

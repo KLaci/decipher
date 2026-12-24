@@ -55,3 +55,5 @@ Appended after the test. Never edit the sections above once this is filled in.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Dead, kill condition met
+- Adversary verdict, 2026-12-24: STANDS (batch 4, P5)
+- Ledger status, 2026-12-24: Dead. The kill condition is met.
