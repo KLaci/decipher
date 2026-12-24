@@ -42,3 +42,10 @@ p at or above 0.025 in both counts. With about ten exact matches in all (H0010) 
 
 ## Outcome
 
+- 2026-12-24, script at commit 3874cae (the options `--sets` and `--list` were added after registration and do not touch the test). Outputs: `out/H0046/`.
+- `--corpus la --perms 2000`: 390 word types of 3+ signs against 3,308 Linear B types.
+- Exact count, five named changes together: 5 against 2.19, p 0.083. Not met.
+- Twin count: 21 against 12.66, p 0.0175. Met (bar 0.025). Kill condition not met.
+- By change, twin count: T to D 4 against 1.3, D to R 6 against 3.6, D to T 8 against 4.8, D to S 2 against 2.1, Z to K 1 against 0.8. No single change passes; over all 132 changes the best is T to K, 10 against 4.1, family-wise p 0.24.
+- Post hoc control, `--sets 5000`: all 132 changes together give 251 against 205.4 (p 0.010), so Linear A words lie nearer to Linear B words than nonsense does under any change. Random sets of five changes reach the p of the named set in 4.7 percent of draws and pass the bar of 0.025 in 6.3 percent. Against that baseline the named set stands at about 0.05 and not at 0.0175.
+- Reading: a narrow pass against nonsense that weakens to about 0.05 against other changes, on 21 word pairs that are all of three signs (`--list`: for example SI-DA-RO beside SI-RA-RO and SI-TA-RO, A-DA-RO beside A-TA-RO and A-SA-RO, QA-QA-DA beside QA-QA-RO). It does not survive a correction over the hypotheses of this pass. Not reviewed by an adversary.

@@ -47,3 +47,9 @@ Run before registration, on controls only:
 
 ## Outcome
 
+- 2026-12-24, script at commit 3874cae. Outputs: `out/H0045/`.
+- `--corpus la`: 584 word types of 2+ signs, 45 signs with 10 or more uses, mean share of first uses 0.281. A 84 of 95 uses first (0.88, rank 1 of 45). U 19 of 32 (0.59, rank 2). I 31 of 62 (0.50, rank 7). E 3 of 11 (0.27, rank 20). O has 8 uses, under the minimum.
+- Prediction 2 (all that reach the minimum: A, E, I, U): mean share 0.563 against 0.281, p 0.0019. Met.
+- Prediction 1 (without A: E, I, U): mean share 0.455 against 0.280, p 0.056. Not met. **Kill condition met.**
+- Listed choice, words of 3+ signs: E and O fall under the minimum, I and U alone give p 0.043. Halves with a minimum of 5 uses (not a listed choice): explore p 0.058, confirm p 0.038.
+- Reading, post hoc: U and I rank second and seventh of 45 signs and stand first in half of their uses, where their Linear B twins do not (ranks 14 to 39 in five cuts). E has 11 uses and decides the failure. As registered the claim for the four signs is dead. What is left is a lead for I and U, registered for unseen text as H0048.

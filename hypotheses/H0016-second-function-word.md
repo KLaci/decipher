@@ -54,3 +54,5 @@ Appended after the test. Never edit the sections above once this is filled in.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Dead, kill condition met
+
+- Post hoc, 2026-12-24: the adversary (batch 4) showed that the family-wise p of `tools/acct_words.py` had a floor of 1/(shuffles + 1) for a value above every shuffle, whatever the number of tests. The formula was replaced (`lab.familywise`, the data row ranked among the shuffles) and the registered command rerun with 20,000 shuffles (`out/posthoc/H0016-fwfix-20000.txt`): the total word passes three relations with family-wise p 0.0012, 0.0026 and 0.0048; the best other pair has 0.31. The outcome above is unchanged.

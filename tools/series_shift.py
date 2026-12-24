@@ -62,12 +62,32 @@ def main():
     ap.add_argument("--perms", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--top", type=int, default=8)
+    ap.add_argument("--list", action="store_true", help="print the matches of the named changes and stop")
+    ap.add_argument("--sets", type=int, default=0,
+                    help="control: this many random sets of as many changes, scored like the named set")
     a = ap.parse_args()
     rng = random.Random(a.seed)
     types = sorted(lab.word_types(lab.select(a.corpus), min_len=a.min_len))
     lb = set(lab.word_types(C.load("lb"), min_len=a.min_len))
     lb_twin = {(w[:-1], lab.cv(w[-1])[0]) for w in lb if lab.cv(w[-1])}
     named = [PAIRS.index(tuple(p.split(">"))) for p in a.pairs.split(",")]
+    if a.list:
+        by_stem = {}
+        for w in sorted(lb):
+            if lab.cv(w[-1]):
+                by_stem.setdefault((w[:-1], lab.cv(w[-1])[0]), []).append(w)
+        for j in named:
+            x, y = PAIRS[j]
+            for w in types:
+                v = shifted(w, x, y)
+                if v is None:
+                    continue
+                cv = lab.cv(v[-1])
+                hits = [v] if v in lb else by_stem.get((v[:-1], cv[0]), []) if cv else []
+                if hits:
+                    kind = "exact" if v in lb else "twin"
+                    print(f"{x} > {y}  {kind:5s}  {lab.fmt(w):22s} {', '.join(lab.fmt(h) for h in hits)}")
+        return
     real = count(types, lb, lb_twin)
     null = [np.empty((a.perms, len(PAIRS)), dtype=int) for _ in range(2)]
     for i in range(a.perms):
@@ -86,6 +106,19 @@ def main():
                   f"family-wise p {fw:.4f}{mark}")
         for j in named:
             print(f"   named {PAIRS[j][0]} > {PAIRS[j][1]}: {r[j]:2d} against {nl[:, j].mean():5.2f}  p {p_real[j]:.4f}")
+        tot, tn = r.sum(), nl.sum(axis=1)
+        print(f"   all {len(PAIRS)} changes: {tot} against {tn.mean():.1f}, p {((tn >= tot).sum() + 1) / (a.perms + 1):.4f}")
+        if a.sets:
+            ps, ratios = [], []
+            for _ in range(a.sets):
+                js = rng.sample(range(len(PAIRS)), len(named))
+                c, cn = r[js].sum(), nl[:, js].sum(axis=1)
+                ps.append(((cn >= c).sum() + 1) / (a.perms + 1))
+                ratios.append(c / cn.mean() if cn.mean() else 0.0)
+            ps = np.array(ps)
+            print(f"   {a.sets} random sets of {len(named)} changes: p at or under that of the named set in "
+                  f"{(ps <= p).mean():.3f}, under 0.025 in {(ps < 0.025).mean():.3f}; ratio to chance of the named set "
+                  f"{pooled / pn.mean():.2f}, of random sets median {np.median(ratios):.2f}")
 
 
 if __name__ == "__main__":

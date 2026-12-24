@@ -50,3 +50,5 @@ No type under family-wise p 0.025 in either role.
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: PASS
 - Ledger status, 2026-12-24: Solid, it survives the correction, the Linear B control and the adversary, within one site
+
+- Post hoc, 2026-12-24: `tools/word_roles.py` had the family-wise p formula that the adversary faulted in batch 4. Replaced by `lab.familywise` and rerun with 20,000 shuffles (`out/posthoc/H0028-fwfix.txt`): role last, the total word in 15 of 21 texts against 4.27, above every shuffle, family-wise p 0.00005; role first, best type 3 of 3 texts, family-wise p 0.050. The outcome above is unchanged.
