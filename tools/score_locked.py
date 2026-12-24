@@ -6,13 +6,15 @@ A "new" word type is a clean word type of the locked documents that the open spl
 
   --data locked        the run itself. Reads locked/texts/locked.json (tools/build_corpus.py --locked),
                        writes ledger/reports/locked-score.txt and refuses to run when that file exists.
+                       The file is created before the first test. If the run stops, it prints the
+                       kind of error and its place in the code, never the message, and the file stays.
   --data split:<seed>  plumbing: a random part of the open split, by document and of the size of the
                        locked set, stands in for the locked documents, and the rest for the open split
   --power <n>          pass rate of every test over n such parts. The claims were found on these
                        texts, so this is an upper bound of the power of the real run.
 
-Usage: python3 -I tools/score_locked.py --data split:1 [--scale 1.0] [--seed 1]
-       python3 -I tools/score_locked.py --power 200 [--scale 0.1] [--procs 6] [--dump FILE]
+Usage: .venv/bin/python -I tools/score_locked.py --data split:1 [--scale 1.0] [--seed 1]
+       .venv/bin/python -I tools/score_locked.py --power 400 [--scale 0.25] [--procs 6] [--dump FILE]
 """
 import argparse
 import hashlib
@@ -21,6 +23,7 @@ import math
 import random
 import subprocess
 import sys
+import traceback
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
@@ -41,17 +44,21 @@ LOCKED_FILE = C.ROOT / "locked" / "texts" / "locked.json"
 REPORT = C.ROOT / "ledger" / "reports" / "locked-score.txt"
 FRAC = 328 / 1391  # locked records over open records
 ALPHA = 0.05
+# the two built files that the run reads beside the locked records; neither is in git
+PINNED = {"open": "4821521e300be3f1e3762d88a3947fc48c768d6d4b39a1e2b82ac6a5a6fa555c",
+          "lb": "0a59a7d583d4c91dcd2974d671432c3d8237fcb907e74d690015d213868206b6"}
 TOTAL = ("KU", "RO")
 HT = "Haghia Triada"
 INF = math.inf
 
 # A miss of a claim that is not a lead counts as a failed replication only at this size or above
-# (unit: the "size" line of the test). Read off the --power run before registration, see
-# locked/scoring.md; INF: a miss on a fifth of the corpus says nothing. The leads carry their
+# (unit: the "size" line of the test). The sizes are those of need_from() on the --power run of
+# locked/scoring.md, but H0024, where the rule gives 5 and 8 is set, so that one pair out of
+# order cannot fail it. INF: a miss on a fifth of the corpus says nothing. The leads carry their
 # own registered kill conditions.
-NEED = {"H0001": INF, "H0005a": 10, "H0005b": 15, "H0006": 32, "H0007": 16, "H0010": INF,
-        "H0013": 13, "H0014": INF, "H0024": 8, "H0028": 8, "H0033": INF, "H0039": INF,
-        "H0040": 8, "H0042": INF}
+NEED = {"H0001": INF, "H0005a": 7, "H0005b": 14, "H0006": 31, "H0007": 10, "H0010": INF,
+        "H0013": INF, "H0014": INF, "H0024": 8, "H0028": 8, "H0033": INF, "H0039": INF,
+        "H0040": INF, "H0042": INF}
 
 TESTS = []
 _LB = {}
@@ -118,6 +125,11 @@ def binom_tail(k, n):
     return sum(math.comb(n, i) for i in range(k, n + 1)) / 2 ** n
 
 
+def below(p):
+    """p below 0.05; a tail that is exactly 1/20 can come out a hair under it in floating point."""
+    return p < ALPHA - 1e-12
+
+
 def mc_p(obs, null):
     return (1 + sum(x >= obs for x in null)) / (1 + len(null))
 
@@ -178,7 +190,7 @@ def nonsense(types, rng, taboo=(), sweeps=8):
 
 def plain(key, size, unit, stat, exp, p, ok=True, extra=()):
     """Result of a claim that is not a lead: pass at ALPHA, a miss counts from NEED[key] on."""
-    passed = p < ALPHA and ok
+    passed = below(p) and ok
     need = f"a miss counts from size {NEED[key]} on" if NEED[key] < INF else "a miss does not count at this size of corpus"
     return dict(size=size, unit=unit, stat=stat, exp=exp, p=p, passed=passed,
                 killed=not passed and size >= NEED[key], extra=list(extra) + [need])
@@ -361,7 +373,8 @@ def t_h0033(c):
     for _ in range(c.perms(5000)):
         rng.shuffle(finals)
         null.append(count([w[:-1] + (f,) for w, f in zip(words, finals)]))
-    return plain("H0033", len(words), "new word types of 3+ signs without an exact match", obs, mean(null), mc_p(obs, null))
+    return plain("H0033", len(words), "new word types of 3+ signs without an exact match", obs, mean(null), mc_p(obs, null),
+                 ok=obs >= 2, extra=["a pass needs 2 or more hits"])
 
 
 def _fractions(records):
@@ -386,13 +399,25 @@ def t_h0040(c):
     order = Counter(op)
     value = {g: Fraction(n.most_common(1)[0][0]) for g, n in single.items()}
     lp, _ = _fractions(c.lock)
-    seen = [(x, y) for x, y in lp if order[(x, y)] != order[(y, x)]]
-    good = sum(order[(x, y)] > order[(y, x)] for x, y in seen)
+    kinds = defaultdict(lambda: [0, 0])  # per kind of pair: tokens in the open order, tokens against it
+    for x, y in lp:
+        if order[(x, y)] != order[(y, x)]:
+            kinds[tuple(sorted((x, y)))][order[(x, y)] < order[(y, x)]] += 1
+    good = sum(a for a, _ in kinds.values())
+    n = sum(a + b for a, b in kinds.values())
+    pmfs = []
+    for a, b in kinds.values():  # one coin turns all pairs of a kind together
+        pm = [0.0] * (max(a, b) + 1)
+        pm[a] += 0.5
+        pm[b] += 0.5
+        pmfs.append(pm)
     known = [(x, y) for x, y in lp if x in value and y in value and value[x] != value[y]]
     desc = sum(value[x] > value[y] for x, y in known)
-    return plain("H0040", len(seen), "pairs of fraction signs whose kind has a commoner order in the open split",
-                 good, len(seen) / 2, binom_tail(good, len(seen)),
-                 extra=[f"all pairs of different fraction signs in compounds: {len(lp)}",
+    return plain("H0040", len(kinds), "kinds of pair of fraction signs with a commoner order in the open split",
+                 good, n / 2, conv_tail(pmfs, good),
+                 extra=[f"pairs of these kinds: {n}, in the open order: {good}; with a coin for every pair: "
+                        f"binomial p {fmt_p(binom_tail(good, n))} (reported, no verdict)",
+                        f"all pairs of different fraction signs in compounds: {len(lp)}",
                         f"larger value first: {desc} of {len(known)} pairs with both values known, "
                         f"binomial p {fmt_p(binom_tail(desc, len(known)))} (reported, no verdict)"])
 
@@ -410,10 +435,52 @@ def t_h0042(c):
         uses += k
         pmfs.append([hyper_pmf(x, len(slots), goods, k) for x in range(k + 1)])  # words dealt among the places
     exp = sum(sum(x * q for x, q in enumerate(pm)) for pm in pmfs)
-    return plain("H0042", uses, "uses of the word in texts of 2+ words", obs, exp, conv_tail(pmfs, obs))
+    return plain("H0042", uses, "uses of the word in texts of 2+ words", obs, exp, conv_tail(pmfs, obs),
+                 ok=obs >= 2, extra=["a pass needs 2 or more hits"])
 
 
 # ---- leads, as their files register them -----------------------------------------------------
+
+def _deals(ends, n, rng, tries=1000, sweeps=5):
+    """n deals of the endings among their stems, no ending twice on a stem, uniform over such deals.
+    A shuffled pool is dealt out and drawn again when a stem holds an ending twice. When a deal is
+    not found in `tries` shuffles, the rest is drawn by swaps of two endings between two stems
+    (as swap_samples of tools/adversary/b3_n2b.py), which cannot fail and has the same target."""
+    pool, sizes, out = [x for e in ends for x in e], [len(e) for e in ends], []
+    while len(out) < n:
+        for _try in range(tries):
+            rng.shuffle(pool)
+            deal, k = [], 0
+            for m in sizes:
+                deal.append(pool[k:k + m])
+                k += m
+            if all(len(set(e)) == len(e) for e in deal):
+                break
+        else:
+            break
+        out.append(deal)
+    if len(out) < n:
+        edges = [(i, x) for i, e in enumerate(ends) for x in e]
+        sets = [set(e) for e in ends]
+
+        def sweep(k):
+            for _ in range(k * len(edges)):
+                a, b = rng.randrange(len(edges)), rng.randrange(len(edges))
+                (s1, e1), (s2, e2) = edges[a], edges[b]
+                if s1 == s2 or e1 == e2 or e2 in sets[s1] or e1 in sets[s2]:
+                    continue
+                sets[s1].remove(e1)
+                sets[s1].add(e2)
+                sets[s2].remove(e2)
+                sets[s2].add(e1)
+                edges[a], edges[b] = (s1, e2), (s2, e1)
+
+        sweep(20)
+        while len(out) < n:
+            sweep(sweeps)
+            out.append([sorted(e) for e in sets])
+    return out
+
 
 FIVE = {"RA", "RE", "RO", "TE", "TI"}
 SIX = {("SI", "DA"), ("A", "DA"), ("DA", "TA"), ("TA", "NA"), ("MA", "TE"), ("SA", "MA")}
@@ -431,25 +498,12 @@ def t_h0043(c):
         return sum(1 for e in ends for x, y in combinations(sorted(e), 2) if x in FIVE and y in FIVE)
 
     obs = inside([by[s] for s in stems])
-    pool = [x for s in stems for x in sorted(by[s])]
-    sizes = [len(by[s]) for s in stems]
-    rng, null = c.rng("H0043"), []
-    for _ in range(c.perms(5000) if stems else 0):
-        for _try in range(100000):
-            rng.shuffle(pool)
-            deal, k = [], 0
-            for n in sizes:
-                deal.append(pool[k:k + n])
-                k += n
-            if all(len(set(e)) == len(e) for e in deal):  # no ending twice on a stem
-                break
-        else:
-            raise RuntimeError("H0043: no valid deal of the endings")
-        null.append(inside(deal))
+    rng = c.rng("H0043")
+    null = [inside(d) for d in _deals([sorted(by[s]) for s in stems], c.perms(5000) if stems else 0, rng)]
     p = mc_p(obs, null) if stems else 1.0
     enough = len(stems) >= 3
     return dict(size=len(stems), unit="stems with 2+ endings and a new word, the six known stems left out",
-                stat=obs, exp=mean(null), p=p, passed=enough and obs >= 2 and p < ALPHA, killed=enough and p >= ALPHA,
+                stat=obs, exp=mean(null), p=p, passed=enough and obs >= 2 and below(p), killed=enough and not below(p),
                 extra=["a verdict needs 3 or more stems, a pass 2 or more pairs inside the set"])
 
 
@@ -467,7 +521,7 @@ def t_h0044(c):
             k += cx[1] == "U" and cy[0] == "W"
     p = hyper_sf(k, n_all, n_u, n_w)
     return dict(size=n_w, unit="W signs with a grid sign before them", stat=k,
-                exp=n_w * n_u / n_all if n_all else 0.0, p=p, passed=n_w >= 5 and p < ALPHA, killed=n_w >= 5 and p >= ALPHA,
+                exp=n_w * n_u / n_all if n_all else 0.0, p=p, passed=n_w >= 5 and below(p), killed=n_w >= 5 and not below(p),
                 extra=[f"neighbouring pairs of grid signs: {n_all}, with a U sign first: {n_u}", "a verdict needs 5 or more W signs"])
 
 
@@ -493,8 +547,8 @@ def t_h0047(c):
     p = mc_p(obs, null)
     enough = testable >= 5
     return dict(size=testable, unit="entries of KI-RO or KI with an exact number and two exact numbers directly above",
-                stat=obs, exp=mean(null), p=p, passed=enough and obs >= 2 and p < ALPHA,
-                killed=enough and (p >= ALPHA or obs < 2),
+                stat=obs, exp=mean(null), p=p, passed=enough and obs >= 2 and below(p),
+                killed=enough and (not below(p) or obs < 2),
                 extra=[f"entries of KI-RO or KI with a number: {sum(len(ks) for _, ks in used)}",
                        "a verdict needs 5 or more testable entries, a pass 2 or more hits"])
 
@@ -513,29 +567,39 @@ def t_h0048(c):
                 k += i == 0
     p = hyper_sf(k, n_all, n_first, n)
     return dict(size=n, unit="uses of I and U in new word types of 2+ signs", stat=k,
-                exp=n * n_first / n_all if n_all else 0.0, p=p, passed=n >= 15 and p < ALPHA, killed=n >= 15 and p >= ALPHA,
+                exp=n * n_first / n_all if n_all else 0.0, p=p, passed=n >= 15 and below(p), killed=n >= 15 and not below(p),
                 extra=[f"uses of all signs but A: {n_all}, first in the word: {n_first}", "a verdict needs 15 or more uses"])
 
 
 @test("H0053", "promote", "the single signs I and TE stand directly before a goods sign")
 def t_h0053(c):
     n_all = n_goods = n = k = 0
+    words, singles = [], []  # per text with I or TE: its hits when the words, or the single signs, are dealt inside it
     for r in c.lock:
         slots = word_slots(r, 1)
         if len(slots) < 2:
             continue
-        for w, g in slots:
-            if len(w) != 1:
-                continue
-            n_all += 1
-            n_goods += g
-            if w[0] in ("I", "TE"):
-                n += 1
-                k += g
+        one = [g for w, g in slots if len(w) == 1]
+        mine = [g for w, g in slots if len(w) == 1 and w[0] in ("I", "TE")]
+        n_all += len(one)
+        n_goods += sum(one)
+        n += len(mine)
+        k += sum(mine)
+        if mine:
+            words.append([hyper_pmf(x, len(slots), sum(g for _, g in slots), len(mine)) for x in range(len(mine) + 1)])
+            singles.append([hyper_pmf(x, len(one), sum(one), len(mine)) for x in range(len(mine) + 1)])
     p = hyper_sf(k, n_all, n_goods, n)
+
+    def inside(pmfs):
+        return f"expected {sum(sum(x * q for x, q in enumerate(pm)) for pm in pmfs):.2f}, exact p {fmt_p(conv_tail(pmfs, k))}"
+
     return dict(size=n, unit="uses of I and TE as single-sign words, in texts of 2+ words", stat=k,
-                exp=n * n_goods / n_all if n_all else 0.0, p=p, passed=n >= 5 and p < ALPHA, killed=n >= 5 and p >= ALPHA,
-                extra=[f"single-sign words: {n_all}, directly before a goods sign: {n_goods}", "a verdict needs 5 or more uses"])
+                exp=n * n_goods / n_all if n_all else 0.0, p=p, passed=n >= 5 and below(p), killed=n >= 5 and not below(p),
+                extra=[f"single-sign words: {n_all}, directly before a goods sign: {n_goods}",
+                       f"inside the texts, all words of a text dealt among its word places: {inside(words)} "
+                       "(reported; the ledger row needs it under 0.05 too)",
+                       f"inside the texts, single signs dealt among the single-sign places: {inside(singles)} (reported, no verdict)",
+                       "a verdict needs 5 or more uses"])
 
 
 @test("H0054", "promote", "D for T: new words outside Haghia Triada that become Linear B words")
@@ -552,8 +616,10 @@ def t_h0054(c):
     null = [count(SS.nonsense(types, rng)) for _ in range(c.perms(2000))]
     p = mc_p(obs, null)
     return dict(size=len(types), unit="new word types of 2+ signs from sites other than Haghia Triada", stat=obs,
-                exp=mean(null), p=p, passed=p < ALPHA, killed=len(types) >= 300 and p >= ALPHA,
-                extra=["a miss counts only from 300 types on"])
+                exp=mean(null), p=p, passed=below(p), killed=len(types) >= 300 and not below(p),
+                extra=[f"records used: {len(recs)} of {len(c.lock)} are not from Haghia Triada; "
+                       f"{sum(1 for r in c.lock if not r['id'].startswith('HT'))} have an id that does not begin with HT",
+                       "a miss counts only from 300 types on"])
 
 
 # ---- running and reporting -------------------------------------------------------------------
@@ -609,7 +675,7 @@ def report(c, results, head):
         h = fmt_p(adj[i]) if i in adj else "-"
         out.append(f"{key}\t{family}\t{r['size']}\t{r['stat']}\t{r['exp']:.2f}\t{fmt_p(r['p'])}\t{h}\t{verdict(r)}")
     out.append("")
-    out.append(f"Holm p: over the {len(pro)} tests of the family promote, the claims that a pass could raise.")
+    out.append(f"Holm p: over the {len(pro)} tests of the family promote, the Open claims and leads.")
     return out
 
 
@@ -620,22 +686,80 @@ def _power_job(args):
     return [(key, r["size"], r["p"], verdict(r)) for key, _, _, r in results]
 
 
+def need_from(col):
+    """The size from which a miss counts, by the rule of the plan: the smallest size s with 20 or
+    more parts at s or above, such that at every single size from s on at least 80 percent of the
+    parts of that size passed. None: no such size."""
+    by = defaultdict(list)
+    for _, size, _, v in col:
+        by[size].append(v == "PASS")
+    best = None
+    for size in sorted(by, reverse=True):
+        if mean(by[size]) < 0.8:
+            break
+        best = size
+    if best is None or sum(len(v) for size, v in by.items() if size >= best) < 20:
+        return None
+    return best
+
+
 def power(n, scale, procs, dump=None):
     with ProcessPoolExecutor(procs) as ex:
         rows = list(ex.map(_power_job, [(s, scale) for s in range(1, n + 1)]))
     if dump:
         Path(dump).write_text(json.dumps(rows), encoding="utf-8")
     print(f"{n} random parts of the open split, each of the size of the locked set; permutations scaled by {scale}")
-    print("test\tPASS\tp under 0.05\tFAIL\tsize: 10th pct\tmedian\t90th pct")
+    print("test\tPASS\tFAIL\tFAIL among parts with a verdict\tsize: 10th pct\tmedian\t90th pct\ta miss counts from (rule)\t(set)")
     for j, (key, _, _, _) in enumerate(TESTS):
         col = [row[j] for row in rows]
         sizes = sorted(x[1] for x in col)
-        print(f"{key}\t{mean([x[3] == 'PASS' for x in col]):.2f}\t{mean([x[2] < ALPHA for x in col]):.2f}\t"
-              f"{mean([x[3] == 'FAIL' for x in col]):.2f}\t{sizes[len(sizes) // 10]}\t{sizes[len(sizes) // 2]}\t{sizes[(len(sizes) * 9) // 10]}")
+        v = Counter(x[3] for x in col)
+        decided = v["PASS"] + v["FAIL"]
+        rule = (need_from(col) or "never") if key in NEED else "-"
+        print(f"{key}\t{v['PASS'] / n:.2f}\t{v['FAIL'] / n:.2f}\t{v['FAIL'] / decided if decided else 0:.2f}\t"
+              f"{sizes[len(sizes) // 10]}\t{sizes[len(sizes) // 2]}\t{sizes[(len(sizes) * 9) // 10]}\t{rule}\t"
+              f"{(NEED[key] if NEED[key] < INF else 'never') if key in NEED else 'as its file'}")
 
 
 def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True, cwd=C.ROOT, check=True).stdout.strip()
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def locked_run(open_recs):
+    """The one run. Every test is computed before anything is printed. The report file is created
+    first: when the run stops it stays, and a second start is refused."""
+    if REPORT.exists():
+        sys.exit(f"the locked set has been scored, or a run was started: {REPORT.relative_to(C.ROOT)} exists")
+    if git("status", "--porcelain", "--", "tools", "locked/scoring.md"):
+        sys.exit("uncommitted changes in tools/ or locked/scoring.md: commit and push before the run")
+    commit = git("rev-parse", "HEAD")
+    git("fetch", "-q", "origin", "main")
+    if subprocess.run(["git", "merge-base", "--is-ancestor", commit, "origin/main"], cwd=C.ROOT).returncode:
+        sys.exit("the commit of the plan and the script is not on origin/main")
+    built = {name: sha(C.CORPUS_DIR / f"{name}.json") for name in PINNED}
+    if built != PINNED:
+        sys.exit("data/corpus/open.json or lb.json is not the file the plan was made on")
+    if not LOCKED_FILE.exists():
+        sys.exit("no locked/texts/locked.json: run tools/build_corpus.py --locked first")
+    with REPORT.open("x", encoding="utf-8") as f:
+        f.write(f"Run started at commit {commit} and not finished.\n")
+    try:
+        raw = LOCKED_FILE.read_bytes()
+        head = ["Scoring of the locked documents. Counts and p values only.", f"commit {commit}",
+                f"sha256 of locked/texts/locked.json {hashlib.sha256(raw).hexdigest()}",
+                f"sha256 of data/corpus/open.json {built['open']}", f"sha256 of data/corpus/lb.json {built['lb']}", ""]
+        c, results = run(open_recs, json.loads(raw.decode("utf-8"))["records"], 1.0, 1)
+        lines = report(c, results, head)
+    except Exception as e:  # the message of an error can quote the text, so only its kind and place are given
+        tb = traceback.extract_tb(e.__traceback__)[-1]
+        sys.exit(f"the run stopped: {type(e).__name__} in {tb.name}, {Path(tb.filename).name} line {tb.lineno}. "
+                 f"Nothing was printed. {REPORT.relative_to(C.ROOT)} stays as the mark of a started run.")
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return lines
 
 
 def main():
@@ -651,22 +775,9 @@ def main():
         return power(a.power, a.scale, a.procs, a.dump)
     open_recs = C.load("open")
     if a.data == "locked":
-        if REPORT.exists():
-            sys.exit(f"the locked set has been scored: {REPORT.relative_to(C.ROOT)} exists")
         if a.scale != 1.0 or a.seed != 1:
             sys.exit("the run on the locked set takes no options")
-        if git("status", "--porcelain", "--", "tools", "locked/scoring.md"):
-            sys.exit("uncommitted changes in tools/ or locked/scoring.md: commit and push before the run")
-        commit = git("rev-parse", "HEAD")
-        if not git("branch", "-r", "--contains", commit):
-            sys.exit("the commit of the plan and the script is not pushed")
-        raw = LOCKED_FILE.read_bytes()
-        lock_recs = json.loads(raw.decode("utf-8"))["records"]
-        head = ["Scoring of the locked documents. Counts and p values only.",
-                f"commit {commit}", f"sha256 of locked/texts/locked.json {hashlib.sha256(raw).hexdigest()}", ""]
-        c, results = run(open_recs, lock_recs, 1.0, 1)  # nothing is printed before every test has run
-        lines = report(c, results, head)
-        REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        lines = locked_run(open_recs)
     else:
         name, _, arg = a.data.partition(":")
         if name != "split":
