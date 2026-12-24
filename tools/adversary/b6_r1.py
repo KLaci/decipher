@@ -5,7 +5,7 @@ the registered settings) and adds: a survey of what the single signs are in the 
 nulls that keep the class of a place (single sign or longer word), an exact pointwise p, the
 alternatives of the free choices, the false alarm rate on dealt texts, and the Linear B draws.
 
-Usage: python3 -I tools/adversary/b6_r1.py --part survey|nulls|choices|dealt|classsim|lb|lbdealt|lbupper [--procs 6]
+Usage: python3 -I tools/adversary/b6_r1.py --part survey|nulls|choices|damaged|dealt|classsim|lb|lbdoc|lbclass|lbdealt|lbupper [--procs 6]
 """
 import argparse
 import random
@@ -44,20 +44,21 @@ def retoken(records, logos_as_words=False, upper=None):
     return out
 
 
-def build(records, min_len=1, skip=("D", "B")):
-    """One text per record: words, flags (before goods, before a number), record, token indices."""
+def build(records, min_len=1, skip=("D", "B"), damaged="kept"):
+    """One text per record: words, flags (before goods, before a number), record, token indices.
+    damaged: kept (not a place, stays in the stream, as registered), dropped (out of the stream) or place."""
     texts = []
     for r in records:
         toks = r["tokens"]
         ws, goods, nums, at = [], [], [], []
         for i, t in enumerate(toks):
-            if t["t"] != "W" or not t["clean"] or len(t["signs"]) < min_len:
+            if t["t"] != "W" or len(t["signs"]) < min_len or (not t["clean"] and damaged != "place"):
                 continue
             j = i + 1
-            while j < len(toks) and toks[j]["t"] in skip:
+            while j < len(toks) and (toks[j]["t"] in skip or (damaged == "dropped" and toks[j]["t"] == "W" and not toks[j]["clean"])):
                 j += 1
             nxt = toks[j]["t"] if j < len(toks) else ""
-            ws.append(tuple(t["signs"]))
+            ws.append(tuple(x or "?" for x in t["signs"]) if damaged == "place" else tuple(t["signs"]))
             goods.append(nxt == "L")
             nums.append(nxt in ("N", "F"))
             at.append(i)
@@ -182,6 +183,9 @@ def part_survey():
         g = sum(1 for t in texts for w, f in zip(t[0], t[1]) if sel(w) and f)
         n = sum(1 for t in texts for w, f in zip(t[0], t[2]) if sel(w) and f)
         print(f"   {name}: {tot} places, {n} before a number ({n / tot:.0%}), {g} before a goods sign ({g / tot:.0%})")
+    rest = [(w, f) for t in texts for w, f in zip(t[0], t[2]) if len(w) == 1 and w not in (NI, S304, KA)]
+    print(f"   single signs other than NI, *304 and KA: {len(rest)} places, {sum(f for _, f in rest)} before a number "
+          f"({sum(f for _, f in rest) / len(rest):.0%})")
     # the same two shares for the tokens the reader calls logograms
     lg = ln = lt = 0
     for r in la:
@@ -236,6 +240,11 @@ def part_survey():
               f"{len(recs):2d} texts, {len(sites)} sites, {top[0][:14]} {top[1] / n:.0%} | "
               f"explore {halves['explore']:2d} confirm {halves['confirm']:2d} | first {first:2d} | after a word {after_w:2d} | "
               f"logogram name {logo_v[w[0]]:2d}, part {logo_m[w[0]]:2d}")
+    tested = [w for w, n in uses.items() if n >= 4]
+    star = [w for w in tested if w[0].startswith("*")]
+    print(f"== of the {len(tested)} single signs tested, {len(star)} are star-numbered signs without a sound value; they are "
+          f"{sum(uses[w] for w in star)} of the {sum(uses[w] for w in tested)} uses tested; of all {n1} single-sign words "
+          f"{sum(n for w, n in uses.items() if w[0].startswith('*'))} are star-numbered")
     for w in (NI, S304, KA):
         per = Counter()
         hit = Counter()
@@ -332,6 +341,18 @@ def part_choices(perms):
     for w in (KA,):
         fws = [next(r[5] for r in test(texts, 2, 5000, s) if r[0] == w) for s in range(1, 11)]
         print(f"   {w[0]} family-wise p at 5,000 deals, seeds 1 to 10: " + " ".join(f"{x:.4f}" for x in fws))
+
+
+def part_damaged(perms):
+    """The registered free choice on damaged words, set to its alternatives."""
+    la = lab.select("la")
+    print(f"== damaged words, role before a number, {perms} deals, seed 1")
+    for name, mode in (("kept in the stream, not a place (registered)", "kept"), ("taken out of the stream", "dropped"),
+                       ("counted as places", "place")):
+        texts = build(la, damaged=mode)
+        res = [r for r in test(texts, 2, perms, 1) if "?" not in r[0]]
+        print(f"   {name:44s} {len(texts):3d} texts, {len(res):2d} signs | {row(res, NI)} | {row(res, S304)} | {row(res, KA)}")
+        print(f"   {'':44s} passers: {passers(res)}")
 
 
 def _dealt_job(args):
@@ -456,6 +477,52 @@ def part_lb(perms, procs, first, last):
         print(line)
 
 
+def _lbdoc_job(args):
+    seed, perms = args
+    recs = lab.select(f"lb-single:336:{seed}")
+    ids = {r["id"] for r in recs}
+    res = test(build(recs), 1, perms, 1)
+    return seed, "LB1547" in ids, "LB1395" in ids, {r[0][0] for r in res if r[5] < 0.025}
+
+
+def part_lbdoc(perms, procs):
+    """E and MA against the two documents that hold their uses."""
+    with Pool(procs) as pool:
+        out = pool.map(_lbdoc_job, [(s, perms) for s in range(1, 41)], chunksize=1)
+    tab = Counter()
+    for seed, a, b, ok in out:
+        tab[(a, b, "E" in ok, "MA" in ok)] += 1
+    for (a, b, e, m), n in sorted(tab.items(), reverse=True):
+        print(f"   LB1547 {'in' if a else 'out'}, LB1395 {'in' if b else 'out'}: {n} draws; E passes {'yes' if e else 'no'}, MA passes {'yes' if m else 'no'}")
+    print(f"   over 40 draws: E passes in {sum('E' in o[3] for o in out)}, MA in {sum('MA' in o[3] for o in out)}; "
+          f"E passes outside the case LB1547 in and LB1395 out: {sum('E' in o[3] and not (o[1] and not o[2]) for o in out)}; "
+          f"MA passes without LB1547: {sum('MA' in o[3] and not o[1] for o in out)}")
+
+
+def _lbclass_job(args):
+    seed, perms = args
+    texts = build(lab.select(f"lb-single:336:{seed}"))
+    n1 = sum(1 for t in texts for w in t[0] if len(w) == 1)
+    g1 = sum(1 for t in texts for w, f in zip(t[0], t[1]) if len(w) == 1 and f)
+    n2 = sum(1 for t in texts for w in t[0] if len(w) >= 2)
+    g2 = sum(1 for t in texts for w, f in zip(t[0], t[1]) if len(w) >= 2 and f)
+    return seed, (n1, g1, n2, g2), test(texts, 1, perms, 1, mode="class"), test_pool(texts, 1, perms, 1), \
+        test(texts, 1, perms, 1, mode="first")
+
+
+def part_lbclass(perms, procs):
+    with Pool(procs) as pool:
+        out = pool.map(_lbclass_job, [(s, perms) for s in range(1, 11)], chunksize=1)
+    seen = [Counter(), Counter(), Counter()]
+    for seed, (n1, g1, n2, g2), rc, rp, rf in out:
+        for c, res in zip(seen, (rc, rp, rf)):
+            c.update(r[0][0] for r in res if r[5] < 0.025)
+        print(f"   seed {seed:2d}: single signs before goods {g1}/{n1} ({g1 / n1:.0%}), longer words {g2}/{n2} ({g2 / n2:.0%}) | "
+              f"class null in the text: {passers(rc)} | class null over the draw: {passers(rp)}")
+    for c, label in zip(seen, ("single signs dealt among single-sign places of the text", "of the whole draw", "first word of each text kept")):
+        print(f"   before goods, {label}: " + (", ".join(f"{s} {n}" for s, n in c.most_common()) or "none"))
+
+
 def _lbdealt_job(args):
     seed, dseed, perms = args
     return _dealt_job((f"lb-single:336:{seed}", dseed, perms, "all"))
@@ -523,12 +590,18 @@ def main():
         part_nulls(a.perms)
     elif a.part == "choices":
         part_choices(a.perms)
+    elif a.part == "damaged":
+        part_damaged(a.perms)
     elif a.part == "dealt":
         part_dealt(a.perms, a.seeds, a.procs)
     elif a.part == "classsim":
         part_classsim(a.perms, a.seeds, a.procs)
     elif a.part == "lb":
         part_lb(a.perms, a.procs, a.first, a.last)
+    elif a.part == "lbdoc":
+        part_lbdoc(a.perms, a.procs)
+    elif a.part == "lbclass":
+        part_lbclass(a.perms, a.procs)
     elif a.part == "lbdealt":
         part_lbdealt(a.perms, a.procs)
     elif a.part == "lbupper":

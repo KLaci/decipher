@@ -51,3 +51,5 @@ p at or above 0.025 in both counts. With about ten exact matches in all (H0010) 
 - Reading: a narrow pass against nonsense that weakens to about 0.05 against other changes, on 21 word pairs that are all of three signs (`--list`: for example SI-DA-RO beside SI-RA-RO and SI-TA-RO, A-DA-RO beside A-TA-RO and A-SA-RO, QA-QA-DA beside QA-QA-RO). It does not survive a correction over the hypotheses of this pass. Not reviewed by an adversary.
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open. It fails the correction and does not beat random sets of changes.
+- Adversary verdict, 2026-12-24: batch 6, R3: BROKEN. With a word and its final-vowel variants counted once the twin count is 16 against 12.44, p 0.18. This replaces 'not reviewed' above.
+- Ledger status, 2026-12-24: Dead (was Open). Both counts are then at or above 0.025, which is the kill condition.

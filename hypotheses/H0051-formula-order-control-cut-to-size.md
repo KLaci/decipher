@@ -48,3 +48,6 @@ The median over the 12 splits is below 50 percent. Then the method is not shown 
 - Prediction met. Kill condition not met.
 - Shuffled words, splits v25 to v27: p below 0.05 in 6, 5 and 2 percent of the samples.
 - Result: with the learning set and the test sample both cut to the size of the Linear A test, the formula-order test finds the known formula in four samples of five or more.
+- Adversary verdict, 2026-12-24: batch 6, R2: WEAKENED, as for H0050. The sizes are lower bounds (30.9 learning pairs and 25.2 test pairs on average); with never more than 21 and 16 the median is 90 percent.
+- Ledger status, 2026-12-24: Probable. Reproduced on splits v25, v30, v36 and shuffled v25.
+- Note on the command, 2026-12-24 (found by the statistician): the runs used `--perms 1000`, as the Test section says. The command line in the Prediction omits the option and the script default is 2,000.

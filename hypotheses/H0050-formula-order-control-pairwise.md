@@ -52,3 +52,6 @@ Fewer than 8 of the 12 splits reach 70 percent. Then the formula-order test has 
 - Ledger status, 2026-12-24: Open. The prediction is met and reproduced, but no adversary has reviewed it.
 
 - Correction, 2026-12-24 (found by the statistician): the shares of slot pairs in the learned order run from 791 of 926 (85 percent, split v13) to 661 of 681 (97 percent, split v23); 564 of 641, quoted above as the low end, is 88 percent.
+- Adversary verdict, 2026-12-24: batch 6, R2: WEAKENED. The recovery stands with entries as units; it fails with whole texts and is passed by any recurring words. This replaces 'not reviewed' above.
+- Ledger status, 2026-12-24: Probable (was Open), as a recovery with entries as units of an order of recurring words.
+- Note on the command, 2026-12-24 (found by the statistician): the runs used `--perms 1000`, as the Test section says. The command line in the Prediction omits the option and the script default is 2,000. The adversary reproduced the twelve figures with `--perms 1000`.
