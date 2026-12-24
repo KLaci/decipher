@@ -142,3 +142,83 @@ The plan's rates for H0048 (22), H0047 (16), H0044 (14) and H0053 (7 percent) ag
 ## Reproduction
 
 `--power 400 --scale 0.25` was rerun from an export of commit 1ec7896, with the locally built `data/corpus` linked in (it is not in git). Every size and every p of all 400 parts and 20 tests is identical to `out/locked/power-400.json`. The only differences are 26 verdicts that change from NO VERDICT to FAIL because NEED is now set: H0005b 15, H0007 7, H0028 3, H0006 1. These are the counts of Task 5.
+
+## Second pass (commit db7f896)
+
+24 December 2026. Scope: the changes since 1ec7896. Nothing was run on the locked documents, `build_corpus.py --locked` was not run, and no locked text or upstream corpus was opened. All figures are output of `tools/statistician_locked_check.py --second` (the first-pass functions are kept; they describe 1ec7896) unless a command is named.
+
+### 1. R1 to R4, A1 to A9
+
+| Point | State | How |
+|---|---|---|
+| R1 control rule for promote | met | Rule 1 names H0033 and H0042 as the two that can rise; the other seven stay Open with a stated wording |
+| R2 H0040 unit | met | One coin per kind of pair in `t_h0040`; the per-pair p is reported without a verdict (see 3) |
+| R3 H0005 pairs | met | Rule 6 gives one outcome for all 9 verdict pairs |
+| R4 NEED text | met | `need_from` in code; the sizes are now 7, 14, 31, 10, never for H0013; H0024 = 8 stated as the exception (see 4) |
+| A1 2+ hits | met in another way | H0033 and H0042 need 2 hits. H0054 does not, but rule 1 keeps it at Open and rule 5 names a one-hit pass |
+| A2 both FAIL rates | met | Power section |
+| A3 uncorrected wording, shared words | met | Rules 4 and 7 |
+| A4 H0043 and H0013 cases | met | H0043 is stated under Rules for every test. H0013 can no longer FAIL, so the second case is gone. H0040's condition B is said to carry no verdict |
+| A5 H0053 within-text p | met, and more | Both p values are reported, and rule 3 makes the word-dealt one a second condition |
+| A6 independence on H0054 | met in another way | Rule 9 states it for all leads (a new session that had proposed none) instead of in the row. I cannot verify the session |
+| A7 permission change | met in another way | The plan's head records the owner's own words as the authority. Step 4 does not say who edits the rule. Nothing in this review can confirm or give that authority; the permission system decides |
+| A8 input hashes | met | Pinned, checked before the run and printed. Both files on disk match today |
+| A9 "20 or more parts" | met | It is part of the rule in code |
+
+### 2. Status rules 1 to 9
+
+Encoded as written, with the statuses read from the ledger: 360 outcomes over the 19 scored rows (verdict, Holm below 0.05, p inside texts below 0.05; verdict pairs for H0005). Outcomes without exactly one action: 0. The 26 live rows are the 19 scored and the 7 not scored. Only H0033 and H0042 can rise. No confirm row can reach Dead except through H0001, H0013 or H0014, which the encoding allows but which cannot FAIL (NEED never), as neither can H0010 and H0039.
+
+How I will read three places where the wording needs a choice. None changes a status.
+
+1. H0053 with p inside texts at or above 0.05: rule 3 is the more specific text and replaces the wording of rule 1 or 2. The row gives the Holm p as well.
+2. Rule 5 names H0010 and H0054 as the tests that allow a one-hit pass. H0028, H0039, H0044 and H0053 can too in principle. I will call any one-hit pass that.
+3. The report prints p with four decimals, so a Holm p or a within-text p printed as 0.0500 cannot be classed (0.04996 prints so). I will take the weaker reading, not below 0.05.
+
+### 3. H0040 with the kind as the unit
+
+| Check | Result |
+|---|---|
+| `t_h0040` p against enumeration of every turning of the kinds | 2,790 cases, largest difference 0, size always the number of kinds |
+| Level with kinds turned as one, 600 configurations of 1 to 9 kinds, at 0.05, 0.0056, 0.01 and 0.1 | rate minus level never above -0.0002: holds |
+
+The sentence in the Power section "can pass only with five or more kinds of pair, all in the open order" is half right. Five kinds are needed, but with six or more a pass is possible with one kind against (p = 0.031 in my example). The test is right; only the sentence is not. The unit is the kind, so two kinds inside one compound of three or more signs are still treated as independent; the open split has 3 such tokens of 35.
+
+### 4. need_from and the false-FAIL figures
+
+On `power-400-final.json`, `need_from` and my own version of the rule give 8, 7, 14, 31, 10, 5 for H0028, H0005a, H0005b, H0006, H0007, H0024 and no size for the other eight. These are NEED, with H0024 at 8. The 14 rows of the plan's test table agree with NEED.
+
+False FAIL at or above the size in force: H0028 3 of 57, H0005a 1 of 399, H0005b 20 of 301, H0006 4 of 294, H0007 15 of 396, H0024 0 of 191; at least one FAIL in 35 of 400 parts (one in 11.4). All as stated, and the FAIL verdicts in the dump are exactly these parts. All 20 rows of the plan's power table agree with the dump.
+
+### 5. H0053, below(), Holm
+
+| Check | Result |
+|---|---|
+| The two p values inside texts, whole open split | script 0.0005 and 0.0139; 100,000 own shuffles 0.00048 and 0.0134 |
+| The same on parts 1 to 3 | 0.556 and 1.000, 0.214 and 0.500, 0.214 and 0.500; shuffles agree to 0.003 |
+| Rule 3 | A second condition on top of the registered verdict: it can only withhold "passed", and raises nothing (H0053 stays Open in every case) |
+| `below()` | False at 0.05, at 1/20, at 0.049999999999999996 and at 1000/20000; True at 0.0499. It is the only comparison with ALPHA left in the script |
+| Holm, tail functions, mc_p, verdict | source identical to 1ec7896 |
+
+### 6. H0043, `_deals`
+
+Three small cases with every valid deal enumerated (12, 1,584 and 13,986), 100,000 draws on each path (`tries` set to 0 to force the swaps).
+
+| Check | Shuffle path | Swap path |
+|---|---|---|
+| Every deal valid, all deals reachable | yes | yes |
+| Total variation distance of the statistic from uniform | 0.0005 to 0.0032 | 0.0006 to 0.0036 |
+| p of the observed deal, middle case (exact 0.0279) | 0.0279 | 0.0268 |
+| Rejection rate at 0.05, observed deal drawn from the null, 1,000 runs (exact 0.000, 0.028, 0.000) | 0.000, 0.025, 0.000 | 0.000, 0.026, 0.000 |
+
+A run that switches path part way (`tries` = 2) gives valid deals only, and zero stems give none. The shuffle path is exact. The swap path is a symmetric swap chain with the uniform target and agrees with the exact distribution to Monte Carlo error; its p is that of a Markov chain sample, not an exact one. Both are sound for this test.
+
+### Also run
+
+`tools/score_locked_dry.py 1` passes: the guard runs, the report equals the split run below the head, a second start is refused, and a broken stand-in shows the kind of error only and leaves the marker.
+
+The final power run was rerun from an export of db7f896 with `data/corpus` linked in: all 8,000 cells (size, p, verdict) equal `out/locked/power-400-final.json`, and the printed table equals `power-400-final.txt`. Against the first run only H0040 changed in size or p (114 parts).
+
+The run refuses uncommitted files in `tools/`. This pass changed `tools/statistician_locked_check.py`, so that file and this report must be committed and pushed to `origin/main` before the run.
+
+**signed**
