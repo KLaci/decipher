@@ -44,3 +44,9 @@ Outside Afro-Asiatic 5 percent or more of the languages fit, or fewer than 10 pe
 
 ## Outcome
 
+- 2026-12-24, script at commit 33dc9b9. Output: `out/H0038-asjp-all.txt`.
+- Outside Afro-Asiatic: 1,402 languages with a word for "all" in 228 families. 24 fit the skeleton (1.7 percent), 12 with U or O as first vowel (0.9 percent). Prediction 1 met.
+- Semitic: only 4 languages have the word in this database; 2 fit (50 percent). Prediction 2 met, on a sample too small to mean much. Other Afro-Asiatic: 3 of 22.
+- 15 of the 228 families have at least one fit. At least five of the 24 fits are loans of Arabic kull (Brahui, Berta, Fur, Gula Iro, Kazakh); without them the share is 1.4 percent.
+- Kill condition not met. The count of H0034 is confirmed on a second database: a word for "all" with the consonants of the total word turns up in about one unrelated language in sixty.
+- What this does and does not show. For one language named in advance the fit has a chance of about 0.017. But the language was not named in advance by this project: about ten families and some thirty languages have been tried against Linear A by others, and the chance that at least one of thirty offers such a word is about 0.4. The comparison with Semitic kull therefore stays an Open lead and no more. A loan of an accounting term would explain it as well as kinship.
