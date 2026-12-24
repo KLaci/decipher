@@ -10,14 +10,18 @@ from the test half until they hold --pairs slot pairs.
 --unit entry takes the words leading up to each quantity as the unit instead of the whole
 document: a land-tenure tablet repeats the formula in every entry.
 
-Usage: python3 -I tools/formula_control.py [--unit document|entry] [--pairs 16] [--samples 200]
-       [--perms 2000] [--seed 1] [--shuffled]
+--learner pairwise learns the order from which word of each pair of slots stands first more often
+(the mean-position learner returns different orders on different halves). --salt names the split.
+
+Usage: python3 -I tools/formula_control.py [--unit document|entry] [--learner mean|pairwise]
+       [--salt formula-control-v1:] [--pairs 16] [--samples 200] [--perms 2000] [--seed 1] [--shuffled]
 """
 import argparse
 import hashlib
 import random
 import statistics
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -28,8 +32,8 @@ from formula import concordant  # noqa: E402
 SLOTS = ("O-NA-TO", "KE-KE-ME-NA", "KO-TO-NA", "PA-RO", "DA-MO", "PE-MO")
 
 
-def half(doc_id):
-    return int(hashlib.sha1(("formula-control-v1:" + doc_id).encode()).hexdigest(), 16) % 2
+def half(doc_id, salt="formula-control-v1:"):
+    return int(hashlib.sha1((salt + doc_id).encode()).hexdigest(), 16) % 2
 
 
 def p_value(seqs, perms, rng):
@@ -54,6 +58,8 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--shuffled", action="store_true")
     ap.add_argument("--unit", choices=("document", "entry"), default="document")
+    ap.add_argument("--learner", choices=("mean", "pairwise"), default="mean")
+    ap.add_argument("--salt", default="formula-control-v1:")
     a = ap.parse_args()
     rng = random.Random(a.seed)
     docs = {0: [], 1: []}
@@ -67,7 +73,7 @@ def main():
             if a.shuffled:
                 rng.shuffle(words)
             if any(w in SLOTS for w in words):
-                docs[half(r["id"])].append(words)
+                docs[half(r["id"], a.salt)].append(words)
     # learn the order on half 0
     pos = {s: [] for s in SLOTS}
     for words in docs[0]:
@@ -75,8 +81,17 @@ def main():
             if w in pos and len(words) > 1:
                 pos[w].append(i / (len(words) - 1))
     order = sorted(SLOTS, key=lambda s: statistics.mean(pos[s]) if pos[s] else 1.0)
+    if a.learner == "pairwise":
+        before = Counter()
+        for words in docs[0]:
+            sl = [w for w in words if w in SLOTS]
+            before.update((x, y) for i, x in enumerate(sl) for y in sl[i + 1:] if x != y)
+        wins = {s: sum(before[(s, t)] > before[(t, s)] for t in SLOTS if t != s) for s in SLOTS}
+        net = {s: sum(before[(s, t)] - before[(t, s)] for t in SLOTS if t != s) for s in SLOTS}
+        order = sorted(SLOTS, key=lambda s: (-wins[s], -net[s]))
     rank = {s: k + 1 for k, s in enumerate(order)}
-    print(f"unit {a.unit}; learning half: {len(docs[0])} units with a formula word; learned order: " + " < ".join(order))
+    print(f"unit {a.unit}, learner {a.learner}, split {a.salt} learning half: {len(docs[0])} units with a formula word; "
+          "learned order: " + " < ".join(order))
     seqs = [[rank.get(w, 0) for w in words] for words in docs[1]]
     multi = [s for s in seqs if len({x for x in s if x}) >= 2]
     good, total, p = p_value(multi, a.perms, rng)
