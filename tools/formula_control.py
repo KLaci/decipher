@@ -6,9 +6,12 @@ and tested on the other half with the statistic and the null of tools/formula.py
 the learned order, against the words of each document in random order.
 Samples at the size of the Linear A test: documents with two or more different slots are drawn
 from the test half until they hold --pairs slot pairs.
---shuffled is the negative control: the word order inside every document is shuffled first.
+--shuffled is the negative control: the word order inside every unit is shuffled first.
+--unit entry takes the words leading up to each quantity as the unit instead of the whole
+document: a land-tenure tablet repeats the formula in every entry.
 
-Usage: python3 -I tools/formula_control.py [--pairs 16] [--samples 200] [--perms 2000] [--seed 1] [--shuffled]
+Usage: python3 -I tools/formula_control.py [--unit document|entry] [--pairs 16] [--samples 200]
+       [--perms 2000] [--seed 1] [--shuffled]
 """
 import argparse
 import hashlib
@@ -18,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import corpus as C  # noqa: E402
 import lab  # noqa: E402
 from formula import concordant  # noqa: E402
 
@@ -49,16 +53,21 @@ def main():
     ap.add_argument("--perms", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--shuffled", action="store_true")
+    ap.add_argument("--unit", choices=("document", "entry"), default="document")
     a = ap.parse_args()
     rng = random.Random(a.seed)
     docs = {0: [], 1: []}
     for r in lab.select("lb"):
-        words = [lab.fmt(tuple(x or "?" for x in t["signs"])) for t in r["tokens"]
-                 if t["t"] == "W" and len(t["signs"]) >= 2]
-        if a.shuffled:
-            rng.shuffle(words)
-        if any(w in SLOTS for w in words):
-            docs[half(r["id"])].append(words)
+        if a.unit == "entry":
+            units = [[w for w, _ in e["words"]] for e in C.entries(r)]
+        else:
+            units = [[t["signs"] for t in r["tokens"] if t["t"] == "W"]]
+        for unit in units:
+            words = [lab.fmt(tuple(x or "?" for x in w)) for w in unit if len(w) >= 2]
+            if a.shuffled:
+                rng.shuffle(words)
+            if any(w in SLOTS for w in words):
+                docs[half(r["id"])].append(words)
     # learn the order on half 0
     pos = {s: [] for s in SLOTS}
     for words in docs[0]:
@@ -67,11 +76,11 @@ def main():
                 pos[w].append(i / (len(words) - 1))
     order = sorted(SLOTS, key=lambda s: statistics.mean(pos[s]) if pos[s] else 1.0)
     rank = {s: k + 1 for k, s in enumerate(order)}
-    print(f"learning half: {len(docs[0])} documents with a formula word; learned order: " + " < ".join(order))
+    print(f"unit {a.unit}; learning half: {len(docs[0])} units with a formula word; learned order: " + " < ".join(order))
     seqs = [[rank.get(w, 0) for w in words] for words in docs[1]]
     multi = [s for s in seqs if len({x for x in s if x}) >= 2]
     good, total, p = p_value(multi, a.perms, rng)
-    print(f"test half: {len(seqs)} documents with a formula word, {len(multi)} with two or more slots; "
+    print(f"test half: {len(seqs)} units with a formula word, {len(multi)} with two or more slots; "
           f"slot pairs in the learned order {good} of {total}, p {p:.5f}")
     ps, n_docs, n_pairs, clean = [], [], [], 0
     for _ in range(a.samples):
@@ -88,7 +97,7 @@ def main():
         n_docs.append(len(sample))
         n_pairs.append(t)
         clean += g == t
-    print(f"{a.samples} samples of about {a.pairs} slot pairs (median {statistics.median(n_docs):.0f} documents, "
+    print(f"{a.samples} samples of about {a.pairs} slot pairs (median {statistics.median(n_docs):.0f} units, "
           f"{statistics.median(n_pairs):.0f} pairs): p below 0.05 in {sum(p < 0.05 for p in ps) / a.samples:.0%}, "
           f"below 0.01 in {sum(p < 0.01 for p in ps) / a.samples:.0%}; every pair in order in {clean / a.samples:.0%}")
 

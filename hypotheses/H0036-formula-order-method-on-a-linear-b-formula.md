@@ -44,3 +44,9 @@ Fewer than 50 percent of the samples reach p below 0.05, or the shuffled control
 
 ## Outcome
 
+- 2026-12-24, script at commit 6965d96. Outputs: `out/H0036-formula-control.txt`, `out/H0036-formula-control-shuffled.txt`.
+- Learned order: KE-KE-ME-NA < PA-RO < O-NA-TO < KO-TO-NA < DA-MO < PE-MO. This is not the order I had written down from memory. Prediction 1 failed.
+- Test half: 60 documents with two or more slots, 3,751 of 7,277 slot pairs in the learned order, p 0.24. Samples of about 16 pairs (median 2 documents, 30 pairs): p below 0.05 in 25 percent, below 0.01 in 4 percent. Prediction 2 failed.
+- Shuffled control: 0 percent below 0.05. Prediction 3 met.
+- Kill condition met. The control as designed does not recover the formula.
+- What the numbers show: 7,277 pairs in 60 documents is about 120 pairs a document, where one run of a six-word formula has at most 15. A land-tenure tablet repeats the formula in every entry, so a whole tablet mixes many runs, and pairs across runs stand in both orders. A Linear A inscription carries its formula once. The unit of this control was wrong. A changed design is a new file (H0037).

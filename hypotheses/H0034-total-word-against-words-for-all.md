@@ -42,3 +42,11 @@ Under the rule "skeleton" with the core meanings fewer than 5 percent of the non
 
 ## Outcome
 
+- 2026-12-24, script at commit 6965d96. Output: `out/H0034-total-etym.txt`.
+- Living languages, core meanings, rule skeleton: 2 of 107 fit. Hebrew (hakol, "everything") and Kazakh (a word for "everything" that is a loan from Arabic kull). Without Arabic and Hebrew: 1 of 105, 1 percent. Rule vowel: 1 of 105 (the same Kazakh loan). Rule spelled: 0 of 107.
+- Standard Arabic is entered with its article (alkull), which the rule does not strip, so it does not count as a fit here.
+- The share expected from the shape of each language's words was 13.8 of 105. Words with these meanings are far less often two-consonant K-R words than words in general, so the shape baseline is not a fair null; the count over the decoy languages is the one to use.
+- Wide meanings (adding end, finish, heap, part, piece): 15 of 105, 14 percent. Nine of them are one Arabic loan for "end" in languages of the Caucasus, Iran and Central Asia. Native fits: Greek, Icelandic, Nganasan, Ossetian, Avar, Dargwa, Lezgian.
+- Ancient lists: Akkadian (kalu), Hebrew (kol and five more), the Aramaic roots (kll, klh, qhl) and Proto-Semitic fit. With 50 to 66 total-like glosses in a list the chance of at least one fit is 0.72 to 0.77, and a Hittite list fits as well, so the large lists carry no weight. Only the living languages, with the same eight concepts each, are comparable.
+- Kill condition met: fewer than 5 percent of the non-Semitic living languages fit under the registered rule. The claim that such a fit is common is dead. As registered, the Semitic fit stands out and becomes an Open lead: under the narrow meanings no unrelated language has an independent fit (0 of 104, upper 95 percent bound about 3 percent), under the wide meanings about one language in fifteen has.
+- Limits: one word. The final vowel of KU-RO is not explained by kull. Semitic is one of about ten families that have been proposed for Linear A, and it was chosen by scholars who knew this word. The database has eight core concepts and no entry for "whole" or "sum".
