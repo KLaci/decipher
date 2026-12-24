@@ -47,3 +47,4 @@ Fewer than 5 of the 10 draws show a passing sign, or a sign passes that is not o
 - Dealt texts (`--deal-once`, the same ten draws): no sign under 0.025 in either role in 10 of 10 draws (smallest family-wise p 0.19 before goods, 0.045 before a number).
 - Role "before a number", reported: DI passes in 8 draws, O in 6, PA in 4.
 - As registered, the control failed: I had written that any sign outside the seven counts against it. The numbers themselves say that the test finds the same four adjuncts in every draw of Linear A size and raises no alarm on dealt texts; whether E and MA are further adjuncts or noise this corpus cannot tell without a handbook.
+- Correction, 2026-12-24 (found by the adversary, batch 6): in the role "before a number" DI passes in 9 draws and O in 7, not 8 and 6; PA in 4 stands.
