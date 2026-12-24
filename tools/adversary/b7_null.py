@@ -24,6 +24,8 @@ PLACE = ("H0028", "H0042", "H0053", "H0024")
 # name: (change of the unseen part, tests whose claim it makes false)
 CASES = {
     "shufsigns": (L.t_shufsigns, ("H0005a", "H0005b", "H0006", "H0007", "H0010", "H0039", "H0033", "H0043", "H0044", "H0048", "H0054")),
+    "shufother": (L.t_shufother, ("H0010", "H0033", "H0054", "H0044", "H0048", "H0005a", "H0005b", "H0006", "H0007")),
+    "reverse": (L.t_reverse, ("H0010", "H0033", "H0054", "H0044", "H0048", "H0005a", "H0005b", "H0006", "H0007")),
     "nonsense": (L.t_nonsense, ("H0010", "H0039", "H0033", "H0043", "H0044", "H0054")),
     "mix": (L.t_mix, ("H0005a", "H0005b", "H0006", "H0007", "H0010", "H0039", "H0033", "H0043", "H0044", "H0048", "H0054")),
     "finals": (L.t_finals, ("H0033", "H0043", "H0039")),
@@ -42,6 +44,7 @@ CASES = {
 WORLDS = {
     "synth": lambda recs, g: L.synth_words(recs, g),
     "shuf": L.t_shufsigns,
+    "shufother": L.t_shufother,
     "mix": L.t_mix,
     "nonsense": L.t_nonsense,
 }

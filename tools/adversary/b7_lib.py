@@ -47,6 +47,24 @@ def t_shufsigns(recs, rng):
     return map_types(recs, m)
 
 
+def t_shufother(recs, rng):
+    """Signs of every word type put in another order than the one it has (where it has two different signs)."""
+    m = {}
+    for w in types_of(recs):
+        s = list(w)
+        for _ in range(50):
+            rng.shuffle(s)
+            if tuple(s) != w or len(set(w)) == 1:
+                break
+        m[w] = tuple(s)
+    return map_types(recs, m)
+
+
+def t_reverse(recs, rng):
+    """Every word type written backwards."""
+    return map_types(recs, {w: w[::-1] for w in types_of(recs)})
+
+
 def t_nonsense(recs, rng):
     """Word types replaced by a nonsense list (signs change places between types of one length at one position)."""
     ts = types_of(recs)
