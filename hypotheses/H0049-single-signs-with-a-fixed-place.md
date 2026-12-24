@@ -42,3 +42,11 @@ No single sign under family-wise p 0.025 in either role.
 
 ## Outcome
 
+- 2026-12-24, script at commit 487061d. Outputs: `out/H0049/`.
+- `--corpus la@anon --min-len 1 --max-len 1 --perms 20000`: 215 texts of two or more words, 33 single signs with four or more uses.
+- Role "before a number": S019 in 13 of 14 uses (expected 6.2, family-wise p 0.0001 or less), S146 in 37 of 46 (expected 25.2, family-wise p 0.0001), S113 in 8 of 9 (expected 5.0, family-wise p 0.019). Next: S067, 5 of 5, family-wise p 0.15.
+- Role "before goods": S075 in 6 of 7 uses (expected 2.6), family-wise p 0.028, just over the bar. Next: S110, 6 of 16, family-wise p 0.23.
+- Prediction met by three signs in the role "before a number". Kill condition not met.
+- Check with the words of each text dealt out once, three seeds: smallest family-wise p 0.33 to 0.86.
+- Key opened after the run (`--corpus la` gives the same picture): S146 is NI, S019 is *304, S113 is KA; S075 is I and S110 is TE. NI and *304 are the signs that the handbooks class as goods signs (NI for figs); here they come out as counted things from position alone, on signs without names. KA joins them more weakly. The sign TE, often called a transaction sign, stands before a goods sign in 6 of its 16 uses and is not shown to have a fixed place.
+- Limits: nearly all uses are from Haghia Triada (NI also at Khania). The test says that a sign is counted directly, not what it stands for.
