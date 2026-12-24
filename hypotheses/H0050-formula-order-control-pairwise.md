@@ -42,3 +42,9 @@ Fewer than 8 of the 12 splits reach 70 percent. Then the formula-order test has 
 
 ## Outcome
 
+- 2026-12-24, script at commit 747610b. Outputs: `out/H0050/`.
+- Splits v13 to v24: the learned order is the same on all twelve, O-NA-TO, KE-KE-ME-NA, KO-TO-NA, PA-RO, DA-MO, PE-MO. On the test halves 85 to 97 percent of the slot pairs stand in that order (564 of 641 up to 661 of 681), p 0.001 (the floor) on every split.
+- Samples of about 16 slot pairs: p below 0.05 in 84 to 100 percent of the samples (84, 84, 85, 88, 88, 90, 90, 95, 97, 98, 98, 100; 12 of 12 splits at or above 70 percent), below 0.01 in 78 to 98 percent. Every pair of a sample in order in 53 to 78 percent of the samples.
+- Prediction met. Kill condition not met.
+- Shuffled words, splits v13 to v15: p below 0.05 in 4, 4 and 2 percent of the samples.
+- Result: at the sample size of the Linear A test, the formula-order test with a pairwise order finds a known formula of a solved script in more than eight samples of ten and raises a false alarm in about one of thirty. This is the third attempt, with the learner changed after the adversary's report and the unit changed after H0036; the twelve splits are fresh.
