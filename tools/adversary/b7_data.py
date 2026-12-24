@@ -71,6 +71,12 @@ def main():
     print(f"labels of goods signs {len(logo)}, single-sign words {len(single)}, both: {len(logo & single)}; "
           f"base names of goods signs that are also single-sign words: {len(logo_v & single)}")
     print(f"clean words of 2+ signs {lab.n_clean_words(recs)}, types {len(lab.word_types(recs))}")
+    # H0054 and the site line of H0028 select by the site name; of the locked records only the ids are known
+    ht = "Haghia Triada"
+    print(f"open records with the site {ht}: {sum(r['site'] == ht for r in recs)}; with an id that begins with HT: "
+          f"{sum(r['id'].startswith('HT') for r in recs)}; both: {sum(r['site'] == ht and r['id'].startswith('HT') for r in recs)}; "
+          f"with an empty site: {sum(not r['site'] for r in recs)}")
+    print(f"ids of ids.txt that begin with HT: {sum(i.startswith('HT') for i in ids)} of {len(ids)}")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@
   h0040     pass rate of H0040 when compounds are turned at random, token by token or kind by kind
   h0033     H0033 on words written backwards, and its pass rate when the last signs are dealt again,
             under the registered null and under the variant of its file
+  h0039     the count of H0039 against its null in corpora of made-up words, made in three ways
   oddsigns  unseen records with sign names, goods signs and fraction glyphs that the open split lacks
 
 Usage: .venv/bin/python -I tools/adversary/b7_more.py --part h0053 [--n 3000] [--scale 1.0] [--procs 7]
@@ -81,7 +82,10 @@ def _h53_job(seed):
         c = S.Ctx([], [], 0.01, 1)
         c.lock = ll
         r = L.FNS["H0053"](c)
-        out[name] = (r["size"], r["passed"], r["p"])
+        # the exact p with the words of each text dealt among its word places (the null of H0042)
+        it = [x for x in _h53_rows(ll) if x[2]]
+        pw = S.conv_tail([[S.hyper_pmf(x, t[4], t[5], t[2]) for x in range(t[2] + 1)] for t in it], sum(t[3] for t in it))
+        out[name] = (r["size"], r["passed"], r["p"], pw)
     return out
 
 
@@ -107,7 +111,8 @@ def part_h0053(n, procs):
         big = [x for x in col if x[0] >= 5]
         print(f"{n} parts, {name}: PASS {sum(x[1] for x in col)} ({sum(x[1] for x in col) / n:.3f}); parts with 5+ uses {len(big)}, "
               f"PASS {sum(x[1] for x in big)} ({sum(x[1] for x in big) / max(1, len(big)):.3f}), p under 0.0056 in {sum(x[2] < 0.0056 for x in big)} "
-              f"({sum(x[2] < 0.0056 for x in big) / max(1, len(big)):.4f})")
+              f"({sum(x[2] < 0.0056 for x in big) / max(1, len(big)):.4f}); the exact p inside texts under 0.05 in "
+              f"{sum(x[3] < 0.05 for x in big)} ({sum(x[3] < 0.05 for x in big) / max(1, len(big)):.3f})")
 
 
 def _h40_job(seed):
@@ -194,6 +199,35 @@ def part_h0033(n, procs):
               f"null means {S.mean([x[4] for x in col]):.2f} and {S.mean([x[5] for x in col]):.2f}")
 
 
+def _h39_job(args):
+    kind, seed = args
+    rng = random.Random(f"b7:h39:{kind}:{seed}")
+    recs = L.synth_words(C.load("open"), rng, flat=kind == "flat")
+    if kind == "dealt":
+        recs = L.t_nonsense(recs, rng)
+    o, l = S.split(recs, seed)
+    c = S.Ctx(o, l, 0.01, 1)
+    base = L.SS.stats(c.open2)[0]
+    obs = L.SS.stats(c.open2 | set(c.new2))[0] - base
+    null = [L.SS.stats(c.open2 | set(S.nonsense(c.new2, rng, taboo=c.open2)))[0] - base for _ in range(40)]
+    return obs, sum(null) / len(null)
+
+
+def part_h0039(n, procs):
+    """Is the count of H0039 above its null in a corpus of made-up words? Three ways to make the words."""
+    names = {"zipf": "unequal sign weights, a word that exists drawn again (the made-up corpus of b7_null.py)",
+             "dealt": "the same, then signs dealt between words at one position (uniform given the sign counts)",
+             "flat": "equal sign weights (uniform by construction)"}
+    for kind, text in names.items():
+        with ProcessPoolExecutor(procs) as ex:
+            rows = list(ex.map(_h39_job, [(kind, s) for s in range(1, n + 1)], chunksize=4))
+        d = [o - e for o, e in rows]
+        m = sum(d) / len(d)
+        se = (sum((x - m) ** 2 for x in d) / (len(d) - 1) / len(d)) ** 0.5
+        print(f"{n} made-up corpora, {text}: count {sum(o for o, _ in rows) / n:.2f}, null {sum(e for _, e in rows) / n:.2f}, "
+              f"count minus null {m:+.3f} (standard error {se:.3f})")
+
+
 def part_oddsigns():
     op = C.load("open")
     odd = ["*999", "*301", "TWE", "RJA", "QQ", "", "a", "A2", "PA3", "RA2", "*56b", "?", "AB123", "W", "E", "0", "KU", "RO", "KI", "I", "TE",
@@ -246,6 +280,8 @@ def main():
         part_h0040(a.n, a.procs)
     elif a.part == "h0033":
         part_h0033(a.n, a.procs)
+    elif a.part == "h0039":
+        part_h0039(a.n, a.procs)
     elif a.part == "oddsigns":
         part_oddsigns()
     else:

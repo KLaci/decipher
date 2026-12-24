@@ -121,6 +121,29 @@ def part_sizes(dump):
         print(f"   {key:7s} size in the script {need}; smallest size from which every size has 80 percent passes: {rule}; "
               f"parts at or above {need}: {at}, of them not passed: {fails}; parts between the two sizes: "
               f"{sum(by[t][1] for t in gap)}, not passed {sum(by[t][1] - by[t][0] for t in gap)}; largest size seen {sizes[-1]}")
+        if gap:
+            print("           passes by size: " + ", ".join(f"{t}: {by[t][0]} of {by[t][1]}" for t in gap + [need]))
+    # other readings of the rule: share, "at least" or "more than", fewest parts at the first size, PASS or p under 0.05
+    plan = {k: v for k, v in S.NEED.items() if v != S.INF and k not in ("H0024", "H0040")}
+    tried, best = 0, (0, None)
+    for thr in (0.75, 0.8, 0.85, 0.9, 0.95, 1.0):
+        for strict in (False, True):
+            for least in (1, 3, 5, 10):
+                for use_p in (False, True):
+                    got = {}
+                    for key in plan:
+                        by = defaultdict(lambda: [0, 0])
+                        for _, size, pv, v in (r[keys.index(key)] for r in rows):
+                            by[size][1] += 1
+                            by[size][0] += (pv < 0.05) if use_p else (v == "PASS")
+                        sizes = sorted(by)
+                        ok = (lambda t: by[t][0] / by[t][1] > thr) if strict else (lambda t: by[t][0] / by[t][1] >= thr)
+                        got[key] = next((x for x in sizes if by[x][1] >= least and all(ok(t) for t in sizes if t >= x)), None)
+                    tried += 1
+                    n = sum(got[k] == plan[k] for k in plan)
+                    if n > best[0]:
+                        best = (n, (thr, "more than" if strict else "at least", least, "p" if use_p else "PASS", got))
+    print(f"readings of the rule tried: {tried}; the one nearest to the plan gives {best[0]} of its {len(plan)} sizes: {best[1]}")
 
 
 def part_h0040():

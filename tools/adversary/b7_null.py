@@ -8,7 +8,7 @@ cannot hold.
                   words, all signs dealt again
   --part plain    nothing changed (the power run of the plan, for comparison)
 
-Usage: .venv/bin/python -I tools/adversary/b7_null.py --part unseen [--n 300] [--scale 0.1] [--cases a,b] [--procs 7]
+Usage: .venv/bin/python -I tools/adversary/b7_null.py --part unseen [--n 300] [--scale 0.1] [--cases a,b] [--keys H0039] [--procs 7]
 """
 import argparse
 import random
@@ -43,6 +43,8 @@ CASES = {
 }
 WORLDS = {
     "synth": lambda recs, g: L.synth_words(recs, g),
+    # made-up words, then signs exchanged between words at one position: exchangeable given the positional counts
+    "synth-dealt": lambda recs, g: L.t_nonsense(L.synth_words(recs, g), g),
     "shuf": L.t_shufsigns,
     "shufother": L.t_shufother,
     "mix": L.t_mix,
@@ -52,18 +54,18 @@ MINSIZE = {"H0040": 5, "H0028": 3, "H0042": 3, "H0044": 5, "H0047": 5, "H0048": 
 
 
 def job(args):
-    part, name, seed, scale = args
+    part, name, seed, scale, only = args
     recs = C.load("open")
     rng = random.Random(f"b7:{name}:{seed}")
     if part == "world":
         recs = WORLDS[name](recs, rng)
         o, l = S.split(recs, seed)
-        return L.score(o, l, L.WORDLIST, scale)
+        return L.score(o, l, only or L.WORDLIST, scale)
     o, l = S.split(recs, seed)
     if part == "plain":
         return L.score(o, l, [k for k, _, _, _ in S.TESTS], scale)
     fn, keys = CASES[name]
-    return L.score(o, fn(l, rng), keys, scale)
+    return L.score(o, fn(l, rng), [k for k in keys if not only or k in only], scale)
 
 
 def main():
@@ -73,17 +75,20 @@ def main():
     ap.add_argument("--scale", type=float, default=0.1)
     ap.add_argument("--cases", default="")
     ap.add_argument("--procs", type=int, default=7)
+    ap.add_argument("--keys", default="", help="only these tests, comma separated")
     a = ap.parse_args()
     print(f"{a.n} parts of the open split (split seeds 1 to {a.n}), permutations scaled by {a.scale}")
     if a.part == "plain":
-        rows = L.pmap(job, [("plain", "", s, a.scale) for s in range(1, a.n + 1)], a.procs)
+        rows = L.pmap(job, [("plain", "", s, a.scale, None) for s in range(1, a.n + 1)], a.procs)
         L.summary("nothing changed", rows, [k for k, _, _, _ in S.TESTS], MINSIZE)
         return
     table = CASES if a.part == "unseen" else WORLDS
     names = [x for x in a.cases.split(",") if x] or list(table)
     for name in names:
-        rows = L.pmap(job, [(a.part, name, s, a.scale) for s in range(1, a.n + 1)], a.procs)
+        only = tuple(x for x in a.keys.split(",") if x) or None
+        rows = L.pmap(job, [(a.part, name, s, a.scale, only) for s in range(1, a.n + 1)], a.procs)
         keys = CASES[name][1] if a.part == "unseen" else L.WORDLIST
+        keys = [k for k in keys if not only or k in only]
         L.summary(f"{a.part} {name}", rows, keys, MINSIZE)
 
 

@@ -211,12 +211,14 @@ def t_fracflip(recs, rng, unit="token"):
     return out
 
 
-def synth_words(recs, rng, markov=False):
+def synth_words(recs, rng, markov=False, flat=False):
     """Every word type of 2+ signs replaced by a made-up word of the same length: syllables drawn
-    independently with Zipfian weights (a language without grammar), all types different."""
+    independently with Zipfian weights (a language without grammar), all types different.
+    A word that exists is drawn again, one word after another: with unequal weights this is not
+    uniform given the sign counts (common signs meet in one word a little more often)."""
     sylls = [c + v for c in C.CONSONANTS for v in "AEIOU"]
     rng.shuffle(sylls)
-    weights = [1 / (i + 1) ** 0.8 for i in range(len(sylls))]
+    weights = [1.0 if flat else 1 / (i + 1) ** 0.8 for i in range(len(sylls))]
     seen, m = set(), {}
     for w in types_of(recs):
         while True:

@@ -189,9 +189,14 @@ def part_deal():
     # the lead true to a growing degree: k made-up stems, each with m of the five endings, added to part 1
     o, l = S.split(op, 1)
     five = sorted(S.FIVE)
-    for k, m in ((4, 3), (8, 3), (12, 3), (16, 3), (6, 4), (10, 4), (5, 5), (9, 5)):
+    for k, m in ((2, 2), (3, 2), (2, 3), (4, 3), (8, 3), (12, 3), (16, 3), (6, 4), (10, 4), (5, 5), (9, 5)):
         plant = [E_rec(900 + i, [W("QA", f"Z{'AEIOU'[i % 5]}", f"Q{'AEIOU'[i // 5 % 5]}", e) for e in rng.sample(five, m)]) for i in range(k)]
-        print(f"part 1 with {k} planted stems of {m} of the five endings each: stems and share of valid deals {rate(o, l + plant, 200000)}")
+        n, share = rate(o, l + plant, 200000)
+        line = f"part 1 with {k} planted stems of {m} of the five endings each: stems {n}, share of valid deals {share:.5f}"
+        if share >= 0.002:
+            r = L.score(o, l + plant, ("H0043",), 0.1)["H0043"]
+            line += f"; the test: pairs inside the set {r[1]}, null mean {r[2]:.2f}, p {r[3]:.4f}, {r[4]}"
+        print(line)
     lb = C.load("lb")
     cut = lab.lb_cut(lb, 1, target=3000)
     print(f"Linear B, 3000 words as unseen part against nothing: stems and share of valid deals {rate([], cut, 20000)}")

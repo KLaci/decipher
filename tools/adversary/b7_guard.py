@@ -4,12 +4,21 @@ contained in a branch of origin once a snapshot of the working tree, made with H
 has been pushed to another branch, which is what the hourly snapshot of this machine does.
 Touches nothing outside a temporary folder.
 
-Usage: .venv/bin/python -I tools/adversary/b7_guard.py
+--files: every file of the repository that a plumbing run (--data split:1, never the locked run)
+opens, and whether the guard of main() covers it (git status on tools/ and locked/scoring.md) or
+the report head pins it.
+
+Usage: .venv/bin/python -I tools/adversary/b7_guard.py [--files]
 """
+import contextlib
+import io
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def git(cwd, *args, env=None):
@@ -45,5 +54,45 @@ def main():
         print(f"HEAD is on origin/main: {on_main}")
 
 
+def files():
+    opened = set()
+
+    def hook(event, args):
+        if event == "open" and isinstance(args[0], (str, bytes, os.PathLike)):
+            opened.add(os.path.abspath(os.fsdecode(args[0])))
+
+    sys.addaudithook(hook)
+    sys.path.insert(0, str(ROOT / "tools"))
+    import score_locked as S
+    sys.argv = ["score_locked.py", "--data", "split:1", "--scale", "0.02"]
+    err = io.StringIO()
+    with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(err):
+        S.main()
+    lines = out.getvalue().splitlines()
+    print(f"plumbing run: {len(lines)} lines on stdout, first: {lines[0][:60]!r}; stderr: {len(err.getvalue())} characters")
+    rel = sorted(os.path.relpath(f, ROOT) for f in opened if f.startswith(str(ROOT) + os.sep) and os.path.isfile(f))
+    rel = [f for f in rel if not f.startswith((".venv" + os.sep, ".git" + os.sep))]
+    groups = {}
+    for f in rel:
+        ignored = subprocess.run(["git", "check-ignore", "-q", f], cwd=ROOT).returncode == 0
+        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", f], cwd=ROOT, capture_output=True).returncode == 0
+        if f.endswith(".pyc"):
+            g = "bytecode, ignored by git, used when date and size of the source match"
+        elif f.startswith("tools" + os.sep) or f == os.path.join("locked", "scoring.md"):
+            g = "under tools/: covered by the git status test" + ("" if tracked else " (untracked: the test refuses)")
+        elif ignored:
+            g = "IGNORED BY GIT, no hash in the report head"
+        elif tracked:
+            g = "TRACKED, outside the paths of the git status test"
+        else:
+            g = "untracked, outside the paths of the git status test"
+        groups.setdefault(g, []).append(f)
+    for g, fs in groups.items():
+        print(f"{g}: {len(fs)}")
+        if not g.startswith(("bytecode", "under tools/: covered by the git status test")) or "untracked" in g:
+            for f in fs:
+                print(f"   {f}")
+
+
 if __name__ == "__main__":
-    main()
+    files() if "--files" in sys.argv[1:] else main()

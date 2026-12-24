@@ -3,7 +3,8 @@ agreement and anonymised, plus the Linear B control. Locked documents are skippe
 writes nothing about them anywhere and prints aggregates only.
 
 With --locked first it builds the locked documents instead, for the one scoring at the end
-(tools/score_locked.py), into locked/texts/locked.json, and prints counts only.
+(tools/score_locked.py), into locked/texts/locked.json, and prints counts only. It first checks
+that the same source files rebuild data/corpus/open.json exactly.
 
 Writes (none of it committed):
   data/corpus/open.json        open records, real sign names
@@ -22,6 +23,7 @@ import hashlib
 import json
 import re
 import sys
+import traceback
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -249,7 +251,15 @@ def summary(label, recs):
 
 
 def main_locked(kaphtor, xyz):
-    recs, stats = build_la(kaphtor, xyz, locked=True)
+    """Scoring time only. An error is reported by kind and place: its message could quote a locked text."""
+    try:
+        same = build_la(kaphtor, xyz)[0]
+        if json.dumps(same, ensure_ascii=False, sort_keys=True) != json.dumps(C.load("open"), ensure_ascii=False, sort_keys=True):
+            sys.exit("these source files do not rebuild data/corpus/open.json: not the edition of the open split")
+        recs, stats = build_la(kaphtor, xyz, locked=True)
+    except Exception as e:
+        tb = traceback.extract_tb(e.__traceback__)[-1]
+        sys.exit(f"the build stopped: {type(e).__name__} in {tb.name}, {Path(tb.filename).name} line {tb.lineno}")
     ids = set((C.ROOT / "locked" / "ids.txt").read_text(encoding="utf-8").split("\n")) - {""}
     if {r["id"] for r in recs} != ids:
         sys.exit("the locked records of this source are not the ids of locked/ids.txt")
