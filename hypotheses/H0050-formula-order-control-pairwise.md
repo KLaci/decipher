@@ -50,3 +50,5 @@ Fewer than 8 of the 12 splits reach 70 percent. Then the formula-order test has 
 - Result: at the sample size of the Linear A test, the formula-order test with a pairwise order finds a known formula of a solved script in more than eight samples of ten and raises a false alarm in about one of thirty. This is the third attempt, with the learner changed after the adversary's report and the unit changed after H0036; the twelve splits are fresh.
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open. The prediction is met and reproduced, but no adversary has reviewed it.
+
+- Correction, 2026-12-24 (found by the statistician): the shares of slot pairs in the learned order run from 791 of 926 (85 percent, split v13) to 661 of 681 (97 percent, split v23); 564 of 641, quoted above as the low end, is 88 percent.

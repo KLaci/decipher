@@ -43,3 +43,8 @@ The median over the 12 splits is below 50 percent. Then the method is not shown 
 
 ## Outcome
 
+- 2026-12-24, script at commit 16e8a1a. Outputs: `out/H0051/`.
+- Splits v25 to v36, order learned anew for every sample from about 21 slot pairs (median 3 to 6 entries; all six slots seen in 96 to 100 percent of the learning sets): p below 0.05 in 80, 84, 84, 84, 85, 86, 86, 88, 89, 90, 93 and 93 percent of the samples, below 0.01 in 74 to 85 percent. 12 of 12 splits are at or above 70 percent; the median is 86 percent.
+- Prediction met. Kill condition not met.
+- Shuffled words, splits v25 to v27: p below 0.05 in 6, 5 and 2 percent of the samples.
+- Result: with the learning set and the test sample both cut to the size of the Linear A test, the formula-order test finds the known formula in four samples of five or more.

@@ -39,3 +39,11 @@ Fewer than 5 of the 10 draws show a passing sign, or a sign passes that is not o
 
 ## Outcome
 
+- 2026-12-24, scripts at commit 16e8a1a. Outputs: `out/H0052/`.
+- Ten draws of 189 to 217 documents, 8 to 14 single signs with four or more uses each.
+- Role "before goods": KI, KU, PA and PE pass in 10 of 10 draws (family-wise p 0.0002 to 0.0006), O in 9, NE in 4, MI in 2. The first part of the prediction is met: 10 of 10 draws show a passing sign.
+- The second part is not met. Two signs outside the seven also pass: E in 3 draws (7 of 7 uses before a goods sign, family-wise p 0.003 to 0.010) and MA in 2 draws (7 of 8 uses, 0.020 and 0.023). **Kill condition met by its second clause.**
+- What the two signs are in the data: on the whole corpus MA has 7 of 8 uses before a goods sign (family-wise p 0.041 at 5,000 deals) and E has 7 of 14 (0.77); the draws in which E passes hold exactly its seven uses before goods signs.
+- Dealt texts (`--deal-once`, the same ten draws): no sign under 0.025 in either role in 10 of 10 draws (smallest family-wise p 0.19 before goods, 0.045 before a number).
+- Role "before a number", reported: DI passes in 8 draws, O in 6, PA in 4.
+- As registered, the control failed: I had written that any sign outside the seven counts against it. The numbers themselves say that the test finds the same four adjuncts in every draw of Linear A size and raises no alarm on dealt texts; whether E and MA are further adjuncts or noise this corpus cannot tell without a handbook.
