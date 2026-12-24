@@ -42,3 +42,5 @@ p at or above 0.05 with 300 or more new word types from sites other than Haghia 
 ## Outcome
 
 - Not run. The test needs the locked documents, which the agent cannot read. It is the owner's to start.
+- Adversary verdict, 2026-12-24: not reviewed. The lead is the adversary's own (batch 6, third pass); the attacks listed there are not a review of this file. Note: the 9 and the 17 are sums over changes; with each word once the five changes give 13 against 6.30, p 0.0025, and no such figure is reported for D and T alone.
+- Ledger status, 2026-12-24: Open. Not run; it needs the locked documents. As the kill condition stands, the locked fifth can confirm the lead but is not expected to be able to kill it.
