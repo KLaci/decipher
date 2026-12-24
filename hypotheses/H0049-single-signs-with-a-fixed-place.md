@@ -50,3 +50,5 @@ No single sign under family-wise p 0.025 in either role.
 - Check with the words of each text dealt out once, three seeds: smallest family-wise p 0.33 to 0.86.
 - Key opened after the run (`--corpus la` gives the same picture): S146 is NI, S019 is *304, S113 is KA; S075 is I and S110 is TE. NI and *304 are the signs that the handbooks class as goods signs (NI for figs); here they come out as counted things from position alone, on signs without names. KA joins them more weakly. The sign TE, often called a transaction sign, stands before a goods sign in 6 of its 16 uses and is not shown to have a fixed place.
 - Limits: nearly all uses are from Haghia Triada (NI also at Khania). The test says that a sign is counted directly, not what it stands for.
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Open. It passes the correction but has no control at size and no adversary review.

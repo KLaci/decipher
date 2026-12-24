@@ -46,3 +46,5 @@ p of A at or above 0.05, or p of B at or above 0.05.
 - 28 neighbouring pairs of different fraction glyphs inside compounds, of 20 kinds. A: all 28 stand in the commoner order of their kind, p 0.0037. Only 8 pairs repeat a kind already seen, so this p is close to its floor of 0.0039. Prediction A met.
 - B: 13 pairs have a corpus value for both glyphs; the larger value is first in 10 (77 percent), binomial p 0.046. Prediction B (80 percent, p below 0.01) not met.
 - Kill condition not met (both p below 0.05). The result is weak: no pair of signs is ever written in both orders, and the order agrees with the corpus values in three cases out of four.
+- Adversary verdict, 2026-12-24: WEAKENED (batch 5, Q3): p 1.0 with the compound as unit; one reversal once the composite JE is opened
+- Ledger status, 2026-12-24: Open. Prediction B failed and a general order is not shown.

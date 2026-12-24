@@ -50,3 +50,5 @@ A ~ JA has fewer than two new alternations, or is not the first pair, or family-
 - Ledger status: pending
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Dead, kill condition met
+- Adversary verdict, 2026-12-24: WEAKENED (batch 4, P2): one of the three new cases is a pair of otherwise equal words
+- Ledger status, 2026-12-24: Dead. The kill condition is met.

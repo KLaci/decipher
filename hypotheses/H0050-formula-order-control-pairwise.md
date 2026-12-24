@@ -48,3 +48,5 @@ Fewer than 8 of the 12 splits reach 70 percent. Then the formula-order test has 
 - Prediction met. Kill condition not met.
 - Shuffled words, splits v13 to v15: p below 0.05 in 4, 4 and 2 percent of the samples.
 - Result: at the sample size of the Linear A test, the formula-order test with a pairwise order finds a known formula of a solved script in more than eight samples of ten and raises a false alarm in about one of thirty. This is the third attempt, with the learner changed after the adversary's report and the unit changed after H0036; the twelve splits are fresh.
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Open. The prediction is met and reproduced, but no adversary has reviewed it.

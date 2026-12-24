@@ -49,3 +49,5 @@ p of the suffix side at or above 0.05.
 - Linear A with signs redealt, 5 seeds: suffix side p 0.30 to 0.91 in 5 of 5; prefix side below 0.05 in 1 of 5 (p 0.0066).
 - Kill condition not met.
 - What the numbers show beyond the prediction (post hoc): in Linear A the two sides are equally strong, and the suffix side is about half as strong as in Linear B. In Linear B the suffix side is three times as strong as the prefix side. Linear A words come in families that differ at the front as often as at the end.
+- Adversary verdict, 2026-12-24: WEAKENED (batch 5, Q1): the count stands, the reading as suffixes and prefixes does not
+- Ledger status, 2026-12-24: Probable. Shared first or last signs exceed the null, without showing affixes.

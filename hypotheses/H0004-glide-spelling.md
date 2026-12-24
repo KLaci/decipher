@@ -45,3 +45,5 @@ p at or above 0.05 under the label-permutation null.
 - Ledger status: Dead
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Dead, kill condition met
+- Adversary verdict, 2026-12-24: WEAKENED (batch 3, N1): the I and J half stands, the registered test is blind for U and W
+- Ledger status, 2026-12-24: Dead. The kill condition is met; the W half was not tested by a test that can see it.

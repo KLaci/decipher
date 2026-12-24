@@ -46,3 +46,5 @@ p at or above 0.05.
 - Ledger status (proposed): Open
 - Adversary verdict, 2026-12-24: not reviewed
 - Ledger status, 2026-12-24: Open, p does not survive correction and no adversary has seen it
+- Adversary verdict, 2026-12-24: WEAKENED (batch 4, P1): the excess stands weakly and is not specific to names or the final vowel
+- Ledger status, 2026-12-24: Open. It fails the correction.

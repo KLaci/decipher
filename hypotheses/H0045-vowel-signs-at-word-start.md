@@ -53,3 +53,5 @@ Run before registration, on controls only:
 - Prediction 1 (without A: E, I, U): mean share 0.455 against 0.280, p 0.056. Not met. **Kill condition met.**
 - Listed choice, words of 3+ signs: E and O fall under the minimum, I and U alone give p 0.043. Halves with a minimum of 5 uses (not a listed choice): explore p 0.058, confirm p 0.038.
 - Reading, post hoc: U and I rank second and seventh of 45 signs and stand first in half of their uses, where their Linear B twins do not (ranks 14 to 39 in five cuts). E has 11 uses and decides the failure. As registered the claim for the four signs is dead. What is left is a lead for I and U, registered for unseen text as H0048.
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead. The kill condition is met; the set with A and the I and U lead stay open.
