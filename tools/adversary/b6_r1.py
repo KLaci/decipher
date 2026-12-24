@@ -5,7 +5,7 @@ the registered settings) and adds: a survey of what the single signs are in the 
 nulls that keep the class of a place (single sign or longer word), an exact pointwise p, the
 alternatives of the free choices, the false alarm rate on dealt texts, and the Linear B draws.
 
-Usage: python3 -I tools/adversary/b6_r1.py --part survey|nulls|choices|dealt|classsim|lb|lbdoc|lbclass|lbdealt|lbupper [--procs 6]
+Usage: python3 -I tools/adversary/b6_r1.py --part survey|nulls|choices|damaged|dealt|classsim|lb|lbdoc|lbclass|lbdealt|lbupper [--procs 6]
 """
 import argparse
 import random
@@ -44,20 +44,21 @@ def retoken(records, logos_as_words=False, upper=None):
     return out
 
 
-def build(records, min_len=1, skip=("D", "B")):
-    """One text per record: words, flags (before goods, before a number), record, token indices."""
+def build(records, min_len=1, skip=("D", "B"), damaged="kept"):
+    """One text per record: words, flags (before goods, before a number), record, token indices.
+    damaged: kept (not a place, stays in the stream, as registered), dropped (out of the stream) or place."""
     texts = []
     for r in records:
         toks = r["tokens"]
         ws, goods, nums, at = [], [], [], []
         for i, t in enumerate(toks):
-            if t["t"] != "W" or not t["clean"] or len(t["signs"]) < min_len:
+            if t["t"] != "W" or len(t["signs"]) < min_len or (not t["clean"] and damaged != "place"):
                 continue
             j = i + 1
-            while j < len(toks) and toks[j]["t"] in skip:
+            while j < len(toks) and (toks[j]["t"] in skip or (damaged == "dropped" and toks[j]["t"] == "W" and not toks[j]["clean"])):
                 j += 1
             nxt = toks[j]["t"] if j < len(toks) else ""
-            ws.append(tuple(t["signs"]))
+            ws.append(tuple(x or "?" for x in t["signs"]) if damaged == "place" else tuple(t["signs"]))
             goods.append(nxt == "L")
             nums.append(nxt in ("N", "F"))
             at.append(i)
@@ -182,6 +183,9 @@ def part_survey():
         g = sum(1 for t in texts for w, f in zip(t[0], t[1]) if sel(w) and f)
         n = sum(1 for t in texts for w, f in zip(t[0], t[2]) if sel(w) and f)
         print(f"   {name}: {tot} places, {n} before a number ({n / tot:.0%}), {g} before a goods sign ({g / tot:.0%})")
+    rest = [(w, f) for t in texts for w, f in zip(t[0], t[2]) if len(w) == 1 and w not in (NI, S304, KA)]
+    print(f"   single signs other than NI, *304 and KA: {len(rest)} places, {sum(f for _, f in rest)} before a number "
+          f"({sum(f for _, f in rest) / len(rest):.0%})")
     # the same two shares for the tokens the reader calls logograms
     lg = ln = lt = 0
     for r in la:
@@ -337,6 +341,18 @@ def part_choices(perms):
     for w in (KA,):
         fws = [next(r[5] for r in test(texts, 2, 5000, s) if r[0] == w) for s in range(1, 11)]
         print(f"   {w[0]} family-wise p at 5,000 deals, seeds 1 to 10: " + " ".join(f"{x:.4f}" for x in fws))
+
+
+def part_damaged(perms):
+    """The registered free choice on damaged words, set to its alternatives."""
+    la = lab.select("la")
+    print(f"== damaged words, role before a number, {perms} deals, seed 1")
+    for name, mode in (("kept in the stream, not a place (registered)", "kept"), ("taken out of the stream", "dropped"),
+                       ("counted as places", "place")):
+        texts = build(la, damaged=mode)
+        res = [r for r in test(texts, 2, perms, 1) if "?" not in r[0]]
+        print(f"   {name:44s} {len(texts):3d} texts, {len(res):2d} signs | {row(res, NI)} | {row(res, S304)} | {row(res, KA)}")
+        print(f"   {'':44s} passers: {passers(res)}")
 
 
 def _dealt_job(args):
@@ -574,6 +590,8 @@ def main():
         part_nulls(a.perms)
     elif a.part == "choices":
         part_choices(a.perms)
+    elif a.part == "damaged":
+        part_damaged(a.perms)
     elif a.part == "dealt":
         part_dealt(a.perms, a.seeds, a.procs)
     elif a.part == "classsim":

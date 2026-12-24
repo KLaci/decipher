@@ -207,6 +207,10 @@ def part_describe():
                 nsl[len(set(sl))] += 1
                 seqs[" ".join(short(s) for s in sl)] += 1
     n = sum(nsl.values())
+    site = Counter()
+    for (a, _), k in ser.items():
+        site[a] += k
+    print("entries with a formula word by site: " + ", ".join(f"{a} {k}" for a, k in site.most_common()))
     print(f"entries with a formula word: {n}; by site and series: " + ", ".join(f"{a[:3]} {b} {k}" for (a, b), k in ser.most_common(10)))
     print("by scribe: " + ", ".join(f"{a} {k}" for a, k in scr.most_common(6)))
     print("different slots in the entry: " + ", ".join(f"{k} slots {v}" for k, v in sorted(nsl.items())))

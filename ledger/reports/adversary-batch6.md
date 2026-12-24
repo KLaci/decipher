@@ -1,13 +1,13 @@
 # Adversary report, batch 6 (H0046, H0049 to H0052, with H0024)
 
-24 December 2026. Claims and scripts only; of the hypothesis files only Prediction, Test, Kill condition, Free choices and Outcome were read. All runs from the repo root with `.venv/bin/python -I`. Own scripts: `tools/adversary/b6_*.py`. Raw outputs: `out/adversary/b6/`. Nothing under `locked/texts/` and no upstream Linear A file was opened; Linear A was read through the selectors of `tools/lab.py` only.
+24 December 2026. Claims and scripts only; of the hypothesis files only Prediction, Test, Kill condition, Free choices and Outcome were read. All runs from the repo root with `.venv/bin/python -I`. Own scripts: `tools/adversary/b6_*.py`. Raw outputs: `out/adversary/b6/`. Nothing under `locked/texts/` and no upstream Linear A file was opened; Linear A was read through the selectors of `tools/lab.py` only. A second pass by the adversary stands at the end; four sentences were corrected in place and are listed there.
 
 ## Verdicts
 
 | Claim | Verdict |
 |---|---|
 | R1 H0049, H0052 single signs before a number | Weakened. The counts stand. Under the registered null NI holds in each half and outside Haghia Triada, *304 in the explore half (confirm 5 of 5, family-wise 0.026), both with the first word of each text kept. What fell: the null deals one-sign tokens into the places of longer words, so it tests the class and not the sign. One-sign tokens stand before a number in 68 percent of their places, longer words in 49, the reader's own logograms in 71. With single signs dealt among the places of single signs no sign passes (NI 37 against 36.5 in the text, 37 against 31.3 over the corpus, family-wise 0.21). Texts in which only the class has a place pass the registered test in 100 of 100 and 46 of 100 runs. KA is one text (5 of its 8 hits; without it p 0.26). The Linear B control tests the other role, takes its known answer from the same test, and each draw is 58 percent of its pool. Left: NI and *304 stand where the reader's logograms stand. |
-| R2 H0050, H0051 formula-order control (for H0024) | Weakened. The recovery stands with entries as units: reproduced draw for draw, and unchanged by the tie rule, exact sizes, samples without a complete entry, any slot left out, series as halves, and slots chosen by rule. What fell: the control does not tell a formula from other text. The six most frequent words of every testable Linear B series pass (13 of 13 series or groups, medians 84 to 100 percent), random sets of six frequent words pass in 31 of 36 testable cases, cuneiform accounts in 8 of 9 draws. With the whole text as the unit the control fails both registered lines (medians 48 and 42 percent, 0 of 12 splits at 70). Left: the test finds a fixed order of recurring words at 16 pairs and is empty on shuffled and grammarless text. It certifies "these words have an order", no more. |
+| R2 H0050, H0051 formula-order control (for H0024) | Weakened. The recovery stands with entries as units: reproduced draw for draw, and unchanged by the tie rule, exact sizes, samples without a complete entry, any slot left out, series as halves, and slots chosen by rule. What fell: the control does not tell a formula from other text. The six most frequent words of a series pass in 13 of 13 testable series or groups outside the Pylos E series (medians 84 to 100 percent), random sets of six frequent words in 31 of 36 testable cases, cuneiform accounts in 8 of 9 draws. With the whole text as the unit the control fails both registered lines (medians 48 and 42 percent, 0 of 12 splits at 70). Left: the test finds a fixed order of recurring words at 16 pairs and is empty on shuffled and grammarless text. It certifies "these words have an order", no more. |
 | R3 H0046 five consonant changes | Broken. The 21 are 17 words. With a word and its final-vowel variants counted once: 16 against 12.44, p 0.18. Neither half passes (0.15 and 0.09). Two stems give 9 of the 21; without them 12 against 10.8. The three changes named one way (9 against 6.6, p 0.20) do worse than their mirror images (6 against 2.0, p 0.015). Dictionary lists of unrelated languages reach p under 0.025 in 7 of 76 cases, Linear B against itself in 10 of 40. The negative half of the claim (no better than random sets, no single change passes) stands. |
 
 Bugs that change a result:
@@ -34,7 +34,7 @@ The null:
 - Single signs dealt among the places of single signs of their text: NI 37 against 36.50, exact p 0.50; *304 13 against 11.27, p 0.071, family-wise 0.38; KA 8 against 6.57, p 0.067, family-wise 0.27. No sign under 0.025 in either role. This null can move 16 of the 46 uses of NI to a place of the other kind, 6 of 14 for *304, 6 of 9 for KA.
 - Single signs dealt among the places of single signs of the whole corpus: *304 13 against 9.55, family-wise 0.19; NI 37 against 31.34, 0.21. Inside each site: 0.16 and 0.22. No sign passes before a number. Before goods I (6 of 7 against 0.56, family-wise 0.0007) and TE (6 of 16 against 1.28, 0.0066) pass; the Outcome says TE is not shown to have a fixed place.
 - The same class nulls do not remove the Linear B adjuncts. Over draws 1 to 10, KI passes in 10 and PE in 4 (dealt in the text); PE in 10, KI and KU in 8, PA in 3 (dealt over the draw).
-- Texts in which no sign has a place of its own. Single signs dealt once among the single-sign places of their text, then the registered test: some sign under 0.025 before a number in 100 of 100 runs (NI in 100, *304 in 78). Dealt once over the corpus: 46 of 100 (the sign that then has the 46 uses passes in 33). Given the class counts the registered prediction could hardly fail.
+- Texts in which no sign has a place of its own. Single signs dealt once among the single-sign places of their text, then the registered test: some sign under 0.025 before a number in 100 of 100 runs (NI in 100, *304 in 78). Dealt once over the corpus: 46 of 100 (the sign that then has the 46 uses passes in 33). The class alone meets the registered prediction in these runs.
 - The registered check (all words dealt once first), 200 seeds: smallest family-wise p under 0.025 before goods in 7, before a number in 4, in either role in 11 (5.5 percent, against 5 for two roles). The null is sound for what it deals.
 
 Free choices (role before a number, 10,000 deals):
@@ -59,7 +59,7 @@ Strongest objection that remains: the test measures the class "one sign standing
 
 ## R2 (H0050, H0051; H0024) the formula-order control
 
-Commands: the registered ones, `tools/formula_control.py --unit entry --learner pairwise --salt formula-control-v<k>: --perms 1000` for k = 13 to 24 and with `--learn-pairs 21` for k = 25 to 36, each also with `--shuffled`; `tools/adversary/b6_r2.py --part describe`, `repro`, `ties`, `size`, `long`, `grid`, `unit`, `slots`, `series`, `copies`; `tools/adversary/b6_r2b.py --part genres`, `bands`, `random --sets 300`, `grown`, `other`, `la --perms 5000`, `laentry --perms 20000`. 200 samples and 1,000 shuffles a sample; with documents as units 60 to 100 samples and 200 to 300 shuffles.
+Commands: the registered ones, `tools/formula_control.py --unit entry --learner pairwise --salt formula-control-v<k>: --perms 1000` for k = 13 to 24 and with `--learn-pairs 21` for k = 25 to 36, each also with `--shuffled`; `tools/adversary/b6_r2.py --part describe`, `repro`, `ties`, `size`, `long`, `grid`, `unit`, `slots`, `series`, `copies`; `tools/adversary/b6_r2b.py --part genres`, `bands`, `random --sets 300`, `grown`, `other`, `la --perms 5000`, `laentry --perms 20000`. 200 samples and 1,000 shuffles a sample; in the decoy runs of `b6_r2b.py` with documents as units 60 to 100 samples and 200 to 300 shuffles, and for the random sets with entries 100 samples and 500 shuffles.
 
 Reproduced: H0050 84, 84, 85, 88, 88, 90, 90, 95, 97, 98, 98, 100 percent, the listed order learned on 12 of 12 splits. H0051 80, 84, 84, 84, 85, 86, 86, 88, 89, 90, 93, 93 percent. Shuffled, all 24 splits: 0 to 7 percent (H0050) and 2 to 6 (H0051). `b6_r2.py` returns the same figures draw for draw.
 
@@ -98,7 +98,7 @@ The unit:
 
 Decoys in Linear B, slots chosen by rule on the learning half (the six words held by most units), entry unit, splits v25 to v30:
 - The land-tenure series themselves (Pylos Eb, Ep, En, Eo): the rule picks E-KE, KO-TO-NA, O-NA-TO, PE-MO, TE-O-JO, TO-SO-DE; 91 percent of pairs in order; median 95 percent of samples, 92 from 21 learning pairs. The hand-made list is not what makes the control pass.
-- Every other series or group that can be tested: 13 of 13 at a median of 70 percent or more, lowest 84 (lowest 86 from 21 learning pairs). Eight of them do not overlap: Pylos An, Cn, Jn, Ta, Ad, the Pylos N and M series, Knossos Ak, Knossos Sd. Pylos Jn, Knossos Ak and Knossos Sd stand at 100.
+- Outside the Pylos E series every series or group that can be tested: 13 of 13 at a median of 70 percent or more, lowest 84 (lowest 86 from 21 learning pairs). Inside it, series by series: Ep 96, Eb 99, En 100, Eo 100, Ea 76 and Es 47; from 21 learning pairs Ea falls to 58 and Es stands at 63. Eight of them do not overlap: Pylos An, Cn, Jn, Ta, Ad, the Pylos N and M series, Knossos Ak, Knossos Sd. Pylos Jn, Knossos Ak and Knossos Sd stand at 100.
 - All of Linear B by rank of frequency: ranks 1 to 6 median 96, ranks 7 to 12 median 96, ranks 13 to 18 median 83. The top six without the six registered words (E-KE, KO-WA, KO-WO, TE-O-JO, TO-SO, TO-SO-DE): 98.
 - 300 random sets of six from the 60 most frequent words outside the registered six: 36 have 16 or more test pairs, and 31 of the 36 reach 70 percent (median 100). Without the Pylos E series 1 of 300 can be tested with entries (100 percent) and 33 with whole texts, of which 15 reach 70.
 - Sets grown by co-occurrence from each of the 60 most frequent words, Pylos E series left out: 12 of 12 testable sets at 100 percent with entries, 8 of 15 at 70 or more with whole texts.
@@ -115,7 +115,7 @@ Linear A with slots made by rule (words with the same first two signs, sets of f
 
 Script: the tie rule and the lower-bound sizes are faults of `tools/formula_control.py` that do not change a figure.
 
-Strongest objection that remains: no word set that could be tested failed this control, in two scripts and two languages, so passing it shows only that recurring words of a record stand in a customary order. That is what 16 of 16 says of the five Linear A slots, and 10 of those 16 pairs are one inscription.
+Strongest objection that remains: nearly every word set that could be tested passes this control with entries as units (13 of 13 series outside Pylos E, 31 of 36 random sets, 12 of 12 grown sets, 8 of 9 cuneiform draws), so passing it shows only that recurring words of a record stand in a customary order. That is what 16 of 16 says of the five Linear A slots, and 10 of those 16 pairs are one inscription.
 
 ## R3 (H0046) five consonant changes
 
@@ -166,3 +166,47 @@ Not the adversary's text. Two places where the report and its own outputs differ
 
 - R1, "MA passes in 3" of 40 draws: the separate runs give 2 (draws 1 to 10, 5,000 deals) and 3 (draws 11 to 40, 2,000 deals), so 5. E agrees at 9. MA sits near the bar of 0.025.
 - R2, "18 sets have four or more confirm pairs and 12 are under 0.05; the best is 8 of 8, p 0.017": this is the run with the formula words removed. With them left in the figures are 19, 13 and p 0.015.
+
+## Second pass by the adversary
+
+Written after the notes above. Every figure of the report was checked against its output file, and the listed free choices that had not been run were run. No verdict changes.
+
+Sentences corrected in place, because they said more than the outputs:
+- Verdict table and R2 decoys. The first version said that the most frequent words of "every testable Linear B series" pass. The 13 of 13 are the series and groups outside the Pylos E series. Inside it Es stands at 47 percent (three splits) and Ea falls to 58 from 21 learning pairs. `ledger/ledger.md` (row H0050) and `docs/verdict.md` quote the first wording.
+- R2, strongest objection. "No word set that could be tested failed" is now "nearly every": 5 of 36 random sets (0, 21, 34, 56, 59 percent) and the two series above did.
+- R1. "The registered prediction could hardly fail" is now the count itself (100 of 100 and 46 of 100 runs).
+- R2, Commands. The smaller sample counts belong to the decoy runs of `b6_r2b.py` only; `b6_r2.py --part unit` ran 200 samples and 1,000 shuffles.
+
+The two notes of the statistician are right:
+- MA. `--part lbdoc` ran all 40 draws at 5,000 deals: 3. `--part lb` ran draws 11 to 40 at 2,000 deals: 3 there, where the run at 5,000 deals has 1. MA has 7 of its 8 uses before a goods sign in one document and stands at family-wise 0.020 to 0.034 in the four draws of the first ten that hold it.
+- Linear A, administrative supports. 18, 12 and p 0.017 are with the formula words taken out; 19, 13 and p 0.015 with them left in. The six best sets of either run all hold KI-RO-, KU-PA3-, PA-TA- and KU-RO- and come from 2 or 3 confirm texts, so this is one finding and not twelve.
+
+R1, added:
+- Commands: `tools/adversary/b6_r1.py --part damaged --perms 10000`; `tools/word_before.py --corpus mix:<s> --min-len 1 --max-len 1 --perms 2000`, also `shuf:<s>` and `syn:<s>`, s = 1 to 5; `--part survey` again.
+- The registered free choice on damaged words (not a place, kept in the stream), set to its alternatives. Taken out of the stream: NI 0.0003, *304 0.0001, KA 0.021. Counted as places (289 texts, 40 signs): NI 42 of 53, 0.0001; *304 13 of 14, 0.0001; KA 11 of 17 against 7.74, family-wise 0.38. A third way in which KA fails.
+- The usual controls are blind to single signs. `lab.shuffled_within` and `lab.redealt` change only words of two or more signs: on five seeds each the registered test returns NI 37 of 46 and *304 13 of 14 (family-wise 0.0005). `syn` has no single sign with four uses. The texts dealt once are the only negative control H0049 and H0052 had, and that deal is the null of the test: it removes the class too.
+- The class without the three signs: the other single signs stand before a number in 171 of 267 places (64 percent), against 49 percent for longer words.
+- Pointwise p under the class null over the corpus: *304 0.034, NI 0.037 (family-wise 0.19 and 0.21 over 33 signs).
+- I and TE before goods (the lead of H0053) pass only under that null, which does not keep the text: family-wise 0.0007 and 0.0066. With the text kept: I 6 of 7 against 4.33, 0.17; TE 6 of 16 against 4.83, 0.54. Under the registered null: 0.028 and 0.23.
+- Linear B read the Linear A way, said more exactly: before a number the logograms SA and ZE pass in 10 of 10 draws, ME in 9, NI in 8, DA and PA in 5 each, and the adjunct PA in 5; before goods PE in 10, KU in 7, KI and PA in 6.
+- Smaller points. Tablets only: NI and *304 0.0001, KA 0.019. Without their three fullest texts: NI 31 of 39 (p 0.0001), *304 8 of 9 (p 0.006). In the ten dealt files the smallest family-wise p is 0.19 before goods and 0.050 before a number. Under the class null in the text MI also passes in 1 Linear B draw.
+
+R2, added:
+- Commands: `tools/formula_control.py --unit document --learner pairwise --salt formula-control-v13: --perms 1000`, the same for v14, and with `--learn-pairs 21` for v25; `tools/adversary/b6_r2.py --part describe` again.
+- The registered script itself with whole texts as units: 4 percent on v13 (2390 of 4795 pairs in the learned order), 52 on v14, 39 on v25 from 21 learning pairs. These are the figures of `b6_r2.py`. A sample of "about 16" pairs then holds 218 pairs on average and a learning set 264.
+- The six words stand in `SLOTS` in the order of the formula and were taken from the handbooks (Free choices of H0036). That does not make the control easy: chosen by rule, the words of the land-tenure series give 95 and 92 percent.
+- How well each decoy series is covered. Of the eight that do not overlap, Jn, Ak and Sd can be tested on six splits and Ta on five (Jn 70 to 100 percent, Ak 98 to 100, Sd 45 to 100, Ta 0 to 100; medians 100). An, Cn, Ad and the N and M series can be tested on one or two.
+- Frequency ranks. Ranks 1 to 6 and 7 to 12 hold three registered words each. Ranks 13 to 18 hold none: median 83, 56 to 100 over five splits.
+- The random and the grown sets were run on split v25 only. The 12 grown sets are three groups of overlapping sets: 5 around KO-WA and KO-WO, 5 around KA-KE-WE and A-TA-RA-SI-JO, 2 around I-QI-JA. With only Eb, Ep, En, Eo left out: 14 of 18.
+- With whole texts as units the decoys fall as the formula does: by rule 7 of 15 series or groups outside Pylos E at 70 or more (Mycenae as a group, left out of that count, 0); ranks 1 to 6 of all Linear B 42; random sets 13 of 73.
+- Series as halves, one more: learned on Ea and tested on En with Eo, 94 percent.
+- The 418 entries at Pylos are now printed by `--part describe` (Pylos 418, Knossos 26, Thebes 12).
+
+R3, added:
+- Bug 1, said more exactly. The sum over the changes is the registered statistic (Test section of H0046), so a word under two changes counts twice by design. What is wrong is the wording "21 of them", and that final-vowel variants count as separate hits while the nonsense lists hold a quarter as many.
+- Figures that speak for the claim and were not in the first version. Words of 2+ signs: exact 22 against 13.66, p 0.013; each word once 50 against 42.0, p 0.043. Without Haghia Triada: exact 5 against 1.16, p 0.009; with variants counted once 11 against 6.06, p 0.047. Explore half: exact 4 against 1.26, p 0.05.
+- Other counts. One sign at a time with variants counted once: 17 against 12.63, p 0.12. All eleven changes of D: 31 against 28.47, p 0.36. All 132 changes: 251 against 205.4, p 0.010.
+- The dictionary lists measured at the p of Linear A itself. 3 of 76 reach the 0.0135 of the three-sign words (Armenian, Bulgarian, Slovenian), 2 of 61 with CV spelling, and 1 of 34 reaches the 0.0175 of the whole list with the whole length profile. About 3 to 4 percent of unrelated lists do as well as Linear A; the bar is 2.5.
+- Ratio of the twin count to the nonsense count: Linear A 1.66, dictionary lists 1.16 at the median, Linear B against the rest of Linear B 1.52.
+
+New outputs in `out/adversary/b6/`: `b6_r1_damaged.txt`, `r1_shuf_mix_syn.txt`, `r2_h0050_v13-document.txt`, `r2_h0050_v14-document.txt`, `r2_h0051_v25-document.txt`, `b6_r3_synsize.txt`; `b6_r1_survey.txt` and `b6_r2_describe.txt` were written again with one more line each. `b6_r1.py` (part `damaged`, one line in `survey`) and `b6_r2.py` (one line in `describe`) changed after the commit of the first version.

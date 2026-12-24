@@ -50,3 +50,4 @@ Fewer than four slot pairs, or p of 0.05 or more.
 - Ledger status, 2026-12-24: Open, the method has no known-answer control, which the protocol requires before it counts
 - Adversary verdict, 2026-12-24: batch 6, R2, on the control of this test: WEAKENED. With entries as units it finds the Linear B formula at size; it passes any recurring words and fails with whole texts as units. On Linear A, slots chosen by rule give the same 16 of 16.
 - Ledger status, 2026-12-24: Probable (was Open). The known-answer control now passes at size (H0051) and has been reviewed. The claim is only that these recurring words have an order; 10 of the 16 pairs are one inscription.
+- Correction, 2026-12-24: the adversary's second pass on batch 6 changed "any recurring words" to "nearly any": 13 of 13 series or groups outside the Pylos E series pass, inside it Es stands at 47 percent and Ea at 58 from 21 learning pairs, and 5 of 36 random sets of frequent words fail. No status changes.
