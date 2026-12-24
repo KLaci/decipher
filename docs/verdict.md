@@ -101,7 +101,7 @@ Registered, tested, and failed its own kill condition or was broken by the adver
 | Second formula control (entry as unit, same learner) | 55 percent, 70 predicted; 18 to 96 percent over other splits, so the number measured the learner | H0037 |
 | Signs are doubled inside words more than chance | 29 against 28.6 | H0041 |
 | E, I, O and U stand at the word start as a set | p 0.056; I and U are a lead | H0045 |
-| The consonant changes of Davis (T to D, D to R, D to T, D to S, Z to K) link more Linear A words to Linear B words | broken: the 21 matches are 17 words; with spelling variants of one word counted once the count is 16 against 12.4 (p 0.18), and neither half of the data passes | H0046 |
+| The consonant changes of Davis (T to D, D to R, D to T, D to S, Z to K) link more Linear A words to Linear B words | broken: the 21 matches are 17 words; with spelling variants of one word counted once the count is 16 against 12.4 (p 0.18), and neither half of the data passes. What is left outside Haghia Triada is a lead (Open) | H0046 |
 | NI, *304 and KA each have a place of their own before numbers | the test compared single signs with whole words; among single signs none stands out. What holds for the class is Open | H0049 |
 | At this size the single-sign test finds the known Linear B adjuncts and only them | it finds four of them in every draw, but also two signs that were not on the list | H0052 |
 
@@ -161,7 +161,7 @@ The starting prior was the 50 hypotheses of Davis 2026 (`priors/davis-2026.yaml`
 
 | Group | What this pass can say |
 |---|---|
-| D01 to D14, D16, D17, D20, D21: the sounds of Minoan, argued from how Linear B and Greek spell Minoan names | Not testable from the corpora held. The one test tried, the consonant changes of D03, D05, D06, D10 and D11 between the scripts, found nothing beyond chance (H0046, dead) |
+| D01 to D14, D16, D17, D20, D21: the sounds of Minoan, argued from how Linear B and Greek spell Minoan names | Not testable from the corpora held. The one test tried, the consonant changes of D03, D05, D06, D10 and D11 between the scripts, found nothing beyond chance on the whole word list (H0046, dead). What is left outside Haghia Triada, mostly D for T, is a lead (H0054) |
 | D15: J and W wrote glides | No J after I as in Linear B; W after U is a lead (H0004, H0044) |
 | D18: labialised and palatalised series | Not tested |
 | D19: E and O arose late and pile up at the word end | Only E, and only in the last position (H0006) |
