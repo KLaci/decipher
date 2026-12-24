@@ -28,6 +28,7 @@ def main():
     ap.add_argument("--perms", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--top", type=int, default=6)
+    ap.add_argument("--deal-once", type=int, default=0, help="control: deal the words of each text once first, with this seed")
     a = ap.parse_args()
     rng = random.Random(a.seed)
     texts = []  # (words, goods flags, number flags)
@@ -46,6 +47,10 @@ def main():
             nums.append(nxt in ("N", "F"))
         if len(ws) >= 2:
             texts.append((ws, goods, nums))
+    if a.deal_once:
+        deal = random.Random(a.deal_once)
+        for ws, _, _ in texts:
+            deal.shuffle(ws)
     uses = Counter(w for ws, _, _ in texts for w in ws)
     types = sorted(w for w, n in uses.items() if n >= a.min_uses)
     idx = {w: i for i, w in enumerate(types)}

@@ -43,3 +43,9 @@ No type under family-wise p 0.025 in the role "before goods".
 
 ## Outcome
 
+- 2026-12-24, script at commit 4378262 (the `--deal-once` control option was added after registration and does not touch the test). Outputs: `out/H0042/`.
+- `--corpus la@anon`, 5,000 deals: 143 texts of two or more words, 16 word types with four or more uses. Role "before goods": S003-S138 stands before a sign for goods in 12 of its 14 uses, expected 8.0, pointwise p 0.006, family-wise p 0.0086. No other type is near (next family-wise p 0.95).
+- Role "before a number": S156-S133 in 22 of 29 uses, expected 18.3, family-wise p 0.057. Not under the bar.
+- Kill condition not met. Key opened after the run: S003-S138 is SA-RA2, S156-S133 is KU-RO. On the named corpus the same run gives family-wise p 0.019 for SA-RA2.
+- Controls. Words dealt out once before the test, three seeds: smallest family-wise p 0.15, 0.52, 0.92. Linear B cut to Linear A size, seeds 1 to 4: PE-MO (seed, before the grain sign) passes in 4 of 4 with family-wise p 0.001 or less, KA-KO (bronze, before the bronze sign) in the cut that holds it; the words the test finds there name or describe the goods.
+- Limits: all uses are from one site. The excess is 12 against 8, because the texts that hold the word are full of goods signs. The p does not survive a correction over the hypotheses of this pass.
