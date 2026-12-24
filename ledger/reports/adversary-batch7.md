@@ -266,3 +266,131 @@ Cosmetic:
 15. Plan text 5. "29 names": `locked/scoring.md` 92.
 16. Plan text 6. H0040 "8 pairs" is never reached: `locked/scoring.md` 70 and 126.
 17. Plan text 7. "Never reach 80 percent" by the letter: `locked/scoring.md` 126.
+
+## Second pass (commit db7f896)
+
+24 December 2026. Re-check of the repairs at commit db7f896 (on `origin/main`) before the one run: `locked/scoring.md`, `tools/score_locked.py`, the `--locked` mode of `tools/build_corpus.py` and the new `tools/score_locked_dry.py`. Scope: the repairs and what they could have broken, not the 20 tests again. Limits as in the first pass: `score_locked.py --data locked` and `build_corpus.py --locked` were not run, nothing under `locked/texts/` was read (the folder does not exist), no upstream corpus was opened, no file but my own was changed, nothing was committed or pushed. The guard was tried only in a scratch copy of the repository under a temporary folder, with a part of the open split as stand-in for the locked file, the way `tools/score_locked_dry.py` does it. New scripts: `tools/adversary/b7_second.py` (its parts are named below) and `tools/adversary/b7_guard2.py`. Outputs: `out/adversary/b7/pass2/` (not committed). All commands from the repo root with `.venv/bin/python -I`.
+
+### Result
+
+- The repairs hold. I found no fault that changes a p value, a verdict or a status, and no path that prints a word, an id or a text of the unseen part.
+- One outcome of the run has no answer in the plan (a run cut off from outside, point 1 at the end). Four more points are wording. None changes a number.
+- In the working tree as it is now the guard refuses the run, as it should: `tools/` holds uncommitted files (the statistician's `tools/statistician_locked_check.py` and my two new scripts). They have to be committed and pushed first.
+
+### 1. H0053: the two lines inside the texts, and status rule 3. Not killed.
+
+`b7_second.py --part h0053`, `--part h0053b`, `--part print53`; 3,000 parts each.
+
+- The two lines are what they say. Whole open split as unseen part: the script prints "expected 5.77, exact p 0.0005" and "expected 9.17, exact p 0.0139". My own rows give 5.768 and 5.142e-04, 9.167 and 1.389e-02. 400,000 deals by hand with `random.sample`: mean 5.769, share at or above the count 4.650e-04 (standard error 3.6e-05); mean 9.166, share 1.378e-02 (standard error 1.9e-04). Over 3,000 parts and 6 constructions the printed p is my value as `fmt_p` rounds it in every case (largest difference 5.0e-05).
+- Rule 3 (registered PASS with 5+ uses, and the word-place p below 0.05 as well). Shares are of the parts with 5+ uses.
+
+| What was done to the part | Parts with 5+ uses | Registered PASS | Passed under rule 3 |
+|---|---|---|---|
+| nothing | 1,919 | 1,656 (86.3 percent) | 787 (41.0 percent) |
+| all words dealt inside each text | 1,919 | 178 (9.3) | 31 (1.6) |
+| clean words dealt inside each text, the construction of fault 1 | 1,919 | 172 (9.0) | 29 (1.5) |
+| single signs dealt over the whole part | 1,783 | 31 (1.7) | 1 (0.1) |
+| single signs dealt inside each site | 1,540 | 26 (1.7) | 4 (0.3) |
+| single signs dealt inside each kind of support | 1,839 | 30 (1.6) | 5 (0.3) |
+| single signs dealt inside site and kind of support | 2,040 | 43 (2.1) | 3 (0.1) |
+| single signs dealt among texts as rich in goods places over all their words, 4 classes | 1,919 | 168 (8.8) | 9 (0.5) |
+| the same, 8 classes | 1,919 | 310 (16.2) | 24 (1.3) |
+| the names I and TE given to two other single signs | 2,093 | 7 (0.3) | 0 |
+| single signs dealt among texts with the same share of single-sign places before goods, 3 classes | 1,919 | 832 (43.4) | 146 (7.6; 95 percent interval 6.5 to 8.9) |
+| single signs dealt among the single-sign places of their own text | 1,919 | 1,164 (60.7) | 277 (14.4) |
+
+- So where the claim is made false, the lead comes out "passed" in 0 to 1.6 percent of the parts that reach a verdict. The registered test alone still passes in up to 16 percent (rows 8 and 9), so rule 3 is needed and it works.
+- The last two rows are not text on which the claim is false. Their classes are made from the very places that are counted, so most hits cannot move: on the whole open split I or TE is the only single-sign word in 10 of its 22 texts, and the deal inside the text leaves 9.17 of the 12 hits in place on average. The lead's file says the same of itself: inside its texts neither sign passes, "so the lead rests on a comparison across texts". The script prints the p for that deal (second line); with it under 0.05 as well, 3 of 1,919 pass in the three-class row.
+- Decoy signs, whole open split: each of the 78 single signs alone in the place of the pair; 21 have 5+ uses; the registered p is under 0.05 for two, I (6 of 7, word-place p 0.0056) and TE (6 of 16, word-place p 0.037), and for no other.
+- The price: on parts as they stand rule 3 passes 787 of 3,000 (26.2 percent) where the registered test passes 1,656 (55.2 percent). "Passed as registered, not inside its texts" is the likeliest wording for this lead even if it holds as on the open split.
+- Reading the printed p: in 9,000 part cases the 4 printed decimals never fall on another side of 0.05 than `below()`. In 13 of 1,656 passing parts the word-place p prints as 0.0500; all 13 are 0.05 to nine decimals, not below it by either reading. See point 2.
+
+### 2. Sizes from which a miss counts. Not killed.
+
+`b7_second.py --part sizes`, `--part needboot`.
+
+- `need_from` on `out/locked/power-400-final.json` gives H0028 8, H0005a 7, H0005b 14, H0006 31, H0007 10, H0024 5 (8 set, the stated exception) and no size for H0001, H0013, H0014, H0010, H0039, H0033, H0040, H0042. That is `NEED`. The sentence of the plan written out by me gives the same for every test.
+- All 20 rows of the Power table equal the dump. My own run of the plan's command (`--procs 7`, `out/adversary/b7/pass2/power-400-mine.json`) gives the same size, p and verdict in all 8,000 cells.
+- False FAIL at or above the size in force: H0028 3 of 57 (5.3 percent), H0005a 1 of 399 (0.3), H0005b 20 of 301 (6.6), H0006 4 of 294 (1.4), H0007 15 of 396 (3.8), H0024 0 of 191. At least one FAIL of the six in 35 of 400 parts (8.8 percent, one in 11.4). H0040: 0 to 5 kinds per part, 7 parts with 5 kinds, all 7 PASS, no PASS with fewer. H0043: FAIL in 399 of 400. All as the plan says.
+- Not a fault of the repair, but the caller should know how firm the rule's output is. It reads the share of PASS at single sizes that hold 3 to 5 parts. H0005a: 7 rests on 5 parts at size 7 and on size 8 with 4 of 5 passed, exactly 80 percent. H0007: 10 rests on sizes 10 to 13 with 3, 5, 4 and 15 parts, two of them at exactly 80 percent (4 of 5, 12 of 15). With the 400 parts drawn again with replacement, 2,000 times, the rule gives for H0028 8 in 68 percent (range 5 to 10), H0005a 7 in 57 percent and 9 in 43, H0005b 14 in 38, 15 in 30, 19 in 13 (range 10 to 22), H0006 31 in 44, 32 in 19 (range 17 to 33), H0007 10 in 23, 12 in 20, 14 in 38 (range 9 to 22), H0013 no size in 58 percent and 11 to 13 in 42, H0024 always 5. With its two numbers set to their neighbours: 85 percent asked instead of 80 gives H0005a 9, H0005b 15 and H0007 14; 90 percent gives H0005b 19, H0006 32 and H0007 16; 75 percent gives H0028 6 and H0006 23; 10 parts asked instead of 20 gives H0013 its 13 back, and 40 changes nothing. Computed in exact fractions the rule gives the sizes of `need_from` for all 20 tests, so a share of exactly 4 in 5 is not a matter of rounding. The rule is fixed and written down before the run, so nothing is left to choose. A FAIL close to a size line, above all for H0005b at 14 to 18 and H0007 at 10 to 13, rests on a line that another draw of 400 parts would have put elsewhere.
+
+### 3. H0043: `_deals`. Not killed.
+
+`b7_second.py --part deals`, `--part dealsrep`, `--part planted`.
+
+- It cannot stop. By reading (`tools/score_locked.py` 444 to 482): nothing raises; the shuffle loop ends after `tries` shuffles per deal; the swap loop adds one deal per turn. By running: 5,000 deals come back, all valid (no ending twice on a stem, the same endings, the same stem sizes), for 9 stems with all five endings plus six others (0.8 s), 10 stems with four of the five (0.7 s), 16, 12 and 8 stems with three (0.8, 0.7, 1.8 s), 40 stems with four (3.0 s), one stem, and two stems that share both endings. The planted parts that stopped or nearly stopped the first version run through `t_h0043` at full scale in under a second each (9 stems of five endings: 90 pairs against 58.08, p 0.0002, PASS). Linear B, 3,000 words, 154 stems, where the old loop found no valid deal: 6.5 s.
+- Where only one deal exists (one stem; two stems with the same two endings) every deal is that one and p is 1.
+- Uniform over valid deals. Four small cases with every valid deal listed (6, 370, 1,875 and 180 deals), chi-square against equal shares. Shuffles: p 0.998, 0.601, 0.279, 0.533. Swaps, first deal of each call: 0.652, 0.046, 0.063, 0.347; repeated with new seeds, 5 runs of 40,000 calls: 0.340, 0.668, 0.675, 0.599, 0.097 (370 deals) and 0.179, 0.041, 0.595, 0.415, 0.996 (1,875 deals); all 200,000 calls together 0.690 and 0.858. Mixed (one shuffle tried, then swaps), deals 1, 2, 4 and 8 of a call: 16 values from 0.013 to 0.979; with 200,000 calls, deals 1 and 2: 0.428, 0.280 and 0.593, 0.650. Nothing near 0.001.
+- The 20 sweeps before the first swap deal are enough. 8 stems with three of the five plus six others, 30,000 deals each: shuffles only, mean 19.202 (standard error 0.007), 4,352 at or above 21, 3 at or above the count of 25; first deal of the swap path, 19.212 (0.007), 4,415 and 4; one call of the swap path, 19.199, 4,230 and 7. On the planted parts the three ways agree: 2 stems of 2 endings (78 percent of shuffles valid): as in the run 0.71 and p 0.0862, shuffles only the same, swaps only 0.71 and p 0.0910; 8, 12 and 16 stems of 3 (4.6, 0.16 and 0.03 percent valid): null means 13.89, 13.89, 13.86; 24.18, 24.18, 24.20; 35.39, 35.40, 35.42.
+- On the 400 parts of the power run the p of H0043 is the same number as in the first version in every part: there the shuffles find a deal and the random stream is unchanged.
+
+### 4. H0040 with the kind of pair as unit. Not killed.
+
+`b7_second.py --part h0040`, `--part h0040doc`; 20,000 parts.
+
+- The p is exact: equal to the count over all ways to turn the kinds in every one of 100,000 part cases; the size is the number of kinds counted independently.
+- 387 parts have 5 kinds (no part has more) and only these can pass. Shares of these 387:
+
+| What was done | PASS |
+|---|---|
+| nothing | 387 (100 percent) |
+| every kind of compound turned as one, coin per kind | 11 (2.8 percent; the exact null gives 1 in 32, 3.1) |
+| every compound turned on its own | 4 (1.0) |
+| all compounds of a document turned as one | 8 (2.1; interval 1.1 to 4.0) |
+| every compound turned | 0 |
+| fraction signs renamed at random in the part | 1 of the 4 parts that still have 5 kinds; 1 of 20,000 |
+| all compounds of a site turned as one | 73 (18.9; interval 15.3 to 23.1) |
+
+- The last row is not a false claim that a split by document can produce: the locked and the open records share their sites, and where the coin leaves a site as it is the claim is true there. It shows what a pass is: the five kinds are five independent choices only if sites do not each have one habit. In these 387 parts the counted pairs stand in 5 to 8 documents and no document holds two of the kinds, so the document is not the problem. Over all parts the site row is 73 of 20,000 (0.4 percent). Rule 1 keeps H0040 at Open in any case.
+
+### 5. The guard of `locked_run` and the dry run. Not killed.
+
+`b7_guard2.py` (scratch copy: a bare clone as origin, a working clone, `data/corpus/open.json` and `lb.json` copied in), `b7_second.py --part audit`, `b7_guard.py --files`.
+
+- `tools/score_locked_dry.py 1` in the clean scratch copy at db7f896: "DRY RUN PASSED" (four runs). In the working tree it stops at once with "uncommitted changes in tools/ or locked/scoring.md", which is right.
+- Refused with the right message: an untracked file in `tools/`; a changed tracked file; the same change staged; a changed `locked/scoring.md`; a commit that was never pushed; the same commit pushed only to `origin/wip/devserver` (the hole of the first version: `git branch -r --contains` lists it, the new test refuses it); one space added to `open.json`; one space added to `lb.json`; a second start after a finished run; a start after a stopped run.
+- Let through, as intended: the commit once it is on `origin/main`; an older commit of main checked out. `locked/ids.txt` is not among the paths that are tested; the build checks it.
+- The two hashes in the plan are `PINNED` and are the files on disk. A run opens no other data file: tools modules and these two (`b7_guard.py --files`).
+- An error shows its kind and place only. Stand-ins in which every fraction, every number or every sign list is the made-up string ZZSECRET, and one that is not valid text: "ValueError in __new__, fractions.py line 239", "TypeError in quantity, corpus.py line 214", "KeyError in _label, acct_common.py line 28", "UnicodeDecodeError in locked_run, score_locked.py line 755". The string is in none of the outputs; the marker stays; the next start is refused.
+- A run killed after one second prints nothing; the marker reads "Run started at commit ... and not finished."; the next start is refused. A run interrupted from the keyboard prints a Python traceback (25 to 31 lines: file, line, function and source line of each frame, no values) and leaves the same marker. See point 1.
+- Can a word, an id or a text come out? The report of a stand-in run (153 lines) and the traceback of the interrupted run were searched for the 331 ids and document names, 183 words of 2+ signs, 343 raw strings, 23 site names and 87 other field values of the stand-in. Found: one raw string, the number 300, which is fixed text of the script ("a miss counts only from 300 types on") and also stands in the report of an empty unseen part. Nothing else. A run prints nothing but the report: of the 10 modules of `tools/` that it loads, the nine helpers print only inside their own `main` and never call `sys.exit`, and their two raises (`lab.select` 261, the assert in `acct_common._num` 121) are caught by the `except` of `locked_run`; `score_locked.py` itself prints in `main` and `power` only. `/locked/texts/` is in `.gitignore`, so the hourly snapshot of the working tree does not push the built file.
+
+### 6. `main_locked` of `tools/build_corpus.py`, by reading. Not killed.
+
+- Lines 255 to 262: inside one `try` the open records are rebuilt, compared with `data/corpus/open.json` as sorted JSON, and only then the locked records are built. A difference stops the build with a fixed sentence before any locked record is tokenised (`sys.exit` passes the `except Exception`). Any other error gives "the build stopped: kind in function, file line".
+- What a script can decide without the source files (`--part audit`): writing the loaded records again the way the build does gives the bytes of `open.json`, and none of the 28 dict keys could sort differently before and after a round trip through JSON. So the comparison is exact when the plain build is. That the two source files do rebuild the file (plan line 140) I could not check: the upstream folder is closed to me.
+- Lines 263 to 269 stand outside the `try`: the id check (a fixed sentence), two prints and the write. The keys of what is printed are fixed names and token kinds, the values are counts. An error there would show its message, but these lines handle counts, field names and a path. Point 5.
+- `locked/ids.txt`: 328 ids, all different, none in the open split; `tools/lock.py` calls all of them locked and no open record.
+
+### 7. Nothing else moved. Not killed.
+
+`b7_more.py --part whole --scale 1.0`, `b7_second.py --part hits`, `--part sizes`.
+
+- Whole open split as unseen part, full scale: KU-RO last 15 of 21 against 4.27, p 2.3e-07; 6 sum hits on 26 entries; A first 68 of 76; E last 98 against 51.00; 10 Linear B words among 390 types; 37 of 37 slot pairs; 77 against 49.65; 16 twins against 8.83; SA-RA2 12 of 14 against 8.00; W after U 6 of 13; 4 hits on 16 testable entries; I and U first 50 of 94; I and TE 12 of 23 with 27 of 336 single signs, inside their texts 5.77 expected and p 0.0005; D and T 9 among 310 against 2.94; 506 of 1,391 records not from Haghia Triada, and the same 506 records have an id that does not begin with HT. Every figure of "Checks made before the run".
+- Two hits: H0042 with one hit, p 0.0400, NO VERDICT; with two, p 0.0016, PASS. H0033 with one hit, p 0.0138, NO VERDICT; with two, p 0.0002, PASS.
+- Against the dump of the first power run (`out/locked/power-400.json`): size and p are equal in all 400 parts for 19 tests. H0040 differs in 114 parts, as it must (PASS 41 before, 7 now). The only other differences are 43 verdicts that went from NO VERDICT to FAIL, all at or above a size in force (H0028 3, H0005a 1, H0005b 20, H0006 4, H0007 15; that dump was written before any size was in force and has no FAIL in the confirm family). PASS counts of H0033 (51) and H0042 (35) are unchanged: every pass there had two hits.
+
+### 8. The plan against the script, and the status rules.
+
+- I found no sentence of the plan that the script contradicts. The table, the size column, the families, the lines reported without a verdict and the figures of the Power section were compared with the script and its output. The five points below are places where the text says a little more or a little less than the code does.
+- Status rules: every verdict of every row has one answer. Confirm: only H0028, H0005a, H0005b, H0006, H0007 and H0024 can give FAIL; rule 4 covers the three verdicts and rule 6 the six pairs of verdicts of H0005. Promote: H0033, H0040 and H0042 cannot give FAIL; rules 1 and 2 cover PASS with the Holm p on either side, FAIL and NO VERDICT; rule 3 changes the wording of H0053 and never its status. The rows of H0033 and H0042 carry no cap in the ledger (they are Open because they failed the count and were weakened), so rule 1 and rule 8 do not collide.
+- Rule 1 lets two tests rise and says they have a Linear B control at size. The controls on file were run at the full size of Linear A on the registered tests. I ran the tests of the script on Linear B at the size of the locked set (`b7_second.py --part lbsize`, 100 cuts of 810 word tokens, a fifth split off as the locked set is). H0033, with the rest of Linear B as the word list: PASS in 100 of 100 on the whole cut (17.12 twins against 5.37) and in 57 of 100 on the fifth (3.93 against 1.29), no FAIL. H0042, with PE-MO, the word its control found before the grain sign, under the name SA-RA2: 100 of 100 on the whole cut, 55 of 100 on the fifth (median 2 uses), no FAIL. The known answer comes out at this size about half the time and never comes out wrong.
+
+### Points, by weight
+
+None of them changes a p value, a verdict or a status.
+
+1. A run cut off from outside has no rule. `locked/scoring.md` line 11 allows the started report to be removed after a stop with an error that the script names, "and in no other" case. Evidence: `b7_guard2.py`, section 7: a killed run prints nothing and an interrupted run prints a traceback without values; both leave the marker, and every later start is refused. By the letter the locked set could then never be scored. Smallest repair: one sentence in line 11, for example "A run that is cut off from outside before it has printed (the report file still reads Run started and not finished) counts as such a stop: nothing was seen, the file is removed by hand, the cut is described under Outcome, and the run is started again from the same commit."
+2. Rules 1 to 3 are decided from 4 printed decimals. `tools/score_locked.py` 594 and 675 print the word-place p of H0053 and the Holm p through `fmt_p` (627); `below()` decides the verdicts but not these two. `locked/scoring.md` lines 49 to 51. A value from 0.04995 to just under 0.05 prints as 0.0500. Evidence: `--part print53`: it did not happen in 9,000 part cases. It can happen with shuffled p values: 250/5001 = 0.04999 (H0033, H0043), 100/2001 = 0.04998 (H0054), 1000/20001 = 0.049998 (H0047), and Holm multiples that land there (2 x 125/5001, 5 x 50/5001 and so on). Smallest repair: one sentence under the status rules, "The Holm p and the word-place p are read as printed: 0.0500 is not below 0.05."
+3. Rule 5, `locked/scoring.md` line 53: a pass on one hit is said to be allowed by "the tests of H0010 and H0054". Evidence: `--part hits`: H0028 passes on one text of 24 words (p 0.0417), H0044 on one hit among 5 W signs (p 0.0303), H0053 on one hit among 5 uses (p 0.0370, word-place p 0.0186). The rule itself covers them; the parenthesis is short. Smallest repair: drop the parenthesis.
+4. `locked/scoring.md` line 131: "five or more kinds of pair, all in the open order". Exactly: with 5 to 7 kinds every kind must have more pairs in the open order than against it; a single pair against it inside a kind does not stop the pass; from 8 kinds on one kind may be against (9/256 = 0.035). In 20,000 parts none has more than 5 kinds and none passed with a kind against. Smallest repair: "each mostly in the open order", or none.
+5. `locked/scoring.md` line 9 says the build prints kind and place of an error. That holds for lines 255 to 262 of `tools/build_corpus.py`; lines 263 to 269 stand outside the `try`. No text can be quoted from there. No repair needed.
+
+### Not checked
+
+- That the two upstream files rebuild `data/corpus/open.json` (plan line 140), and anything else that needs the upstream folder.
+- The step of plan line 12 (the deny rule taken out and put back): it is done by hand.
+- Tail functions and Holm, which the statistician covers. The six kill conditions of the leads, which are registered and stand.
+- Whether any claim holds in the locked documents.
+
+run it

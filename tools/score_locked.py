@@ -7,7 +7,7 @@ A "new" word type is a clean word type of the locked documents that the open spl
   --data locked        the run itself. Reads locked/texts/locked.json (tools/build_corpus.py --locked),
                        writes ledger/reports/locked-score.txt and refuses to run when that file exists.
                        The file is created before the first test. If the run stops, it prints the
-                       kind of error and the test, never the message, and the file stays.
+                       kind of error and its place in the code, never the message, and the file stays.
   --data split:<seed>  plumbing: a random part of the open split, by document and of the size of the
                        locked set, stands in for the locked documents, and the rest for the open split
   --power <n>          pass rate of every test over n such parts. The claims were found on these
