@@ -48,3 +48,5 @@ p at or above 0.05 under either null.
 - Kill condition not met. Against the order null about 7 of the 16 are expected by accident, and the test does not say which.
 - Adversary verdict: pending
 - Ledger status (proposed): Probable
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Open, no adversary has seen it and a fairer sibling null does not survive correction

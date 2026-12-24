@@ -8,6 +8,10 @@ Corpus selectors, accepted by every script as --corpus:
   mix:<seed>    open split with all word signs redealt across the corpus (word lengths kept)
   syn:<seed>    a synthetic CV language of Linear A size with no grammar
   syn-total:<seed>  the same, with a planted total word on 30 percent of the documents
+  lbm           Linear B with each measured quantity (units and sub-units) joined into one number
+  lbm-docs:<n>:<seed>   n random documents of lbm that hold 3+ exact quantities
+  cun:<n>:<seed>        n random cuneiform accounts with 3+ exact counts (tools/build_cdli.py)
+  cun-entries:<n>:<seed> / lbm-entries:<n>:<seed>   such documents until they hold n quantities
 A selector may end in "@anon" to run on the anonymised files.
 """
 import random
@@ -45,6 +49,81 @@ def lb_cut(lb, seed, target=LA_SIZE_WORDS, sites=None):
         out.append(r)
         n += k
         if n >= target:
+            break
+    return out
+
+
+# Linear B metrology as in the handbooks: dry unit = 10 T, liquid unit = 3 S, T = S = 6 V, V = 4 Z;
+# L = 30 M, M = 4 N, N = 12 P; one unit of wool = 3 M. Volumes are counted in Z, weights in P.
+LB_VOL = {"T": 24, "S": 24, "V": 4, "Z": 1}
+LB_WGT = {"L": 1440, "M": 48, "N": 12, "P": 1}
+LB_MEAS = set(LB_VOL) | set(LB_WGT) | {"Q"}
+LB_LIQUID = ("OLE", "VIN", "ME\u00b1RI")
+LB_DRY = ("GRA", "HORD", "OLIV", "FAR", "NI", "CYP", "PYC", "AROM")
+
+
+def _lb_value(whole, parts, logo):
+    """Value of one measured quantity in its smallest unit, or None when it cannot be combined."""
+    logo = logo or ""
+    vol = [u for u in parts if u in LB_VOL]
+    wgt = [u for u in parts if u in LB_WGT]
+    if "Q" in parts or (vol and wgt) or ("S" in parts and "T" in parts):
+        return None
+    liquid = logo.startswith(LB_LIQUID)
+    if vol:
+        unit = 72 if ("S" in parts or (liquid and "T" not in parts)) else 240
+        return (whole or 0) * unit + sum(LB_VOL[u] * n for u, n in parts.items())
+    if wgt:
+        if whole is not None and logo != "LANA":
+            return None
+        return (whole or 0) * 144 + sum(LB_WGT[u] * n for u, n in parts.items())
+    unit = 72 if liquid else 240 if logo.startswith(LB_DRY) else 144 if logo == "LANA" else 1
+    return whole * unit
+
+
+def lb_measures(records):
+    """Join a number and the sub-unit numbers after it into one quantity token."""
+    out = []
+    for r in records:
+        toks, new, i, logo = r["tokens"], [], 0, None
+        while i < len(toks):
+            t = toks[i]
+            is_meas = t["t"] == "L" and t["v"] in LB_MEAS and not t.get("mods")
+            if t["t"] == "L" and not is_meas:
+                logo = t["v"]
+            starts = t["t"] == "N" or (is_meas and i + 1 < len(toks) and toks[i + 1]["t"] == "N")
+            if not starts:
+                new.append(t)
+                i += 1
+                continue
+            whole, ok, parts, j = None, True, {}, i
+            if t["t"] == "N":
+                whole, ok, j = t["v"], t["ok"], i + 1
+            while j + 1 < len(toks) and toks[j]["t"] == "L" and toks[j]["v"] in LB_MEAS \
+                    and not toks[j].get("mods") and toks[j + 1]["t"] == "N":
+                parts[toks[j]["v"]] = parts.get(toks[j]["v"], 0) + toks[j + 1]["v"]
+                ok = ok and toks[j + 1]["ok"] and toks[j].get("ok", True)
+                j += 2
+            v = _lb_value(whole, parts, logo)
+            new.append({"t": "N", "v": v if v is not None else 0, "ok": bool(ok and v is not None), "raw": ""})
+            i = j
+        out.append(dict(r, tokens=new))
+    return out
+
+
+def acct_docs(records, n, seed, entries=0):
+    """n random records that hold three or more exact quantities; with entries > 0, records are
+    taken until they hold that many quantities instead."""
+    rng = random.Random(seed)
+    pool = [r for r in records if sum(1 for t in r["tokens"] if t["t"] == "N" and t["ok"]) >= 3]
+    rng.shuffle(pool)
+    if not entries:
+        return pool[:n]
+    out, k = [], 0
+    for r in pool:
+        out.append(r)
+        k += sum(1 for t in r["tokens"] if t["t"] == "N")
+        if k >= entries:
             break
     return out
 
@@ -134,6 +213,18 @@ def select(spec):
     if name == "lb-size":  # lb-size:<clean word tokens>:<seed>
         n, _, seed = arg.partition(":")
         return lb_cut(C.load(lb_file), int(seed or 0), target=int(n))
+    if name == "lbm":
+        return lb_measures(C.load(lb_file))
+    if name == "lbm-docs":
+        n, _, seed = arg.partition(":")
+        return acct_docs(lb_measures(C.load(lb_file)), int(n), int(seed or 0))
+    if name == "cun":
+        n, _, seed = arg.partition(":")
+        return acct_docs(C.load("cun"), int(n), int(seed or 0))
+    if name in ("cun-entries", "lbm-entries"):  # records until they hold n quantities
+        n, _, seed = arg.partition(":")
+        recs = C.load("cun") if name == "cun-entries" else lb_measures(C.load(lb_file))
+        return acct_docs(recs, 0, int(seed or 0), entries=int(n))
     if name == "lb-kn":
         return [r for r in C.load(lb_file) if r["site"] == "Knossos"]
     if name == "shuf":

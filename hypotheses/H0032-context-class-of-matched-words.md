@@ -45,3 +45,5 @@ Both one-sided p at or above 0.025.
 - Matched words followed only by 1: 4 of 16; other words 45 of 182. One-sided p 0.59 (more) and 0.64 (fewer).
 - Kill condition met. With 16 matched words only a large difference could have shown.
 - Ledger status (proposed): Dead (underpowered)
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

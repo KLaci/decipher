@@ -56,3 +56,5 @@ Appended after the test. Never edit the sections above once this is filled in.
 - Kill condition not met. The support for columns is one entry and is too thin for more than open.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Open, rests on one entry and no adversary has seen it

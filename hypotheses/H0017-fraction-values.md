@@ -53,3 +53,5 @@ Appended after the test. Never edit the sections above once this is filled in.
 - Kill condition met: other assignments close strictly more than the corpus values. No glyph is pinned down: O0371:12 closes whatever the values, the third sum comes from changing a glyph that only one equation constrains, and F07 = 1/2 rests on the single sum O1142:3 (see tools/acct_detail.py).
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

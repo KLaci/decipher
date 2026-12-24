@@ -46,3 +46,5 @@ Fewer than 5 matches, or p at or above 0.05 under either null.
 - Prediction met. The count says that the shared sign names produce far more shared words than random identifications. It does not say that each match is a shared name: on the mainland side at least DA-MA-TE and MA-TE-RE are ordinary Greek words, and the order null expects 1 or 2 accidents.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: PASS: the count; the relabel half of the prediction has no weight
+- Ledger status, 2026-12-24: Probable, it does not survive the correction under the hardest baseline

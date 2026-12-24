@@ -2,7 +2,7 @@
 varies the free choices and the null around it.
 
 Usage: python3 -I tools/adversary/h0001_checks.py <part> [--corpus la] [--perms 2000] [--seed 1]
-Parts: hits, variants, grid, nulls, decoy, loo, halves, seeds, bigperm, maxhit, plant
+Parts: hits, variants, grid, nulls, decoy, loo, halves, seeds, bigperm, maxhit, plant, more
 """
 import argparse
 import random
@@ -340,6 +340,44 @@ def main():
             print(f"planting rate {rate}: hits/entries of the planted word and fw-p per seed: "
                   + ", ".join(f"{h}/{o} p {p:.3f}{'' if top else ' (not top)'}" for h, o, p, top in out)
                   + f" | detected at 0.01 in {sum(1 for h, o, p, top in out if p < 0.01 and top)} of {len(out)}")
+
+    elif a.part == "more":
+        # unlisted choices on the quantities themselves
+        base = doc_entries(recs)
+
+        def remap(docs, fn):
+            out = []
+            for ents in docs:
+                e2 = [(ws, fn(q) if q is not None else None) for ws, q in ents]
+                if sum(1 for _, q in e2 if q is not None) >= 3:
+                    out.append(e2)
+            return out
+        for label, fn in (("entries with a fraction are unusable", lambda q: q if q.denominator == 1 else None),
+                          ("fractions dropped, whole part kept", lambda q: Fraction(int(q)) if int(q) > 0 else None)):
+            docs = remap(base, fn)
+            rows, null_max, _, _, _ = familywise(docs, a.perms, a.seed)
+            show(f"{label} [{len(docs)} docs]", rows[:2], null_max)
+        # only totals of a minimum size count as hits, in the real data and in every shuffle
+        real_q = [[q for _, q in ents] for ents in base]
+        for floor in (3, 10, 20, 50):
+            def sc(qlists):
+                h = Counter()
+                for ents, qs in zip(base, qlists):
+                    for k in sum_hits(qs):
+                        if qs[k] >= floor:
+                            for w in set(ents[k][0]):
+                                h[w] += 1
+                return h
+            hits = sc(real_q)
+            rng = random.Random(a.seed)
+            null_max = []
+            for _ in range(a.perms):
+                h = sc(shuffle_q(real_q, rng))
+                null_max.append(max(h.values()) if h else 0)
+            top = hits.most_common(2)
+            print(f"only sums of {floor} or more count: " + "; ".join(
+                f"{lab.fmt(w)} {c} fw-p {(1 + sum(1 for x in null_max if x >= c)) / (1 + a.perms):.4f}" for w, c in top)
+                + f" | null max mean {sum(null_max) / len(null_max):.2f}, max {max(null_max)}")
 
 
 if __name__ == "__main__":

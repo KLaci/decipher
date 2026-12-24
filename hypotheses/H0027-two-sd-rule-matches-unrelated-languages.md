@@ -44,3 +44,6 @@ A quarter or fewer of the lexica reach 2 SD under both conventions. Then the rul
 - Prediction met, kill condition not met. The rule has a false positive rate near 40 percent against Linear A and near 70 percent against Pylos, where 2.3 percent is implied. A match by this rule shows that two texts use the same sign values for languages that are not wildly different in sound. It cannot show that they write one language. This bears on priors D30, D31, D35 and D39; D31 is rescued by the calibrated test in H0026, the others are not tested here.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: PASS
+- Ledger status, 2026-12-24: Solid, threshold met in every seed and convention and the adversary could not remove it
+- Post hoc, 2026-12-24: rerun with the corrected Hebrew, Hittite, Luwian and Amarna spellings (`tools/lexica.py`): 40 of 116 lexica reach 2 SD under lb (was 42) and 47 of 116 under cv (was 46). Outputs: `out/posthoc-syll-la-lb.txt`, `out/posthoc-syll-la-cv.txt`.

@@ -48,3 +48,5 @@ No type under family-wise p 0.025 in either role.
 - Kill condition not met. Key opened after the run: S156-S133 is KU-RO, the total word of H0001, now placed by position alone. S103-S133 is KI-RO. The two near misses in the first role are A-TA-I-*301-WA-JA (the opening of the stone vessel formula, H0024) and KA-PA.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: PASS
+- Ledger status, 2026-12-24: Solid, it survives the correction, the Linear B control and the adversary, within one site

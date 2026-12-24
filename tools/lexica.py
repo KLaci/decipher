@@ -33,13 +33,31 @@ def _jsonl(path):
                 yield json.loads(line)
 
 
-def kaphtor(data_dir):
+def prep_hebrew(form):
+    """The Hebrew list is in plain letters: ch and kh are velar, sh, ph, th, tz are one sound each."""
+    f = str(form).lower()
+    for a, b in (("ch", "\u1e2b"), ("kh", "\u1e2b"), ("sh", "\u0161"), ("ph", "p"), ("th", "t"),
+                 ("tz", "\u1e63"), ("ts", "\u1e63")):
+        f = f.replace(a, b)
+    return f
+
+
+def prep_laryngeal(form):
+    """Hittite, Luwian and the Amarna glosses write the laryngeal as a plain h."""
+    return str(form).replace("h", "\u1e2b").replace("H", "\u1e2b")
+
+
+def kaphtor(data_dir, fixed=True):
     d = Path(data_dir)
     out = defaultdict(list)
+    prep = {"hebrew": prep_hebrew, "hittite": prep_laryngeal, "hittite-1936": prep_laryngeal,
+            "luwian": prep_laryngeal, "amarna-canaanite": prep_laryngeal} if fixed else {}
 
     def add(name, form, scheme="translit"):
         if not form:
             return
+        if name in prep:
+            form = prep[name](form)
         for part in str(form).replace("/", " ").replace("-", "").replace("*", "").split():
             ph = S.to_phonemes(part, scheme)
             if len(ph) >= 2:

@@ -43,3 +43,5 @@ p at or above 0.05.
 - Prediction met. The distribution D19 describes is there. Linear B at this size shows it as well (z +4.4 to +6.1), so the test cannot tell the history D19 proposes (late vowels from contraction) from plain suffix vowels.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: WEAKENED: fell, O and the penultimate position; only E-vowel signs in final position stand
+- Ledger status, 2026-12-24: Probable, adversary WEAKENED caps it

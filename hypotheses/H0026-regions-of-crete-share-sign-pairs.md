@@ -52,3 +52,6 @@ For 1: any region with enough material (60 pairs or more) under 2 SD. For 2: two
 - Reading: the regions share with the south central benchmark more than a sound pattern. No unrelated language written with the same values comes as close. That supports one language, or at least one stock of words, names and formulas, across Crete, and it does so on a firmer footing than the 2 SD rule. The "not Greek" half cannot be had from the 2 SD rule on this material; it rests on the other evidence (H0021, H0022).
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: WEAKENED: fell, the east central region in prediction 3; prediction 2 had already failed
+- Ledger status, 2026-12-24: Dead, kill condition 2 is met for the registered claim
+- Post hoc, 2026-12-24: rerun with the corrected Hebrew, Hittite, Luwian and Amarna spellings (`tools/lexica.py`). Regions unchanged to 0.01 SD. Under convention cv one lexicon is now at or above the east central region (+3.39 against +3.29), in line with the adversary's finding for that region. Outputs: `out/posthoc-syll-la-lb.txt`, `out/posthoc-syll-la-cv.txt`.

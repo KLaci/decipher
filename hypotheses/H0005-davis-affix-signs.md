@@ -48,3 +48,5 @@ A is not in the top three initial signs, or fewer than two of RE, RO, TE are in 
 - The caution in the Controls section stands: initial A is what a pure vowel sign does in any CV script.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: PASS
+- Ledger status, 2026-12-24: Probable, one listed choice combination (tokens, 2+ signs) meets the kill condition and half the prediction is a property of the script

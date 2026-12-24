@@ -48,3 +48,5 @@ A ~ JA has fewer than two new alternations, or is not the first pair, or family-
 - What remains: A ~ JA is the first pair in the explore half and again on new material, in both runs. The pair was named before the test, so the family-wise bar was stricter than the question needed; the pointwise p values (0.028 and 0.006) would pass a Bonferroni of two. That reading was not registered and is not claimed. The alternation stays an open lead.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

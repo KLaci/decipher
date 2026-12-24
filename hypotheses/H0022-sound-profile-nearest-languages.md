@@ -52,3 +52,6 @@ No family has a best rank of 4 or better with distance 0.22 or less. Then no tes
 - Reading: Linear A sounds like a language with few O and many A, I, U, in open syllables. Hittite as transliterated is such a list. That is a typological statement and no evidence of kinship. Greek, Hurrian and Proto-Semitic are far.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: WEAKENED: fell, the second Hittite list (depends on a spelling bug) and any reading beyond sign frequencies
+- Ledger status, 2026-12-24: Open, it passes only its own threshold, not a correction over five families
+- Post hoc, 2026-12-24: with the laryngeal of the Hittite, Luwian and Amarna lists kept (bug found by the adversary, fixed in `tools/lexica.py`) the order is unchanged in the registered draw: Hittite 0.173, Hittite 1936 0.187, Amarna Canaanite 0.194, Luwian rank 9. The adversary's ten draws put the second Hittite list at ranks 2 to 8. Output: `out/posthoc-profile-la.txt`.

@@ -43,3 +43,5 @@ p at or above 0.05.
 - Kill condition met. Linear B at the same size shows 3 or 4 recurring pairs (JA/JO, NA/NO, RA/RO) with p 0.004 and 0.002. Kober's kind of evidence for inflection is not in the Linear A open split.
 - This does not show that Minoan had no inflection. It shows that the proof which worked for Linear B at this corpus size does not work here.
 - Ledger status: Dead
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

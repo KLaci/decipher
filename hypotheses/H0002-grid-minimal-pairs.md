@@ -54,3 +54,5 @@ p at or above 0.05 for the primary statistic. Between 0.01 and 0.05 the hypothes
 - Prediction met. The consonant series carried over from Linear B behave as categories inside Linear A, most clearly at the word end, at about the strength Linear B itself shows at this size.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: KILL: the primary statistic "either" and the vowel-column half; the secondary same-consonant count stands
+- Ledger status, 2026-12-24: Dead, the registered primary statistic is reproduced from nonsense text

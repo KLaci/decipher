@@ -41,3 +41,5 @@ p at or above 0.05, or the mainland share is the higher one.
 - 2026-12-23, script at commit 46a9dff: Knossos-only types matched 6 of 1,153 (0.52 percent), mainland-only 4 of 1,944 (0.21 percent). Fisher one-sided p 0.12.
 - Kill condition met. The direction is the predicted one and the rate at Knossos is 2.5 times the mainland rate, but ten matches cannot carry the comparison.
 - Ledger status: Dead (underpowered; a version with more matches would be a new hypothesis)
+- Adversary verdict, 2026-12-24: not reviewed
+- Ledger status, 2026-12-24: Dead, kill condition met

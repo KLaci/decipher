@@ -52,3 +52,5 @@ No word reaches a family-wise p below 0.01 on the whole open split, or the top w
 - Prediction met. Kill condition not met.
 - Adversary verdict: pending
 - Ledger status: pending
+- Adversary verdict, 2026-12-24: PASS
+- Ledger status, 2026-12-24: Open, the method has not recovered the known answer from Linear B, which the protocol requires before it counts
